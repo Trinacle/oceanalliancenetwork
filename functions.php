@@ -79,6 +79,8 @@ function oan_body_classes($classes) {
     if (is_page('media'))      $classes[] = 'oan-media';
     if (is_page('community'))  $classes[] = 'oan-community';
     if (is_page('donate'))     $classes[] = 'oan-donate';
+    if (is_page('leaf-rocks'))  $classes[] = 'oan-leaf-rocks';
+    if (is_page('sponsors'))    $classes[] = 'oan-sponsors';
     return $classes;
 }
 add_filter('body_class', 'oan_body_classes');
@@ -289,6 +291,10 @@ function oan_meta_tags() {
     // Current page URL.
     $current_url = home_url(add_query_arg(array(), (isset($_SERVER['REQUEST_URI']) ? $_SERVER['REQUEST_URI'] : '')));
 
+    // An SEO plugin owns the head when one is active. Printing our tags next
+    // to it gives crawlers two or three og:title and canonical tags per page.
+    if (defined('WPSEO_VERSION') || defined('RANK_MATH_VERSION') || class_exists('RankMath')) return;
+
     echo '<meta name="description" content="' . esc_attr($desc) . '">' . "\n";
     echo '<meta property="og:site_name" content="' . esc_attr($site_name) . '">' . "\n";
     echo '<meta property="og:type" content="' . (is_singular() ? 'article' : 'website') . '">' . "\n";
@@ -321,3 +327,257 @@ function oan_meta_tags() {
     }
 }
 add_action('wp_head', 'oan_meta_tags', 5);
+
+/* =====================================================================
+   2026 REBUILD: shared links, people, partners, contest entries, pages
+   ===================================================================== */
+
+/**
+ * Links the templates share. One place to change when a URL moves.
+ */
+function oan_links() {
+    return array(
+        'adopt'      => 'https://givebutter.com/adopt-a-class-waterways-to-ocean-xjkj0y',
+        'leaf'       => 'https://givebutter.com/c/leaders-of-environmental-action-films-leaf-hoijre',
+        'leaf_video' => 'https://www.youtube.com/watch?v=lt-kQPcQzS0',
+        'instagram'  => 'https://www.instagram.com/oceanalliancenetwork/',
+        'isea'       => 'https://iseasunglasses.com',
+        'sponsor'    => 'mailto:lily@oceanalliancenetwork.org',
+    );
+}
+
+/**
+ * Helper: one named link from oan_links(), with a safe fallback.
+ */
+function oan_link($key) {
+    $links = oan_links();
+    return isset($links[$key]) ? $links[$key] : home_url('/');
+}
+
+/**
+ * Strategic Advisors. Order and titles follow the old flyer; Nathan
+ * Banda's title follows the approved homepage doc. Replace the titles
+ * with Ana's Canva sheet when it arrives.
+ */
+function oan_advisors() {
+    $people = array(
+        array('jimmy-thomas',             'Jimmy Thomas',            'Media Producer'),
+        array('alex-avant',               'Alex Avant',              'Creative Artist Agency'),
+        array('david-chokachi',           'David Chokachi',          'Baywatch'),
+        array('david-electric',           'David Electric',          'Steel Pulse'),
+        array('metta-world-peace',        'Metta World Peace',       'Lakers NBA Champion'),
+        array('nathan-banda',             'Nathan Banda',            'Tribal Chairman, Juaneño Band of Mission Indians, Acjachemen Nation'),
+        array('kevin-legrett',            'Kevin Legrett',           'iHeart Media President'),
+        array('myguymars',                'MyGuyMars',               'Grammy Producer, 1500 or Nothin’'),
+        array('ed-begley-jr',             'Ed Begley, Jr.',          'Founding Celebrity LEAF Partner'),
+        array('charles-hambleton',        'Charles Hambleton',       'Associate Producer of Oscar Best Documentary “The Cove”'),
+        array('pierre-andre-senizergues', 'Pierre-André Senizergues', 'Former World Champion Skateboarder and CEO/Owner of etnies'),
+    );
+    $uri = get_template_directory_uri() . '/assets/img/advisors';
+    $out = array();
+    foreach ($people as $person) {
+        $out[] = array(
+            'slug'  => $person[0],
+            'name'  => $person[1],
+            'title' => $person[2],
+            'img'   => $uri . '/' . $person[0] . '.webp',
+        );
+    }
+    return $out;
+}
+
+/**
+ * Advisor reels. A still frame plus the link to the post, so no
+ * Instagram embed and no like or view counts. Name and note are the
+ * captions on the reels themselves.
+ */
+function oan_reels() {
+    $uri = get_template_directory_uri() . '/assets/img/reels';
+    return array(
+        array('id' => 'DZVLvIzBXKI', 'name' => 'David Chokachi', 'note' => 'Strategic Advisor', 'img' => $uri . '/DZVLvIzBXKI.webp'),
+        array('id' => 'DXaGLv0SPm2', 'name' => 'Chad Penry',    'note' => 'OAN Board of Directors, Altamont Family', 'img' => $uri . '/DXaGLv0SPm2.webp'),
+        array('id' => 'DXXnyqVhHbm', 'name' => 'Jimmy Thomas',   'note' => 'Streamer', 'img' => $uri . '/DXXnyqVhHbm.webp'),
+    );
+}
+
+/**
+ * Partners named in the approved homepage doc. The role line is shown
+ * only where the doc gives one.
+ */
+function oan_partners() {
+    $uri = get_template_directory_uri() . '/assets/img/partners';
+    return array(
+        array('img' => $uri . '/usc-sea-grant.webp',               'name' => 'USC Sea Grant', 'role' => 'Adopt-A-Class'),
+        array('img' => $uri . '/metropolitan-water-district.webp', 'name' => 'Metropolitan Water District of Southern California', 'role' => 'Adopt-A-Class'),
+        array('img' => $uri . '/juaneno-band.webp',                'name' => 'Juaneño Band of Mission Indians, Acjachemen Nation', 'role' => 'Adopt-A-Class'),
+        array('img' => $uri . '/i-sea.webp',                       'name' => 'I-SEA Sunglasses', 'role' => 'I-SEA Oceans'),
+        array('img' => $uri . '/sustain-socal.webp',               'name' => 'Sustain SoCal', 'role' => ''),
+        array('img' => $uri . '/sustain-oc-foundation.webp',       'name' => 'Sustain OC Foundation', 'role' => 'Fiscal Sponsor'),
+    );
+}
+
+/**
+ * Contest entries. Each submission is one private post of this type, so
+ * every entry is listed in wp-admin under "Contest Entries".
+ */
+function oan_entry_cpt() {
+    register_post_type('oan_entry', array(
+        'labels'          => array(
+            'name'          => 'Contest Entries',
+            'singular_name' => 'Contest Entry',
+            'menu_name'     => 'Contest Entries',
+            'all_items'     => 'All entries',
+        ),
+        'public'          => false,
+        'show_ui'         => true,
+        'show_in_menu'    => true,
+        'menu_icon'       => 'dashicons-awards',
+        'supports'        => array('title'),
+        'capability_type' => 'post',
+        'map_meta_cap'    => true,
+        'show_in_rest'    => false,
+    ));
+}
+add_action('init', 'oan_entry_cpt', 20);
+
+/**
+ * Contest entry list table: email and video link next to the name.
+ */
+function oan_entry_columns($columns) {
+    return array(
+        'cb'        => isset($columns['cb']) ? $columns['cb'] : '',
+        'title'     => 'Entrant',
+        'oan_email' => 'Email',
+        'oan_link'  => 'Video link',
+        'date'      => 'Submitted',
+    );
+}
+add_filter('manage_oan_entry_posts_columns', 'oan_entry_columns');
+
+function oan_entry_column($column, $post_id) {
+    if ($column === 'oan_email') {
+        echo esc_html(get_post_meta($post_id, 'oan_email', true));
+    } elseif ($column === 'oan_link') {
+        $link = get_post_meta($post_id, 'oan_link', true);
+        if ($link) {
+            printf('<a href="%s" target="_blank" rel="noopener">%s</a>', esc_url($link), esc_html(wp_parse_url($link, PHP_URL_HOST)));
+        }
+    }
+}
+add_action('manage_oan_entry_posts_custom_column', 'oan_entry_column', 10, 2);
+
+/**
+ * True when the URL is an http(s) link on Instagram or TikTok.
+ */
+function oan_is_social_link($url) {
+    $scheme = strtolower((string) wp_parse_url($url, PHP_URL_SCHEME));
+    $host   = strtolower((string) wp_parse_url($url, PHP_URL_HOST));
+    if ($scheme !== 'http' && $scheme !== 'https') return false;
+    return (bool) preg_match('/(^|\.)(instagram\.com|tiktok\.com)$/', $host);
+}
+
+/**
+ * Save a contest entry, then send the visitor back to the form.
+ * The result travels in the query string, so the page can show the
+ * thank-you even when the cache hands back an older copy of itself.
+ */
+function oan_handle_entry() {
+    $back = wp_get_referer();
+    if (!$back) $back = oan_page_url('leaf-rocks');
+    $back = remove_query_arg(array('entered', 'entry_error'), $back);
+
+    $fail = function ($code) use ($back) {
+        wp_safe_redirect(add_query_arg('entry_error', $code, $back) . '#entry-form');
+        exit;
+    };
+
+    if (!isset($_POST['oan_entry_nonce']) || !wp_verify_nonce($_POST['oan_entry_nonce'], 'oan_entry_form')) {
+        $fail('security');
+    }
+    // Honeypot: people never see this field, bots fill it in.
+    if (!empty($_POST['oan_website'])) {
+        wp_safe_redirect(add_query_arg('entered', '1', $back) . '#entry-form');
+        exit;
+    }
+
+    $first = sanitize_text_field(wp_unslash($_POST['entry_first'] ?? ''));
+    $last  = sanitize_text_field(wp_unslash($_POST['entry_last'] ?? ''));
+    $email = sanitize_email(wp_unslash($_POST['entry_email'] ?? ''));
+    $about = sanitize_textarea_field(wp_unslash($_POST['entry_about'] ?? ''));
+    $link  = esc_url_raw(wp_unslash($_POST['entry_link'] ?? ''));
+
+    if ($first === '' || $last === '')              $fail('name');
+    if (!is_email($email))                          $fail('email');
+    if ($about === '')                              $fail('about');
+    if ($link === '' || !oan_is_social_link($link)) $fail('link');
+    if (empty($_POST['entry_permission']))          $fail('permission');
+
+    // One entry per address every two minutes.
+    $ip   = isset($_SERVER['REMOTE_ADDR']) ? sanitize_text_field($_SERVER['REMOTE_ADDR']) : '';
+    $gate = 'oan_entry_gate_' . md5($ip);
+    if (get_transient($gate)) $fail('wait');
+    set_transient($gate, 1, 120);
+
+    $name = $first . ' ' . $last;
+    $id = wp_insert_post(array(
+        'post_type'   => 'oan_entry',
+        'post_status' => 'private',
+        'post_title'  => $name,
+    ), true);
+    if (is_wp_error($id) || !$id) $fail('save');
+
+    update_post_meta($id, 'oan_first', $first);
+    update_post_meta($id, 'oan_last', $last);
+    update_post_meta($id, 'oan_email', $email);
+    update_post_meta($id, 'oan_about', $about);
+    update_post_meta($id, 'oan_link', $link);
+    update_post_meta($id, 'oan_contest', 'I-SEA Oceans');
+
+    wp_mail(
+        'ana@oceanalliancenetwork.org',
+        '[OAN] New I-SEA Oceans entry from ' . $name,
+        "Name: $name\nEmail: $email\n\nWhat the video is about:\n$about\n\nLink to the post:\n$link\n",
+        array('Reply-To: ' . $name . ' <' . $email . '>', 'Content-Type: text/plain; charset=UTF-8')
+    );
+
+    wp_safe_redirect(add_query_arg('entered', '1', $back) . '#entry-form');
+    exit;
+}
+add_action('admin_post_nopriv_oan_entry', 'oan_handle_entry');
+add_action('admin_post_oan_entry', 'oan_handle_entry');
+
+/**
+ * Create the 2026 pages once: the LEAF Rocks challenge and the sponsors page.
+ * Idempotent, front-end only, gated by an option.
+ */
+function oan_ensure_rebuild_pages() {
+    if (get_option('oan_rebuild_pages') === '1') return;
+    if (is_admin()) return;
+    $pages = array(
+        'leaf-rocks' => array('title' => 'LEAF Rocks', 'template' => 'page-leaf-rocks.php'),
+        'sponsors'   => array('title' => 'Partners & Sponsors', 'template' => 'page-sponsors.php'),
+    );
+    foreach ($pages as $slug => $page) {
+        if (!get_page_by_path($slug)) {
+            wp_insert_post(array(
+                'post_title'    => $page['title'],
+                'post_name'     => $slug,
+                'post_status'   => 'publish',
+                'post_type'     => 'page',
+                'post_content'  => '',
+                'page_template' => $page['template'],
+            ));
+        }
+    }
+    update_option('oan_rebuild_pages', '1');
+}
+add_action('init', 'oan_ensure_rebuild_pages', 56);
+
+/**
+ * Influencer and advisor shoutout videos. Each item needs 'src' (an
+ * embeddable video URL), 'title' and 'name'. Ana is sending them.
+ * Add them here and the row appears on the homepage and the challenge page.
+ */
+function oan_promo_videos() {
+    return array();
+}

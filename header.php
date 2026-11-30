@@ -208,6 +208,9 @@
                     </div>
                 </li>
 
+                <!-- LEAF ROCKS: the student challenges (first one is I-SEA Oceans) -->
+                <li class="nav-rocks-wrap"><a href="<?php echo esc_url(oan_page_url('leaf-rocks')); ?>" class="nav-rocks <?php oan_active('leaf-rocks'); ?>">LEAF Rocks</a></li>
+
                 <li><a href="<?php echo esc_url(oan_page_url('contact')); ?>" class="<?php oan_active('contact'); ?>">Contact</a></li>
                 <li class="nav-donate-wrap"><a href="<?php echo esc_url(oan_page_url('donate')); ?>" class="nav-donate <?php oan_active('donate'); ?>">Donate</a></li>
             </ul>
@@ -241,6 +244,7 @@
             <a href="<?php echo esc_url(oan_anchor_url('community', 'blog')); ?>">Blog</a>
             <a href="<?php echo esc_url(oan_anchor_url('community', 'events')); ?>">Past Events</a>
         </details>
+        <a href="<?php echo esc_url(oan_page_url('leaf-rocks')); ?>" class="m-rocks">LEAF Rocks</a>
         <a href="<?php echo esc_url(oan_page_url('donate')); ?>" class="m-donate">Donate</a>
         <a href="<?php echo esc_url(oan_page_url('contact')); ?>">Contact</a>
     </nav>
