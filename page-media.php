@@ -19,7 +19,7 @@ $uri = get_template_directory_uri();
     <div class="container narrow center">
         <span class="eyebrow reveal">Media Division</span>
         <h1 class="reveal">Stories from the <em>deep blue</em>.</h1>
-        <p class="lead reveal">Original films, commercials, and documentary series from the Ocean Alliance Network Media Division — bringing the ocean to audiences who may never see it.</p>
+        <p class="lead reveal">Original films, commercials, and documentary series from the Ocean Alliance Network Media Division, bringing the ocean to audiences who may never see it.</p>
     </div>
 </section>
 
@@ -28,7 +28,7 @@ $uri = get_template_directory_uri();
     <div class="container">
         <div class="section-head reveal">
             <span class="eyebrow">Student Program</span>
-            <h2 class="section-title">Video Commercials — Students</h2>
+            <h2 class="section-title">Student Video Commercials</h2>
             <p class="lead">A filmmaking program empowering the next generation of ocean storytellers. Students concept, shoot, and edit original commercials championing ocean conservation.</p>
         </div>
         <div class="video-grid">
@@ -62,11 +62,11 @@ $uri = get_template_directory_uri();
             <div class="film-body" style="order:1">
                 <span class="eyebrow">Original Series</span>
                 <h2 class="section-title">Wave Maker</h2>
-                <p>The flagship series that started it all. Wave Maker follows the people and projects making real waves in ocean conservation — from coral restoration labs to deep-sea research vessels.</p>
+                <p>The flagship series that started it all. Wave Maker follows the people and projects making real waves in ocean conservation, from coral restoration labs to deep-sea research vessels.</p>
                 <a href="#" class="btn btn--ghost">Watch the series →</a>
             </div>
             <div class="film-media" style="order:2">
-                <img src="<?php echo esc_url($uri); ?>/assets/img/oan-media-7.jpg" alt="Wave Maker — OAN crew on the water" loading="lazy"/>
+                <img src="<?php echo esc_url($uri); ?>/assets/img/oan-media-7.jpg" alt="Wave Maker: OAN crew on the water" loading="lazy"/>
                 <button class="film-play" aria-label="Play film"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button>
                 <div class="film-shimmer"></div>
             </div>
@@ -113,11 +113,11 @@ $uri = get_template_directory_uri();
         </div>
 
         <div class="conf-banner reveal">
-            <img src="<?php echo esc_url($uri); ?>/assets/img/oan-media-9.jpg" alt="Local Legends Live — OAN summit event" loading="lazy"/>
+            <img src="<?php echo esc_url($uri); ?>/assets/img/oan-media-9.jpg" alt="Local Legends Live: OAN summit event" loading="lazy"/>
             <div class="conf-banner-overlay">
                 <span class="video-cat">Recap</span>
                 <h3>Local Legends Live</h3>
-                <p>A flagship OAN convening — bringing together advisors, ambassadors, filmmakers, and partners.</p>
+                <p>A flagship OAN convening that brings together advisors, ambassadors, filmmakers, and partners.</p>
             </div>
         </div>
 

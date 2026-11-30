@@ -30,7 +30,7 @@ $uri = get_template_directory_uri();
             <div class="reveal">
                 <span class="eyebrow">Become an Ambassador</span>
                 <h2 class="section-title">Lead the movement on your coastline.</h2>
-                <p class="lead">Ambassadors are the local face of Ocean Alliance Network. They organize beach cleanups, host film screenings, represent OAN at events, and rally their communities around the ocean. We provide the playbook, the network, and the platform — you bring the passion.</p>
+                <p class="lead">Ambassadors are the local face of Ocean Alliance Network. They organize beach cleanups, host film screenings, represent OAN at events, and rally their communities around the ocean. We provide the playbook, the network, and the platform. You bring the passion.</p>
                 <ul class="check-list">
                     <li>Host local events &amp; screenings</li>
                     <li>Receive the OAN ambassador toolkit</li>

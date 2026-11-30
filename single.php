@@ -16,7 +16,7 @@ while (have_posts()) {
 ?>
 
 <!-- ============================================
-     POST HERO — featured image full-bleed
+     POST HERO: featured image full-bleed
      ============================================ -->
 <section class="post-hero">
     <?php if ($has_featured) { ?>
@@ -35,7 +35,7 @@ while (have_posts()) {
 </section>
 
 <!-- ============================================
-     ARTICLE BODY — white card, readable typography
+     ARTICLE BODY: white card, readable typography
      ============================================ -->
 <section class="post-body-section">
     <div class="container narrow">

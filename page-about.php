@@ -1,7 +1,8 @@
 <?php
 /**
  * Template Name: About
- * The About page template.
+ * The About page: mission and pillars, the five focus areas, the fiscal
+ * sponsor, and the Strategic Advisors.
  *
  * @package OceanAlliance
  */
@@ -20,18 +21,117 @@ $uri = get_template_directory_uri();
     <div class="container narrow center">
         <span class="eyebrow reveal">About us</span>
         <h1 class="reveal">We are <em>one ocean</em>, one people.</h1>
-        <p class="lead reveal">Ocean Alliance Network is a nonprofit coalition of scientists, storytellers, and coastal communities working to protect what connects us all — from the sunlit surface to the deepest trench.</p>
+        <p class="lead reveal">Ocean Alliance Network brings people, ideas, and resources together to protect our waters, celebrate Indigenous cultures, and create opportunities for the next generation.</p>
     </div>
 </section>
 
-<!-- STORY -->
-<section class="section depth-sunlight">
+<!-- OUR MISSION and the three pillars (approved homepage copy) -->
+<section id="mission" class="section depth-sunlight">
     <div class="container narrow">
-        <span class="eyebrow reveal">Our story</span>
-        <h2 class="section-title reveal">A movement born on the water.</h2>
-        <p class="reveal">Ocean Alliance Network began with a simple belief: that the ocean's story is best told by those who live closest to it. We connect researchers studying the deep with filmmakers who can bring that science to millions, and with the local communities who have defended these waters for generations.</p>
-        <p class="reveal">Today, our work spans original documentary series, student filmmaking programs, coastal cleanups, and policy summits. Every project is built on the same foundation — that protecting the ocean starts with helping people fall in love with it.</p>
+        <span class="eyebrow reveal">Our mission</span>
+        <h2 class="mission-statement reveal">To unite leaders to advance sustainable economic growth, protect water and oceans, honor Indigenous ancestors and living cultures, and empower future leaders through collaboration, education, innovation, and storytelling.</h2>
+        <ul class="pillar-chips reveal">
+            <li>Sustainable Development</li>
+            <li>Career Pathways</li>
+            <li>Community Impact</li>
+        </ul>
     </div>
+</section>
+
+<!-- OUR FOCUS AREAS: the five rows Kevin approved earlier -->
+<section id="focus" class="section depth-sunlight" style="padding-top:0">
+    <div class="container">
+        <span class="eyebrow reveal">Our focus areas</span>
+    </div>
+
+    <?php
+    $focus = array(
+        array(
+            'img'    => 'focus-protect-oceans.jpg',
+            'num'    => '01',
+            'tag'    => 'Protect Oceans',
+            'title'  => 'Protect Oceans. Empower Students. Create Lasting Impact.',
+            'text'   => 'OAN supports partnerships and programs that protect local waterways and advance healthier coastal ecosystems.',
+            'points' => array(
+                'Protecting water quality in coastal and urban waterways',
+                'Reducing TMDL pollutants, including copper-based boat paint contamination',
+                'Reducing plastic pollution and marine debris',
+                'Reducing impacts of DDT on Southern California coastline',
+                'Supporting innovative technologies that improve ocean and watershed health',
+            ),
+        ),
+        array(
+            'img'    => 'focus-ocean-innovation.jpg',
+            'num'    => '02',
+            'tag'    => 'Ocean Innovation',
+            'title'  => 'Advancing solutions for a sustainable Blue Economy',
+            'text'   => 'OAN helps connect innovators, investors, researchers, and community leaders to advance practical solutions for ocean conservation.',
+            'points' => array(
+                'Advancing AI and emerging technologies to prevent whale strikes',
+                'Supporting clean marine transportation and sustainable ocean industries',
+                'Showcasing solutions that strengthen the Blue Economy',
+            ),
+        ),
+        array(
+            'img'    => 'focus-youth-leadership.jpg',
+            'num'    => '03',
+            'tag'    => 'Empower Students',
+            'title'  => 'Youth Leadership & Workforce Development',
+            'text'   => 'OAN empowers students through environmental education, storytelling, mentorship, and hands-on career experiences.',
+            'points' => array(
+                'Environmental leadership and storytelling programs',
+                'Career pathways in sustainability, media, science, and technology',
+                'Student access to industry leaders, mentors, and real-world opportunities',
+            ),
+        ),
+        array(
+            'img'    => 'focus-community.jpg',
+            'num'    => '04',
+            'tag'    => 'Community Engagement',
+            'title'  => 'Curated events that inspire collaboration and action',
+            'text'   => 'OAN produces and supports ocean conservation events that bring together stakeholders, students, media, businesses, and local communities.',
+            'points' => array(
+                'Curated events that inspire collaboration and action',
+                'Educational experiences that connect communities to ocean solutions',
+                'Partnerships that turn awareness into measurable impact',
+            ),
+        ),
+        array(
+            'img'    => 'focus-media-division.jpg',
+            'num'    => '05',
+            'tag'    => 'Storytelling',
+            'title'  => 'Ocean Alliance Network Media Division',
+            'text'   => 'The OAN Media Division creates opportunities for emerging storytellers and young talent to cover influential events, interview industry leaders, and produce content that inspires environmental awareness and action.',
+            'points' => array(
+                'Media training, mentorship, and hands-on experiences',
+                'LEAF Student Impact Series: Leaders of Environmental Action Films',
+                'Coverage of events like Roth Capital, Billabong XXL Awards, and pro surf contests',
+            ),
+        ),
+    );
+    foreach ($focus as $i => $row) {
+        $reverse = ($i % 2 === 1) ? ' focus-row--reverse' : '';
+        ?>
+        <div class="focus-section reveal">
+            <div class="container">
+                <div class="focus-row<?php echo $reverse; ?>">
+                    <div class="focus-img"><img src="<?php echo esc_url($uri . '/assets/img/' . $row['img']); ?>" alt="<?php echo esc_attr($row['tag']); ?>" loading="lazy"/></div>
+                    <div class="focus-content">
+                        <span class="focus-tag"><span class="focus-num"><?php echo esc_html($row['num']); ?></span><?php echo esc_html($row['tag']); ?></span>
+                        <h3><?php echo esc_html($row['title']); ?></h3>
+                        <p><?php echo esc_html($row['text']); ?></p>
+                        <ul class="focus-bullets">
+                            <?php foreach ($row['points'] as $point) { ?>
+                                <li><?php echo esc_html($point); ?></li>
+                            <?php } ?>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <?php
+    }
+    ?>
 </section>
 
 <!-- FISCAL SPONSOR -->
@@ -41,14 +141,14 @@ $uri = get_template_directory_uri();
             <div class="info-card-body">
                 <span class="eyebrow">Fiscal Sponsor &amp; Tax Information</span>
                 <h2 class="section-title">Donate with full confidence.</h2>
-                <p class="lead">Ocean Alliance Network is a fiscally sponsored initiative under the <strong>Sustain OC Foundation</strong>, a 501(c)(3) nonprofit. Every contribution is fully tax-deductible to the extent allowed by law.</p>
+                <p class="lead">Ocean Alliance Network is a fiscally sponsored initiative of <strong>Sustain OC Foundation</strong>, a 501(c)(3) nonprofit. Every contribution is fully tax-deductible to the extent allowed by law.</p>
 
                 <div class="tax-grid">
-                    <div class="tax-item"><span class="tax-label">501(c)(3) Status</span><span class="tax-value">Verified</span></div>
                     <div class="tax-item"><span class="tax-label">Fiscal Sponsor</span><span class="tax-value">Sustain OC Foundation</span></div>
-                    <div class="tax-item"><span class="tax-label">Tax ID (EIN)</span><span class="tax-value">27-4353381</span></div>
+                    <div class="tax-item"><span class="tax-label">Status</span><span class="tax-value">501(c)(3) nonprofit</span></div>
+                    <div class="tax-item"><span class="tax-label">Tax ID / EIN</span><span class="tax-value">27-4353381</span></div>
                 </div>
-                <p class="tax-note">Tax ID documentation is provided to donors upon gift confirmation and is available to grant-makers and institutional partners on request. <a href="<?php echo esc_url(oan_page_url('donate')); ?>">Make a donation →</a></p>
+                <p class="tax-note">Tax ID documentation is provided to donors upon gift confirmation and is available to grant-makers and institutional partners on request. <a href="<?php echo esc_url(oan_page_url('donate')); ?>">Make a donation</a></p>
             </div>
             <div class="info-card-seal">
                 <svg viewBox="0 0 120 120" aria-hidden="true">
@@ -63,38 +163,72 @@ $uri = get_template_directory_uri();
     </div>
 </section>
 
-<!-- STRATEGIC ADVISORS (merged — single section, white bg) -->
+<!-- STRATEGIC ADVISORS (single section, sand bg) -->
 <section id="strategic-advisors" class="section white-section">
     <div class="container">
         <div class="section-head center reveal">
             <span class="eyebrow">Leadership</span>
             <h2 class="section-title">Strategic Advisors</h2>
-            <p class="lead">Visionary leaders guiding the long-term direction of the alliance.</p>
+            <p class="lead">Our advisors share their expertise, creativity, and connections to strengthen OAN&rsquo;s programs, expand opportunities for students, and bring new collaborators into the work.</p>
         </div>
         <div class="people-grid">
             <?php
+            // Titles come from the old flyer until Ana's Canva sheet arrives.
             $advisors = array(
-                'alex-avant'             => 'Alex Avant',
-                'charles-hambleton'      => 'Charles Hambleton',
-                'david-chokachi'         => 'David Chokachi',
-                'david-electric'         => 'David Electric',
-                'ed-begley-jr'           => 'Ed Begley, Jr.',
-                'jimmy-thomas'           => 'Jimmy Thomas',
-                'kevin-legrett'          => 'Kevin Legrett',
-                'metta-world-peace'      => 'Metta World Peace',
-                'myguymars'              => 'MyGuyMars',
-                'nathan-banda'           => 'Nathan Banda',
-                'pierre-andre-senizergues' => 'Pierre-André Senizergues',
+                'jimmy-thomas'              => array('Jimmy Thomas', 'Media Producer'),
+                'alex-avant'                => array('Alex Avant', 'Creative Artist Agency'),
+                'david-chokachi'            => array('David Chokachi', 'Baywatch'),
+                'david-electric'            => array('David Electric', 'Steel Pulse'),
+                'metta-world-peace'         => array('Metta World Peace', 'Lakers NBA Champion'),
+                'nathan-banda'              => array('Nathan Banda', 'Tribal Chairman, Juaneño Band of Mission Indians, Acjachemen Nation'),
+                'kevin-legrett'             => array('Kevin Legrett', 'iHeart Media President'),
+                'myguymars'                 => array('MyGuyMars', 'Grammy Producer, 1500 or Nothin’'),
+                'ed-begley-jr'              => array('Ed Begley, Jr.', 'Founding Celebrity LEAF Partner'),
+                'charles-hambleton'         => array('Charles Hambleton', 'Associate Producer of Oscar Best Documentary “The Cove”'),
+                'pierre-andre-senizergues'  => array('Pierre-André Senizergues', 'Former World Champion Skateboarder and CEO/Owner of etnies'),
             );
             $advisor_uri = $uri . '/assets/img/advisors';
-            foreach ($advisors as $slug => $name) { ?>
+            foreach ($advisors as $slug => $advisor) { ?>
                 <article class="person reveal">
-                    <div class="person-photo"><img src="<?php echo esc_url($advisor_uri . '/' . $slug . '.webp'); ?>" alt="<?php echo esc_attr($name); ?>" loading="lazy"/></div>
-                    <h4><?php echo esc_html($name); ?></h4>
+                    <div class="person-photo"><img src="<?php echo esc_url($advisor_uri . '/' . $slug . '.webp'); ?>" alt="<?php echo esc_attr($advisor[0]); ?>" loading="lazy"/></div>
+                    <h4><?php echo esc_html($advisor[0]); ?></h4>
+                    <p class="person-title"><?php echo esc_html($advisor[1]); ?></p>
                 </article>
             <?php } ?>
         </div>
     </div>
+</section>
+
+<!-- ADVISOR REELS: still frames that link to Instagram. No embeds, so like and view counts never show. -->
+<section id="advisor-reels" class="section white-section" style="padding-top:0">
+    <div class="container">
+        <div class="section-head center reveal">
+            <span class="eyebrow">From Instagram</span>
+            <h2 class="section-title">Advisors in their <em>own words.</em></h2>
+        </div>
+        <div class="reels-grid">
+            <?php
+            // Name and note are the captions on the reels themselves.
+            $reels = array(
+                'DZVLvIzBXKI' => array('name' => 'David Chokachi', 'note' => 'Strategic Advisor'),
+                'DXaGLv0SPm2' => array('name' => 'Chad Penry',    'note' => 'OAN Board of Directors, Altamont Family'),
+                'DXXnyqVhHbm' => array('name' => 'Jimmy Thomas',   'note' => 'Streamer'),
+            );
+            foreach ($reels as $reel_id => $reel) { ?>
+                <a class="reel-card reveal" href="https://www.instagram.com/oceanalliancenetwork/reel/<?php echo esc_attr($reel_id); ?>/" target="_blank" rel="noopener">
+                    <div class="reel-thumb">
+                        <img src="<?php echo esc_url($uri); ?>/assets/img/reels/<?php echo esc_attr($reel_id); ?>.webp" alt="<?php echo esc_attr($reel['name']); ?> in an Ocean Alliance Network reel" loading="lazy" width="540" height="960"/>
+                        <span class="reel-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+                        <span class="reel-ig" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span>
+                    </div>
+                    <div class="reel-body">
+                        <span class="reel-label">Watch on Instagram</span>
+                        <h3 class="reel-name"><?php echo esc_html($reel['name']); ?></h3>
+                        <p class="reel-note"><?php echo esc_html($reel['note']); ?></p>
+                    </div>
+                </a>
+            <?php } ?>
+        </div>
     </div>
 </section>
 
@@ -102,11 +236,11 @@ $uri = get_template_directory_uri();
 <section class="section depth-abyss">
     <div class="container narrow center">
         <div class="reveal">
-            <h2 class="section-title">Join the alliance.</h2>
-            <p class="lead" style="margin-bottom:32px">Your support funds science, story, and stewardship across every ocean on Earth.</p>
+            <h2 class="section-title">Help Make the Next Chapter Possible.</h2>
+            <p class="lead" style="margin-bottom:32px">Your support helps OAN develop educational experiences, amplify student voices, honor Indigenous culture, and build partnerships that advance conservation.</p>
             <a href="<?php echo esc_url(oan_page_url('donate')); ?>" class="btn btn--primary">Donate today</a>
         </div>
     </div>
 </section>
 
-<?php get_footer(); ?>
+<?php get_footer();

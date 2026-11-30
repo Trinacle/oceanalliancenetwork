@@ -4,7 +4,7 @@
  *
  * A SELF-CONTAINED homepage preview. Drop this file into ANY active theme's
  * folder and assign it to a Page (slug: home) to preview the new Ocean Alliance
- * Network design at /home — WITHOUT activating the full theme or touching the
+ * Network design at /home, WITHOUT activating the full theme or touching the
  * existing homepage at /.
  *
  * It loads the ocean theme's CSS + JS directly from the inactive
@@ -86,7 +86,7 @@ $OAN_URI = get_site_url() . '/wp-content/themes/oceanalliancenetwork';
         <h1 class="hero-title">We are <em>stewards</em><br/>of the living ocean.</h1>
         <p class="hero-sub">Ocean Alliance Network unites scientists, storytellers, and coastal communities to protect what connects us all.</p>
         <div class="hero-cta">
-            <a href="<?php echo esc_url(site_url('/donate/')); ?>" class="btn btn--primary">Dive in — Donate</a>
+            <a href="<?php echo esc_url(site_url('/donate/')); ?>" class="btn btn--primary">Dive in and donate</a>
             <a href="#mission" class="btn btn--ghost">Explore the depths</a>
         </div>
     </div>
@@ -132,7 +132,7 @@ $OAN_URI = get_site_url() . '/wp-content/themes/oceanalliancenetwork';
     <div class="container wide">
         <div class="film-card reveal">
             <div class="film-media">
-                <img src="<?php echo esc_url($OAN_URI); ?>/assets/img/oan-media-8.jpg" alt="Local Legends — OAN crew on the water" loading="lazy" />
+                <img src="<?php echo esc_url($OAN_URI); ?>/assets/img/oan-media-8.jpg" alt="Local Legends: OAN crew on the water" loading="lazy" />
                 <button class="film-play" aria-label="Play film"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button>
                 <div class="film-shimmer"></div>
             </div>
@@ -174,7 +174,7 @@ $OAN_URI = get_site_url() . '/wp-content/themes/oceanalliancenetwork';
                 <a href="<?php echo esc_url(site_url('/community/')); ?>" class="btn btn--primary">Apply to be an Ambassador</a>
             </div>
             <div class="ambassador-photo reveal">
-                <img src="<?php echo esc_url($OAN_URI); ?>/assets/img/oan-media-9.jpg" alt="Local Legends Live — OAN community event" loading="lazy" />
+                <img src="<?php echo esc_url($OAN_URI); ?>/assets/img/oan-media-9.jpg" alt="Local Legends Live: OAN community event" loading="lazy" />
                 <span class="photo-caption">Local Legends Live</span>
             </div>
         </div>

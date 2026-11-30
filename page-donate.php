@@ -24,7 +24,7 @@ $uri = get_template_directory_uri();
         <div class="donate-card reveal">
             <div class="donate-form">
                 <h2 class="section-title" style="font-size:2rem">Make a donation</h2>
-                <p class="donate-subtitle">Choose an amount below — you'll be redirected to our secure Stripe checkout to complete your gift.</p>
+                <p class="donate-subtitle">Choose an amount below. You'll be redirected to our secure Stripe checkout to complete your gift.</p>
 
                 <div class="donate-frequency">
                     <label class="freq-opt"><input type="radio" name="freq" value="one" checked><span>One-time</span></label>
@@ -56,9 +56,9 @@ $uri = get_template_directory_uri();
                 <span class="mega-tag">Founding Supporter Circle</span>
                 <h3>Where your gift goes</h3>
                 <ul class="impact-list">
-                    <li><strong>$100</strong> — Funds a student filmmaker's kit for the season.</li>
-                    <li><strong>$500</strong> — Supports a Local Legends episode from script to screen.</li>
-                    <li><strong>$2,500</strong> — Underwrites an ambassador-led coastal cleanup program.</li>
+                    <li><strong>$100</strong> funds a student filmmaker's kit for the season.</li>
+                    <li><strong>$500</strong> supports a Local Legends episode from script to screen.</li>
+                    <li><strong>$2,500</strong> underwrites an ambassador-led coastal cleanup program.</li>
                 </ul>
                 <div class="aside-divider"></div>
                 <p class="aside-note">All gifts are tax-deductible. <a href="<?php echo esc_url(oan_anchor_url('about', 'fiscal-sponsor')); ?>">Tax ID info →</a></p>

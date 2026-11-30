@@ -7,6 +7,9 @@
 
 if (!defined('ABSPATH')) exit;
 
+// Bump to push an edited sample blog post to an install that already has it.
+if (!defined('OAN_SAMPLE_POST_VERSION')) define('OAN_SAMPLE_POST_VERSION', '2');
+
 /**
  * Theme setup: title-tag, featured images, custom logo, menus.
  */
@@ -52,15 +55,15 @@ function oan_assets() {
     // / CDN static-asset caches to fetch the new file after every deploy.
     wp_enqueue_style('oan-style', $uri . '/assets/css/style.css', array(), filemtime($path . '/assets/css/style.css'));
 
-    // Page-specific stylesheet — NOT loaded on the homepage.
+    // Page-specific stylesheet, not loaded on the homepage.
     if (!is_front_page()) {
         wp_enqueue_style('oan-pages', $uri . '/assets/css/pages.css', array('oan-style'), filemtime($path . '/assets/css/pages.css'));
     }
 
-    // Main interactions: scroll-depth, bubble canvas, mega menu, reveal, counters.
+    // Main interactions: scroll depth, mega menu, reveal, counters, lightbox.
     wp_enqueue_script('oan-main', $uri . '/assets/js/main.js', array(), filemtime($path . '/assets/js/main.js'), true);
 
-    // Donate page script — only on the Donate page template.
+    // Donate page script, only on the Donate page template.
     if (is_page_template('page-donate.php')) {
         wp_enqueue_script('oan-donate', $uri . '/assets/js/donate.js', array(), filemtime($path . '/assets/js/donate.js'), true);
     }
@@ -104,7 +107,7 @@ function oan_open($slug) {
  * Helper: themed excerpt / fallback when a post has no excerpt.
  */
 function oan_fallback_excerpt() {
-    return __('Ocean Alliance Network — protecting the blue planet, together.', 'ocean-alliance');
+    return __('Ocean Alliance Network: Collaboration. Conservation. Culture. Future.', 'ocean-alliance');
 }
 
 /**
@@ -124,7 +127,7 @@ function oan_anchor_url($slug, $anchor) {
 
 /**
  * On theme activation: create the four core Pages + set the static front page.
- * Idempotent — only creates pages that don't already exist.
+ * Idempotent: only creates pages that don't already exist.
  */
 function oan_on_activate() {
     $pages = array(
@@ -149,7 +152,7 @@ function oan_on_activate() {
         }
     }
 
-    // Set the front page to show front-page.php (a "static" homepage).
+    // Update the front page to show front-page.php (a "static" homepage).
     $home = get_page_by_path('home');
     if (!$home) {
         $home_id = wp_insert_post(array(
@@ -165,30 +168,10 @@ function oan_on_activate() {
     update_option('show_on_front', 'page');
     update_option('page_on_front', $home_id);
 
-    // Seed a sample blog post (idempotent — version-gated).
+    // Seed the sample blog post (idempotent, version-gated).
     if (get_option('oan_posts_seeded') !== '1') {
         if (!get_page_by_path('state-of-our-oceans-2026', OBJECT, 'post')) {
-            wp_insert_post(array(
-                'post_title'   => 'The State of Our Oceans: What 2026 Tells Us',
-                'post_name'    => 'state-of-our-oceans-2026',
-                'post_status'  => 'publish',
-                'post_type'    => 'post',
-                'post_excerpt' => 'Coral reefs have lost half their living cover. Sea temperatures keep breaking records. But protected areas work — and the Ocean Alliance Network is accelerating recovery through storytelling, technology, and community action.',
-                'post_content' => '<p>The ocean covers 71 percent of our planet. It produces more than half the oxygen we breathe, regulates our climate, and feeds billions of people. Yet it is changing faster than at any point in human history.</p>' . "\n\n" .
-                    '<h2>The numbers</h2>' . "\n" .
-                    '<p>Coral reefs, which support roughly 25 percent of all marine species, have lost half their living coral cover in the past 50 years. Sea surface temperatures continue to break records. Marine populations declined by 36 percent between 1970 and 2019.</p>' . "\n\n" .
-                    '<blockquote>The ocean does not need us. We need the ocean. Every second breath we take comes from it.</blockquote>' . "\n\n" .
-                    '<h2>Where there is hope</h2>' . "\n" .
-                    '<p>Protected marine areas work. When we give ecosystems space to recover, they do. The Ocean Alliance Network exists to accelerate that recovery — through storytelling that moves people, technology that empowers science, and partnerships that turn commitment into action.</p>' . "\n\n" .
-                    '<h3>What OAN is doing</h3>' . "\n" .
-                    '<ul>' . "\n" .
-                    '<li><strong>Storytelling</strong> — Original films like Local Legends and Wave Maker bring the ocean to audiences who may never see it in person.</li>' . "\n" .
-                    '<li><strong>Technology</strong> — Data platforms and monitoring tools that turn research into real-time protection.</li>' . "\n" .
-                    '<li><strong>Community</strong> — A growing network of ambassadors leading cleanups, screenings, and education programs on coastlines around the world.</li>' . "\n" .
-                    '</ul>' . "\n\n" .
-                    '<h2>What you can do</h2>' . "\n" .
-                    '<p>Protection starts with awareness. Share a film. Join a cleanup. Support the work. The ocean connects every one of us — and every one of us has a role in defending it.</p>',
-            ));
+            wp_insert_post(oan_sample_post_args());
         }
         update_option('oan_posts_seeded', '1');
     }
@@ -196,38 +179,64 @@ function oan_on_activate() {
 add_action('after_switch_theme', 'oan_on_activate');
 
 /**
+ * The sample blog post, as post args. The seeder and the updater both
+ * read it, so a fresh install and an older install end up identical.
+ */
+function oan_sample_post_args() {
+    return array(
+        'post_title'   => 'The State of Our Oceans: What 2026 Tells Us',
+        'post_name'    => 'state-of-our-oceans-2026',
+        'post_status'  => 'publish',
+        'post_type'    => 'post',
+        'post_excerpt' => 'Sea temperatures keep breaking records. But protected areas work, and the Ocean Alliance Network is accelerating recovery through storytelling, technology, and community action.',
+        'post_content' => '<p>The ocean produces much of the oxygen we breathe, regulates our climate, and feeds people around the world. Yet it is changing faster than at any point in human history.</p>' . "\n\n" .
+            '<blockquote>The ocean does not need us. We need the ocean.</blockquote>' . "\n\n" .
+            '<h2>Where there is hope</h2>' . "\n" .
+            '<p>Protected marine areas work. When we give ecosystems space to recover, they do. The Ocean Alliance Network exists to accelerate that recovery: through storytelling that moves people, technology that empowers science, and partnerships that turn commitment into action.</p>' . "\n\n" .
+            '<h3>What OAN is doing</h3>' . "\n" .
+            '<ul>' . "\n" .
+            '<li><strong>Storytelling</strong>: Original films like Local Legends and Wave Maker bring the ocean to audiences who may never see it in person.</li>' . "\n" .
+            '<li><strong>Technology</strong>: Data platforms and monitoring tools that turn research into real-time protection.</li>' . "\n" .
+            '<li><strong>Community</strong>: A growing network of ambassadors leading cleanups, screenings, and education programs on coastlines around the world.</li>' .
+            '</ul>' . "\n\n" .
+            '<h2>What you can do</h2>' . "\n" .
+            '<p>Protection starts with awareness. Share a film. Join a cleanup. Support the work. The ocean connects every one of us, and every one of us has a role in defending it.</p>',
+    );
+}
+
+/**
  * Run the post seeder once on init (covers the case where the theme is
- * already active when this code first deploys). Idempotent + gated.
+ * already active when this code first deploys). Idempotent and gated.
  */
 function oan_seed_post_now() {
     if (get_option('oan_posts_seeded') === '1') return;
     if (is_admin()) return;   // front-end only so it never blocks dashboard
     if (!get_page_by_path('state-of-our-oceans-2026', OBJECT, 'post')) {
-        wp_insert_post(array(
-            'post_title'   => 'The State of Our Oceans: What 2026 Tells Us',
-            'post_name'    => 'state-of-our-oceans-2026',
-            'post_status'  => 'publish',
-            'post_type'    => 'post',
-            'post_excerpt' => 'Coral reefs have lost half their living cover. Sea temperatures keep breaking records. But protected areas work — and the Ocean Alliance Network is accelerating recovery through storytelling, technology, and community action.',
-            'post_content' => '<p>The ocean covers 71 percent of our planet. It produces more than half the oxygen we breathe, regulates our climate, and feeds billions of people. Yet it is changing faster than at any point in human history.</p>' . "\n\n" .
-                '<h2>The numbers</h2>' . "\n" .
-                '<p>Coral reefs, which support roughly 25 percent of all marine species, have lost half their living coral cover in the past 50 years. Sea surface temperatures continue to break records. Marine populations declined by 36 percent between 1970 and 2019.</p>' . "\n\n" .
-                '<blockquote>The ocean does not need us. We need the ocean. Every second breath we take comes from it.</blockquote>' . "\n\n" .
-                '<h2>Where there is hope</h2>' . "\n" .
-                '<p>Protected marine areas work. When we give ecosystems space to recover, they do. The Ocean Alliance Network exists to accelerate that recovery — through storytelling that moves people, technology that empowers science, and partnerships that turn commitment into action.</p>' . "\n\n" .
-                '<h3>What OAN is doing</h3>' . "\n" .
-                '<ul>' . "\n" .
-                '<li><strong>Storytelling</strong> — Original films like Local Legends and Wave Maker bring the ocean to audiences who may never see it in person.</li>' . "\n" .
-                '<li><strong>Technology</strong> — Data platforms and monitoring tools that turn research into real-time protection.</li>' . "\n" .
-                '<li><strong>Community</strong> — A growing network of ambassadors leading cleanups, screenings, and education programs on coastlines around the world.</li>' . "\n" .
-                '</ul>' . "\n\n" .
-                '<h2>What you can do</h2>' . "\n" .
-                '<p>Protection starts with awareness. Share a film. Join a cleanup. Support the work. The ocean connects every one of us — and every one of us has a role in defending it.</p>',
-        ));
+        wp_insert_post(oan_sample_post_args());
     }
     update_option('oan_posts_seeded', '1');
 }
 add_action('init', 'oan_seed_post_now', 50);
+
+/**
+ * Bring an already-published sample post in step with the theme.
+ * Runs once per content version, front-end only, so a copy edit made in
+ * the theme shows on staging without a trip to wp-admin.
+ * Bump OAN_SAMPLE_POST_VERSION to run it again.
+ */
+function oan_update_sample_post() {
+    if (get_option('oan_sample_post_version') === OAN_SAMPLE_POST_VERSION) return;
+    if (is_admin()) return;
+    $post = get_page_by_path('state-of-our-oceans-2026', OBJECT, 'post');
+    if ($post) {
+        $args = oan_sample_post_args();
+        unset($args['post_name'], $args['post_status'], $args['post_type']);
+        $args['ID'] = $post->ID;
+        wp_update_post($args);
+    }
+    update_option('oan_sample_post_version', OAN_SAMPLE_POST_VERSION);
+}
+add_action('init', 'oan_update_sample_post', 60);
 
 /**
  * Ensure the Contact page exists (created once, idempotent).
@@ -264,14 +273,14 @@ add_filter('wp_headers', 'oan_pingback_header');
 /**
  * SEO meta tags + Open Graph + structured data (skill Phase 7).
  * Emits description, OG, Twitter card, and Organization JSON-LD.
- * Respects SEO plugins (Yoast/RankMath) if active — those plugins run
+ * Respects SEO plugins (Yoast/RankMath) if active. Those plugins run
  * later on wp_head and emit their own canonical/description tags.
  */
 function oan_meta_tags() {
     $uri = get_template_directory_uri();
     $default_og = $uri . '/assets/img/oan-media-7.jpg';
     $site_name  = get_bloginfo('name');
-    $desc       = 'The Ocean Alliance Network (OAN) brings together leaders, innovators, influencers, and communities to protect our oceans through storytelling, technology, and strategic partnerships.';
+    $desc       = 'Ocean Alliance Network brings people, ideas, and resources together to protect our waters, celebrate Indigenous cultures, and create opportunities for the next generation.';
 
     // Per-page description: excerpt on singular, default elsewhere.
     if (is_singular() && has_excerpt()) {

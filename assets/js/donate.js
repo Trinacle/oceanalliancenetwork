@@ -1,5 +1,5 @@
 /* ============================================================
-   OCEAN ALLIANCE NETWORK — Donate page interactions
+   OCEAN ALLIANCE NETWORK: Donate page interactions
    Enqueued only on the Donate page template.
    Extracted from the original static donate.html inline <script>.
    ============================================================ */
@@ -23,7 +23,7 @@
     });
   });
 
-  // Tier "Select" buttons — load the tier amount into the form
+  // Tier "Select" buttons: load the tier amount into the form
   tierBtns.forEach(function (b) {
     b.addEventListener('click', function (e) {
       e.preventDefault();
@@ -59,7 +59,7 @@
 
     var STRIPE_LINK = 'https://buy.stripe.com/fZu00jbRHeN5dvW6wcgQE00';
     // Stripe donation links accept the amount via the checkout page.
-    // We redirect to the link — the Stripe page shows the amount field.
+    // We redirect to the link. The Stripe page shows the amount field.
     // If the link supports custom amounts, the user confirms there.
     window.location.href = STRIPE_LINK;
   });

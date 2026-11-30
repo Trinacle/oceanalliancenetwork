@@ -110,7 +110,7 @@ ul{margin:0;padding:0;list-style:none}
 .creature[data-dir="right"]{animation:drift-right var(--dur,90s) linear infinite}
 .creature[data-dir="left"]{animation:drift-left var(--dur,90s) linear infinite}
 
-/* ZONE 1: shallow — 3 creatures visible at start.
+/* ZONE 1: shallow. 3 creatures visible at start.
    Each delay = exactly -50% of duration so creatures START at center-screen.
    Durations doubled for calmer, slower drift. */
 .fish-a{width:min(126px,11vw);top:4vh;opacity:.2;--dur:90s;animation-delay:-45s}
@@ -138,7 +138,7 @@ ul{margin:0;padding:0;list-style:none}
 .c-extra3{top:160vh;width:min(110px,10vw);--fade:.09;--dur:76s;animation-delay:-38s}
 .c-extra4{top:195vh;width:min(130px,12vw);--fade:.1;--dur:92s;animation-delay:-46s}
 
-/* ZONE 4: abyss — whale + creature + fish.
+/* ZONE 4: abyss. Whale, creature and fish.
    Delay = -50% of duration so whale starts at center-screen on load. */
 .creature--whale{
   width:min(320px,28vw);
@@ -255,7 +255,7 @@ ul{margin:0;padding:0;list-style:none}
 .brand{display:flex;align-items:center;gap:12px;color:var(--ink)}
 .brand-mark{width:42px;height:42px;color:var(--accent);transition:transform .6s var(--ease)}
 .brand-logo{height:auto;width:150px;max-width:none;filter:none;transition:transform .6s var(--ease)}
-/* Footer logo is already white — bigger */
+/* Footer logo is already white, so it can be bigger */
 .footer-brand-col .brand-logo{height:auto;width:180px;margin-bottom:20px;filter:none}
 .brand:hover .brand-mark{transform:rotate(-8deg) scale(1.05)}
 .brand:hover .brand-logo{transform:scale(1.03)}
@@ -292,7 +292,7 @@ ul{margin:0;padding:0;list-style:none}
 .has-mega{position:relative}
 .mega-wrap{
   position:absolute;top:100%;left:0;right:0;
-  padding-top:22px;            /* invisible bridge — mouse travels through this */
+  padding-top:22px;            /* invisible bridge: the mouse travels through this */
   opacity:0;visibility:hidden;pointer-events:none;
   transition:opacity .25s var(--ease-out),visibility .25s;
 }
@@ -306,7 +306,7 @@ ul{margin:0;padding:0;list-style:none}
   padding:32px;
   box-shadow:0 30px 80px rgba(0,0,0,.6);
 }
-/* simple 2-column layout — just links, big touch targets */
+/* simple 2-column layout: just links, big touch targets */
 .mega-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 48px}
 .mega-head{
   grid-column:1/-1;display:flex;align-items:center;gap:14px;
@@ -525,7 +525,7 @@ ul{margin:0;padding:0;list-style:none}
   color:rgba(234,246,255,.8);
   margin:0;max-width:60ch;
 }
-/* Article body — white card floating above the dark bg */
+/* Article body: white card floating above the backdrop */
 .post-body-section{
   position:relative;z-index:2;
   padding:0 32px 100px;
@@ -661,7 +661,7 @@ ul{margin:0;padding:0;list-style:none}
 .tiers-note a{color:var(--accent)}
 @media(max-width:900px){.tiers{grid-template-columns:1fr}.tier--featured{transform:none}.tier--featured:hover{transform:translateY(-6px)}}
 
-/* ---------- FOOTER (redesigned — see new rules below) ---------- */
+/* ---------- FOOTER (see the rules further below) ---------- */
 
 /* ---------- REVEAL ANIMATIONS ---------- */
 .reveal{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease-out),transform 1s var(--ease-out)}
@@ -814,9 +814,9 @@ ul{margin:0;padding:0;list-style:none}
   .parallax-bg{background-attachment:scroll}  /* fixed bg is janky on mobile */
 }
 
-/* ---------- FOOTER — "Bioluminescent Deep" ---------- */
+/* ---------- FOOTER: "Bioluminescent Deep" ---------- */
 /* Smooth blend: tall transparent zone at top so the footer fades in
-   gradually from the page background — no hard edge. */
+   gradually from the page background, with no hard edge. */
 #site-footer{
   position:relative;z-index:1;padding:0;border-top:0;overflow:hidden;
   background:
@@ -829,7 +829,7 @@ ul{margin:0;padding:0;list-style:none}
       rgba(2,10,26,.65) 100%),
     url('../img/ocean-deep.webp') center bottom / cover no-repeat;
 }
-/* glowing surface curve at the top — like looking up at the water from below */
+/* glowing surface curve at the top, like looking up at the water from below */
 .footer-surface{
   position:absolute;top:-2px;left:0;right:0;height:140px;
   background:
@@ -864,7 +864,7 @@ ul{margin:0;padding:0;list-style:none}
   padding:240px 32px 40px;            /* tall top padding so footer bg shows more */
   position:relative;z-index:2;
 }
-/* CTA band — the hero moment of the footer */
+/* CTA band: the hero moment of the footer */
 .footer-cta{
   text-align:center;margin-bottom:80px;padding:0 20px;
 }
@@ -883,12 +883,19 @@ ul{margin:0;padding:0;list-style:none}
 }
 .footer-brand-col .brand-logo{height:auto;width:180px;margin-bottom:20px;filter:none}
 .footer-brand-col .footer-tag{
-  font-family:var(--serif);font-size:1.4rem;font-weight:500;margin:0 0 8px;
+  font-family:var(--serif);font-size:1.4rem;font-weight:500;margin:0 0 6px;
+}
+.footer-brand-col .footer-tagline{
+  font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);
+  font-weight:600;margin:0 0 18px;
 }
 .footer-brand-col .footer-mission{
+  color:var(--ink-soft);font-size:14px;margin:0 0 6px;max-width:34ch;line-height:1.6;
+}
+.footer-brand-col .footer-ein{
   color:var(--ink-soft);font-size:14px;margin:0 0 24px;max-width:34ch;line-height:1.6;
 }
-.footer-social{display:flex;gap:10px}
+.footer-social{display:flex;align-items:center;gap:12px}
 .footer-social a{
   width:40px;height:40px;border-radius:12px;
   display:flex;align-items:center;justify-content:center;
@@ -901,6 +908,12 @@ ul{margin:0;padding:0;list-style:none}
   box-shadow:0 0 20px rgba(111,231,196,.2);
 }
 .footer-social svg{width:18px;height:18px}
+/* the @handle sits beside the icon as plain text, not as a tile */
+.footer-social .footer-handle{
+  width:auto;height:auto;border:0;background:none;border-radius:0;
+  font-size:14px;color:var(--ink-soft);box-shadow:none;
+}
+.footer-social .footer-handle:hover{transform:none;box-shadow:none;background:none}
 .footer-col h6{
   font-family:var(--sans);font-size:11px;letter-spacing:.24em;text-transform:uppercase;
   color:var(--accent);margin:0 0 18px;font-weight:600;
