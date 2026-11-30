@@ -31,9 +31,11 @@
   text-align:center;position:relative;z-index:1;
   overflow:hidden;min-height:80vh;display:flex;align-items:center;justify-content:center;
 }
-/* video background for page heroes */
+/* video background for page heroes. The photo underneath is what shows
+   first, so every inner page opens on ocean blue while the video loads. */
 .page-hero-video{
-  position:absolute;inset:0;z-index:0;overflow:hidden;background:#01060f;
+  position:absolute;inset:0;z-index:0;overflow:hidden;
+  background:url('../img/ocean-dolphins.webp') center / cover no-repeat var(--c-sunlit);
 }
 .page-hero-video iframe{
   position:absolute;top:50%;left:50%;
@@ -56,7 +58,7 @@
 .page-hero h1{font-size:clamp(2.4rem,6vw,4.6rem);letter-spacing:-.025em;line-height:1.02;margin-bottom:20px;text-shadow:0 2px 24px rgba(0,0,0,.5)}
 .page-hero .lead{margin:0 auto;text-shadow:0 2px 12px rgba(0,0,0,.4)}
 .page-hero .eyebrow{text-shadow:0 1px 8px rgba(0,0,0,.3)}
-/* Compact hero — for pages without video (Contact) */
+/* Compact hero: for pages without video (Contact) */
 .page-hero--compact{
   min-height:auto;padding:calc(var(--header-h) + 40px) 32px 20px;
 }
@@ -64,7 +66,7 @@
 /* ---------- INFO CARD (fiscal sponsor) ---------- */
 .info-card{
   display:grid;grid-template-columns:1.6fr 1fr;gap:48px;align-items:center;
-  background:rgba(6,26,48,.5);border:1px solid var(--line);
+  background:var(--navy-glass);border:1px solid var(--line);
   backdrop-filter:blur(10px);border-radius:24px;padding:48px;
 }
 .info-card .lead{margin:18px 0 28px}
@@ -138,7 +140,7 @@
 /* ---------- VIDEO GRID ---------- */
 .video-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .video-card{
-  background:rgba(6,26,48,.5);border:1px solid var(--line);border-radius:18px;overflow:hidden;
+  background:var(--navy-glass);border:1px solid var(--line);border-radius:18px;overflow:hidden;
   transition:transform .5s var(--ease-out),border-color .4s;
 }
 .video-card:hover{transform:translateY(-8px);border-color:rgba(111,231,196,.3)}
@@ -165,7 +167,7 @@
 /* ---------- LEGENDS GRID ---------- */
 .legends-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
 .legend-card{
-  background:rgba(6,26,48,.5);border:1px solid var(--line);border-radius:18px;overflow:hidden;
+  background:var(--navy-glass);border:1px solid var(--line);border-radius:18px;overflow:hidden;
   transition:transform .5s var(--ease-out),border-color .4s;
 }
 .legend-card:hover{transform:translateY(-8px);border-color:rgba(111,231,196,.3)}
@@ -227,7 +229,7 @@
 /* ---------- BLOG GRID ---------- */
 .blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .blog-card{
-  background:rgba(6,26,48,.5);border:1px solid var(--line);border-radius:18px;overflow:hidden;
+  background:var(--navy-glass);border:1px solid var(--line);border-radius:18px;overflow:hidden;
   transition:transform .5s var(--ease-out),border-color .4s;
 }
 .blog-card:hover{transform:translateY(-8px);border-color:rgba(111,231,196,.3)}
@@ -264,7 +266,7 @@
 /* ---------- DONATION CARD ---------- */
 .donate-card{
   display:grid;grid-template-columns:1.5fr 1fr;gap:0;
-  background:rgba(6,26,48,.5);border:1px solid var(--line);
+  background:var(--navy-glass);border:1px solid var(--line);
   backdrop-filter:blur(10px);border-radius:24px;overflow:hidden;
 }
 .donate-form{padding:48px}

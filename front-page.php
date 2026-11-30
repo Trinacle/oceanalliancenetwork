@@ -211,7 +211,7 @@ $uri = get_template_directory_uri();
      TURTLE PARALLAX — full-width image break
      ============================================ -->
 <section id="turtle-break" class="parallax-break">
-    <div class="parallax-bg" style="background-image:url('<?php echo esc_url($uri); ?>/assets/img/oan-turtle.jpeg');"></div>
+    <div class="parallax-bg" style="background-image:url('<?php echo esc_url($uri); ?>/assets/img/ocean-turtle.webp');"></div>
     <div class="parallax-overlay"></div>
     <div class="container narrow center parallax-content">
         <div class="reveal">
@@ -277,7 +277,8 @@ $uri = get_template_directory_uri();
 </section>
 
 <!-- ============================================
-     STRATEGIC ADVISORS (white bg, with IG reels) — moved BEFORE Luau
+     STRATEGIC ADVISORS (white bg): reel thumbnails that link to Instagram.
+     Still frames only. No embeds, so like and view counts never show.
      ============================================ -->
 <section id="advisor-spotlight" class="section white-section">
     <div class="container">
@@ -287,18 +288,27 @@ $uri = get_template_directory_uri();
             <p class="lead">Celebrities, scientists, and ocean advocates who lend their voice, expertise, and platform to the Ocean Alliance Network.</p>
         </div>
         <div class="reels-grid">
-            <a class="reel-card reveal" href="https://www.instagram.com/oceanalliancenetwork/reel/DZVLvIzBXKI/" target="_blank" rel="noopener">
-                <div class="reel-thumb"><iframe src="https://www.instagram.com/reel/DZVLvIzBXKI/embed/" loading="lazy" scrolling="no" allowtransparency="true" title="OAN advisor reel"></iframe></div>
-                <span class="reel-label">Featured Advisor</span>
-            </a>
-            <a class="reel-card reveal" href="https://www.instagram.com/oceanalliancenetwork/reel/DXaGLv0SPm2/" target="_blank" rel="noopener">
-                <div class="reel-thumb"><iframe src="https://www.instagram.com/reel/DXaGLv0SPm2/embed/" loading="lazy" scrolling="no" allowtransparency="true" title="OAN advisor reel"></iframe></div>
-                <span class="reel-label">Featured Advisor</span>
-            </a>
-            <a class="reel-card reveal" href="https://www.instagram.com/oceanalliancenetwork/reel/DXXnyqVhHbm/" target="_blank" rel="noopener">
-                <div class="reel-thumb"><iframe src="https://www.instagram.com/reel/DXXnyqVhHbm/embed/" loading="lazy" scrolling="no" allowtransparency="true" title="OAN advisor reel"></iframe></div>
-                <span class="reel-label">Featured Advisor</span>
-            </a>
+            <?php
+            // Name and note are the captions on the reels themselves.
+            $reels = array(
+                'DZVLvIzBXKI' => array('name' => 'David Chokachi', 'note' => 'Strategic Advisor'),
+                'DXaGLv0SPm2' => array('name' => 'Chad Penry',    'note' => 'OAN Board of Directors, Altamont Family'),
+                'DXXnyqVhHbm' => array('name' => 'Jimmy Thomas',   'note' => 'Streamer'),
+            );
+            foreach ($reels as $reel_id => $reel) { ?>
+                <a class="reel-card reveal" href="https://www.instagram.com/oceanalliancenetwork/reel/<?php echo esc_attr($reel_id); ?>/" target="_blank" rel="noopener">
+                    <div class="reel-thumb">
+                        <img src="<?php echo esc_url($uri); ?>/assets/img/reels/<?php echo esc_attr($reel_id); ?>.webp" alt="<?php echo esc_attr($reel['name']); ?> in an Ocean Alliance Network reel" loading="lazy" width="540" height="960"/>
+                        <span class="reel-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+                        <span class="reel-ig" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span>
+                    </div>
+                    <div class="reel-body">
+                        <span class="reel-label">Watch on Instagram</span>
+                        <h3 class="reel-name"><?php echo esc_html($reel['name']); ?></h3>
+                        <p class="reel-note"><?php echo esc_html($reel['note']); ?></p>
+                    </div>
+                </a>
+            <?php } ?>
         </div>
     </div>
 </section>

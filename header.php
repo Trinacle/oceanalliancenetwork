@@ -19,19 +19,14 @@
 
 <a class="skip-link" href="#main"><?php esc_html_e('Skip to content', 'ocean-alliance'); ?></a>
 
-<!-- DEPTH CANVAS — bubbles / particles overlay -->
-<canvas id="depth-canvas"></canvas>
-
-<!-- OCEAN BACKGROUND — two fixed layers that crossfade on scroll -->
+<!-- OCEAN BACKGROUND: two fixed layers that crossfade on scroll.
+     Shallow layer carries the dolphin photo, so the page never loads black. -->
 <div id="ocean-bg" aria-hidden="true">
     <div class="ocean-layer ocean-shallow"></div>
     <div class="ocean-layer ocean-deep"></div>
-    <div class="caustics"></div>
-    <div class="light-shaft light-shaft--1"></div>
-    <div class="light-shaft light-shaft--2"></div>
 </div>
 
-<!-- MARINE LIFE — scrolls WITH the page (not fixed).
+<!-- MARINE LIFE: scrolls WITH the page (not fixed).
      Spread across document height so 1-2 visible at each scroll depth. -->
 <div class="marine-life" aria-hidden="true">
     <?php $creature_uri = get_template_directory_uri() . '/assets/img/creatures'; ?>
@@ -235,7 +230,7 @@
         </details>
         <details <?php oan_open('media'); ?>>
             <summary>Media</summary>
-            <a href="<?php echo esc_url(oan_anchor_url('media', 'students')); ?>">Video Commercials — Students</a>
+            <a href="<?php echo esc_url(oan_anchor_url('media', 'students')); ?>">Student Video Commercials</a>
             <a href="<?php echo esc_url(oan_anchor_url('media', 'wavemaker')); ?>">Wave Maker</a>
             <a href="<?php echo esc_url(oan_anchor_url('media', 'local-legends')); ?>">Local Legends</a>
             <a href="<?php echo esc_url(oan_anchor_url('media', 'conferences')); ?>">Conferences &amp; Summits</a>

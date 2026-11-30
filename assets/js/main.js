@@ -1,16 +1,20 @@
 /* ============================================================
-   OCEAN ALLIANCE NETWORK — Interactions
-   - Scroll-driven ocean depth (gradient + gauge)
-   - Rising bubble particle canvas
-   - Mega-menu / mobile drawer
-   - Reveal-on-scroll + animated counters
+   OCEAN ALLIANCE NETWORK: Interactions
+   - Scroll depth (backdrop crossfade, header, gauge)
+   - Mega menu / mobile drawer
+   - Reveal on scroll + animated counters
+   - Event gallery lightbox
    ============================================================ */
 (function(){
   'use strict';
 
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- 1. SCROLL DEPTH (gradient + header + gauge) ---------- */
+  /* How far the deep layer is allowed to cover the photo layer at the
+     bottom of a long page. 1 would hide the ocean photo completely. */
+  const DEEP_MAX = 0.62;
+
+  /* ---------- 1. SCROLL DEPTH (backdrop + header + gauge) ---------- */
   const header   = document.getElementById('site-header');
   const bg       = document.getElementById('ocean-bg');
   const oceanDeep = bg ? bg.querySelector('.ocean-deep') : null;
@@ -37,9 +41,9 @@
       const docH = document.documentElement.scrollHeight - window.innerHeight;
       const p = docH > 0 ? Math.min(st / docH, 1) : 0;
 
-      // Crossfade: shallow layer fades out, deep layer fades in.
-      // Opacity is GPU-accelerated → smooth, no banding or sliding.
-      if(oceanDeep) oceanDeep.style.opacity = p;
+      // Crossfade: the deep layer fades in over the photo layer, but only
+      // part way, so the ocean photo stays with the visitor all the way down.
+      if(oceanDeep) oceanDeep.style.opacity = Math.min(p * 1.15, 1) * DEEP_MAX;
 
       // header solidifies after first breath
       if(header) header.classList.toggle('scrolled', st > 60);
@@ -60,59 +64,7 @@
   window.addEventListener('scroll', onScroll, {passive:true});
   onScroll();
 
-  /* ---------- 2. BUBBLE CANVAS ---------- */
-  const canvas = document.getElementById('depth-canvas');
-  if(canvas && !prefersReduced){
-    const ctx = canvas.getContext('2d');
-    let w, h, bubbles = [];
-    const COUNT = window.innerWidth < 768 ? 22 : 48;
-
-    function resize(){
-      w = canvas.width = window.innerWidth;
-      h = canvas.height = window.innerHeight;
-    }
-    function spawn(init){
-      bubbles.push({
-        x: Math.random() * w,
-        y: init ? Math.random() * h : h + 20,
-        r: Math.random() * 4 + 1,
-        vy: Math.random() * 0.6 + 0.3,
-        vx: (Math.random() - 0.5) * 0.4,
-        a: Math.random() * 0.4 + 0.1,
-        wobble: Math.random() * Math.PI * 2,
-      });
-    }
-    function reset(){
-      resize();
-      bubbles = [];
-      for(let i=0;i<COUNT;i++) spawn(true);
-    }
-    function tick(){
-      ctx.clearRect(0,0,w,h);
-      for(let i=bubbles.length-1;i>=0;i--){
-        const b = bubbles[i];
-        b.wobble += 0.02;
-        b.y -= b.vy;
-        b.x += b.vx + Math.sin(b.wobble) * 0.3;
-        if(b.y < -10){ bubbles.splice(i,1); spawn(false); continue; }
-        ctx.beginPath();
-        ctx.arc(b.x, b.y, b.r, 0, Math.PI*2);
-        ctx.fillStyle = `rgba(180, 240, 255, ${b.a})`;
-        ctx.fill();
-        // highlight
-        ctx.beginPath();
-        ctx.arc(b.x - b.r*0.3, b.y - b.r*0.3, b.r*0.4, 0, Math.PI*2);
-        ctx.fillStyle = `rgba(255,255,255,${b.a*0.8})`;
-        ctx.fill();
-      }
-      requestAnimationFrame(tick);
-    }
-    reset();
-    tick();
-    window.addEventListener('resize', reset);
-  }
-
-  /* ---------- 3. MOBILE DRAWER ---------- */
+  /* ---------- 2. MOBILE DRAWER ---------- */
   const toggle = document.getElementById('menu-toggle');
   const drawer = document.getElementById('mobile-drawer');
   if(toggle && drawer){
@@ -128,7 +80,7 @@
     }));
   }
 
-  /* ---------- 4. REVEAL ON SCROLL ---------- */
+  /* ---------- 3. REVEAL ON SCROLL ---------- */
   const reveals = document.querySelectorAll('.reveal');
   if(prefersReduced){
     reveals.forEach(r => r.classList.add('in'));
@@ -146,7 +98,7 @@
     reveals.forEach(r => r.classList.add('in'));
   }
 
-  /* ---------- 5. ANIMATED COUNTERS ---------- */
+  /* ---------- 4. ANIMATED COUNTERS ---------- */
   const counters = document.querySelectorAll('.stat-num');
   if(prefersReduced){
     counters.forEach(c => c.textContent = c.dataset.count + (c.dataset.suffix || ''));
@@ -173,7 +125,7 @@
     counters.forEach(c => cio.observe(c));
   }
 
-  /* ---------- 6. FILM PLAY (placeholder modal hook) ---------- */
+  /* ---------- 5. FILM PLAY (placeholder modal hook) ---------- */
   document.querySelectorAll('.film-play').forEach(btn=>{
     btn.addEventListener('click', ()=>{
       // In production this opens a lightbox with the actual video.
@@ -184,7 +136,7 @@
     });
   });
 
-  /* ---------- 7. CLOSE MEGA ON ESC / CLICK OUT ---------- */
+  /* ---------- 6. CLOSE MEGA ON ESC / CLICK OUT ---------- */
   document.addEventListener('keydown', (e)=>{
     if(e.key === 'Escape' && drawer && drawer.classList.contains('open')){
       drawer.classList.remove('open');
@@ -193,7 +145,7 @@
     }
   });
 
-  /* ---------- 8. LIGHTBOX GALLERY ---------- */
+  /* ---------- 7. LIGHTBOX GALLERY ---------- */
   var lb = document.getElementById('lightbox');
   var lbImg = document.getElementById('lightbox-img');
   var lbClose = document.getElementById('lightbox-close');

@@ -1,31 +1,40 @@
 /* ============================================================
-   OCEAN ALLIANCE NETWORK — Theme Stylesheet
-   Concept: "Descend Into the Deep"
-   - Fixed ocean gradient darkens as user scrolls
-   - Light shafts, caustics, rising bubbles
+   OCEAN ALLIANCE NETWORK: Theme Stylesheet
+   Concept: "Open Ocean"
+   - A real ocean photo sits behind every page and stays visible
+     all the way down (two fixed layers, gentle crossfade on scroll)
+   - Mid-ocean blues and ocean sand, never black
    - Modern editorial type (Fraunces + Inter)
    ============================================================ */
 
 /* ---------- TOKENS ---------- */
 :root{
-  /* depth stops (top -> bottom) — deepened, less cyan, more sophisticated ocean */
-  --c-surface:   #2b6f9e;   /* was #5fc8f0 (too cyan) — now a muted steel-blue surface */
-  --c-shallow:   #1a5680;
-  --c-sunlit:    #0e4267;
-  --c-twilight:  #0a3252;
-  --c-midnight:  #062039;
-  --c-abyss:     #01060f;
+  /* Depth stops (top to bottom). Mid-ocean blues that stay light
+     enough to read on. The deepest stop is navy, not black. */
+  --c-surface:   #2f86b8;   /* sunlit open water */
+  --c-shallow:   #2270a2;
+  --c-sunlit:    #1a5d8a;
+  --c-twilight:  #154d75;
+  --c-midnight:  #104064;
+  --c-abyss:     #0d3454;
 
-  --accent:      #6fe7c4;   /* bio-luminescent teal */
+  /* Ocean sand: the warm light color for readable sections and logo tiles */
+  --sand:        #f6f1e7;
+  --sand-deep:   #ebe3d4;
+  --sand-ink:    #14304a;
+  --sand-ink-soft:#4b6076;
+
+  --accent:      #6fe7c4;   /* sea-glass teal */
   --accent-2:    #4cc9f0;   /* electric blue */
   --coral:       #ff8a5b;   /* warm contrast */
 
   --ink:         #eaf6ff;
-  --ink-soft:    rgba(234,246,255,0.72);
-  --ink-faint:   rgba(234,246,255,0.45);
-  --line:        rgba(255,255,255,0.12);
-  --glass:       rgba(255,255,255,0.06);
-  --glass-strong:rgba(255,255,255,0.1);
+  --ink-soft:    rgba(234,246,255,0.78);
+  --ink-faint:   rgba(234,246,255,0.5);
+  --line:        rgba(255,255,255,0.14);
+  --glass:       rgba(255,255,255,0.07);
+  --glass-strong:rgba(255,255,255,0.12);
+  --navy-glass:  rgba(10,45,74,0.55);
 
   --serif: "Fraunces", Georgia, serif;
   --sans:  "Inter", system-ui, -apple-system, sans-serif;
@@ -44,7 +53,7 @@ body{
   margin:0;
   font-family:var(--sans);
   color:var(--ink);
-  background:var(--c-abyss);
+  background:var(--c-sunlit);
   line-height:1.6;
   -webkit-font-smoothing:antialiased;
   overflow-x:hidden;
@@ -57,59 +66,32 @@ em{font-style:italic;color:var(--accent)}
 ul{margin:0;padding:0;list-style:none}
 
 /* ---------- OCEAN BACKGROUND ---------- */
-/* OCEAN BACKGROUND — two fixed layers that crossfade on scroll.
-   Shallow (light blue) is on top at full opacity; Deep (dark abyss)
-   sits underneath and fades in via JS opacity as you scroll.
-   GPU-accelerated opacity = buttery smooth, no banding, no sliding. */
+/* Two fixed layers. The shallow layer carries the dolphin photo under a
+   navy tint, so the page opens on the ocean, not on black. The deep layer
+   sits underneath and fades in (part way, see main.js) as you scroll. */
 #ocean-bg{position:fixed;inset:0;z-index:-3}
 .ocean-layer{position:absolute;inset:0}
 .ocean-shallow{
-  background:linear-gradient(180deg,
-    var(--c-surface) 0%,
-    var(--c-shallow) 30%,
-    var(--c-sunlit) 70%,
-    var(--c-twilight) 100%);
+  background:
+    linear-gradient(180deg,
+      rgba(21,77,117,.70) 0%,
+      rgba(21,77,117,.62) 38%,
+      rgba(18,69,104,.72) 72%,
+      var(--c-twilight) 100%),
+    url('../img/ocean-dolphins.webp') center / cover no-repeat;
 }
 .ocean-deep{
   background:linear-gradient(180deg,
-    var(--c-twilight) 0%,
-    var(--c-midnight) 40%,
-    #001829 100%);
-  opacity:0;                       /* JS fades this 0→1 as you scroll */
+    #1a6090 0%,
+    #154d75 45%,
+    #0f3a5c 100%);
+  opacity:0;                       /* JS fades this in as you scroll */
   will-change:opacity;
-}
-/* moving underwater light (caustics) */
-.caustics{
-  position:absolute;inset:-20% -20%;
-  background:
-    radial-gradient(40% 30% at 20% 10%, rgba(255,255,255,.18), transparent 60%),
-    radial-gradient(35% 25% at 75% 5%, rgba(255,255,255,.12), transparent 60%),
-    radial-gradient(50% 40% at 50% 0,  rgba(180,240,255,.10), transparent 70%);
-  filter:blur(20px);
-  animation:caustics 18s ease-in-out infinite alternate;
-  mix-blend-mode:screen;opacity:.7;
-}
-@keyframes caustics{
-  0%{transform:translate3d(-2%,-1%,0) scale(1.05)}
-  100%{transform:translate3d(3%,2%,0) scale(1.12)}
-}
-/* god-rays */
-.light-shaft{
-  position:absolute;top:-10%;width:18vw;height:120vh;
-  background:linear-gradient(180deg, rgba(255,255,255,.16), transparent 70%);
-  transform-origin:top center;filter:blur(8px);
-  mix-blend-mode:screen;opacity:.5;
-}
-.light-shaft--1{left:14%;transform:rotate(8deg);animation:sway 12s ease-in-out infinite alternate}
-.light-shaft--2{left:62%;transform:rotate(-6deg);animation:sway 16s ease-in-out infinite alternate-reverse}
-@keyframes sway{
-  0%{transform:rotate(8deg) translateX(-10px);opacity:.35}
-  100%{transform:rotate(4deg) translateX(20px);opacity:.6}
 }
 
 /* ---------- MARINE LIFE ---------- */
 /* Scrolls WITH the page. All creatures extra-faded so they read as
-   distant shadows — never distracting from content. */
+   distant shadows and never distract from content. */
 .marine-life{
   position:absolute;top:0;left:0;width:100%;
   pointer-events:none;z-index:-1;
@@ -184,11 +166,6 @@ ul{margin:0;padding:0;list-style:none}
   100%{transform:translateX(-30vw) translateY(0)}
 }
 
-/* bubble canvas */
-#depth-canvas{
-  position:fixed;inset:0;z-index:-2;pointer-events:none;
-}
-
 /* ---------- DEPTH GAUGE ---------- */
 #depth-gauge{
   position:fixed;right:28px;top:50%;transform:translateY(-50%);
@@ -258,18 +235,18 @@ ul{margin:0;padding:0;list-style:none}
 .btn-mini:hover{border-bottom-color:var(--accent)}
 
 /* ---------- HEADER ---------- */
-/* Always has the glass background — no scroll toggle needed */
+/* Always has the glass background: no scroll toggle needed */
 #site-header{
   position:fixed;top:0;left:0;right:0;z-index:50;
   height:var(--header-h);
   display:flex;align-items:center;
-  background:rgba(3,16,30,.55);
+  background:rgba(13,52,84,.5);
   backdrop-filter:blur(18px) saturate(140%);
   box-shadow:0 1px 0 var(--line);
   transition:background .4s var(--ease);
 }
 #site-header.scrolled{
-  background:rgba(3,16,30,.7);
+  background:rgba(13,52,84,.7);
 }
 .header-inner{
   width:100%;max-width:1500px;margin:0 auto;padding:0 32px;
@@ -324,7 +301,7 @@ ul{margin:0;padding:0;list-style:none}
 .mega{
   left:50%;transform:translateX(-50%);
   width:min(820px,92vw);
-  background:rgba(4,20,38,.92);backdrop-filter:blur(22px) saturate(140%);
+  background:rgba(13,52,84,.94);backdrop-filter:blur(22px) saturate(140%);
   border:1px solid var(--line);border-radius:18px;
   padding:32px;
   box-shadow:0 30px 80px rgba(0,0,0,.6);
@@ -361,7 +338,7 @@ ul{margin:0;padding:0;list-style:none}
 
 #mobile-drawer{
   position:fixed;inset:0;z-index:49;
-  background:rgba(3,16,30,.96);backdrop-filter:blur(20px);
+  background:rgba(13,52,84,.97);backdrop-filter:blur(20px);
   padding:calc(var(--header-h) + 30px) 32px 40px;
   transform:translateX(100%);transition:transform .5s var(--ease-out);
   overflow-y:auto;
@@ -387,9 +364,14 @@ ul{margin:0;padding:0;list-style:none}
   padding:calc(var(--header-h) + 40px) 32px 80px;
   overflow:hidden;
 }
-/* hero background — YouTube video scaled to cover.
-   Extra height crops the bottom where YouTube controls appear. */
-.hero-bg{position:absolute;inset:0;z-index:0;overflow:hidden;background:#01060f;}
+/* hero background: the YouTube video scaled to cover.
+   Extra height crops the bottom where YouTube controls appear.
+   The dolphin photo underneath shows while the video loads, so the
+   first paint is ocean blue, never black. */
+.hero-bg{
+  position:absolute;inset:0;z-index:0;overflow:hidden;
+  background:url('../img/ocean-dolphins.webp') center / cover no-repeat var(--c-sunlit);
+}
 .hero-yt-wrapper{
   position:absolute;top:50%;left:50%;
   width:100vw;height:56.25vw;       /* 16:9 ratio */
@@ -436,6 +418,18 @@ ul{margin:0;padding:0;list-style:none}
 @keyframes wheel{0%{opacity:0;transform:translate(-50%,0)}40%{opacity:1}80%{opacity:0;transform:translate(-50%,12px)}}
 .scroll-cue-text{font-size:10px;letter-spacing:.3em}
 
+/* ---------- PHOTO SECTION (a real ocean photo behind a whole section) ---------- */
+/* Put the photo on the section with an inline background-image.
+   The ::before tint keeps light text readable on any photo. */
+.sec-photo{
+  position:relative;isolation:isolate;
+  background-size:cover;background-position:center;
+}
+.sec-photo::before{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(180deg,rgba(16,64,100,.66) 0%,rgba(16,64,100,.74) 55%,rgba(13,52,84,.86) 100%);
+}
+
 /* ---------- STATS ---------- */
 .stats-grid{
   display:grid;grid-template-columns:repeat(4,1fr);gap:32px;
@@ -478,16 +472,16 @@ ul{margin:0;padding:0;list-style:none}
 .campaign-card p{font-size:14px;color:var(--ink-soft);margin:0}
 @media(max-width:900px){.campaigns-grid{grid-template-columns:1fr}}
 
-/* ---------- WHITE SECTION (full-width light bg) ---------- */
+/* ---------- WHITE SECTION (full-width light bg, now ocean sand) ---------- */
 .white-section{
-  background:#f5f8fa;
-  color:#1a2a38;
+  background:var(--sand);
+  color:var(--sand-ink);
   position:relative;
   z-index:2;
 }
 .white-section .eyebrow{color:#0a4f78}
-.white-section .section-title{color:#0a2a48}
-.white-section .lead{color:#44566a}
+.white-section .section-title{color:var(--sand-ink)}
+.white-section .lead{color:var(--sand-ink-soft)}
 .white-section .campaign-card{
   background:#fff;
   border:1px solid #e0e8ef;
@@ -608,7 +602,7 @@ ul{margin:0;padding:0;list-style:none}
 .film-card{
   display:grid;grid-template-columns:1.1fr 1fr;gap:0;
   border-radius:24px;overflow:hidden;
-  background:rgba(6,26,48,.5);border:1px solid var(--line);
+  background:var(--navy-glass);border:1px solid var(--line);
   backdrop-filter:blur(10px);
 }
 .film-media{position:relative;min-height:420px;overflow:hidden;background:#000}
@@ -690,7 +684,7 @@ ul{margin:0;padding:0;list-style:none}
 .ambassador-photo:hover img{transform:scale(1.05)}
 .photo-caption{
   position:absolute;bottom:20px;left:20px;
-  background:rgba(3,16,30,.7);backdrop-filter:blur(10px);
+  background:rgba(13,52,84,.72);backdrop-filter:blur(10px);
   padding:8px 16px;border-radius:100px;font-size:12px;
   letter-spacing:.12em;text-transform:uppercase;color:var(--accent);
   border:1px solid var(--line);
@@ -833,7 +827,7 @@ ul{margin:0;padding:0;list-style:none}
       rgba(2,10,26,.35) 40%,
       rgba(2,10,26,.5) 65%,
       rgba(2,10,26,.65) 100%),
-    url('../img/deep-ocean.webp') center bottom / cover no-repeat;
+    url('../img/ocean-deep.webp') center bottom / cover no-repeat;
 }
 /* glowing surface curve at the top — like looking up at the water from below */
 .footer-surface{
@@ -1026,40 +1020,53 @@ ul{margin:0;padding:0;list-style:none}
 .voice-name{font-size:13px;color:var(--accent);margin:0;font-weight:600;letter-spacing:.03em}
 @media(max-width:900px){.voices-grid{grid-template-columns:1fr}}
 
-/* ---------- ADVISOR SPOTLIGHT (reels) ---------- */
+/* ---------- ADVISOR SPOTLIGHT (reel thumbnails) ---------- */
+/* A still frame from each reel, shown as a card that links to the post.
+   No Instagram iframe, so like and view counts never appear. */
 .reels-grid{
   display:grid;grid-template-columns:repeat(3,1fr);gap:24px;
   margin-top:40px;
 }
 .reel-card{
-  display:block;border-radius:18px;overflow:hidden;
-  border:1px solid var(--line);background:var(--glass);
-  transition:transform .5s var(--ease-out),border-color .4s;
+  display:flex;flex-direction:column;border-radius:18px;overflow:hidden;
+  border:1px solid #e0d9cc;
+  background:#fff;
+  transition:transform .5s var(--ease-out),box-shadow .4s,border-color .4s;
   position:relative;
 }
-.reel-card:hover{transform:translateY(-6px);border-color:rgba(111,231,196,.3)}
+.reel-card:hover{transform:translateY(-6px);border-color:#0a7bb0;box-shadow:0 18px 44px rgba(10,42,72,.16)}
 .reel-thumb{
-  position:relative;aspect-ratio:9/16;overflow:hidden;background:#000;
+  position:relative;aspect-ratio:9/16;overflow:hidden;background:var(--c-twilight);
 }
-.reel-thumb iframe{
-  width:100%;height:100%;border:0;display:block;
+.reel-thumb img{
+  width:100%;height:100%;object-fit:cover;display:block;
+  transition:transform 1.2s var(--ease-out);
 }
+.reel-card:hover .reel-thumb img{transform:scale(1.05)}
+.reel-play{
+  position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;
+  border-radius:50%;background:rgba(111,231,196,.95);color:#03241b;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 8px 30px rgba(0,0,0,.35);
+  transition:transform .4s var(--ease-out);
+}
+.reel-play svg{width:26px;height:26px;margin-left:3px}
+.reel-card:hover .reel-play{transform:scale(1.1)}
+.reel-ig{
+  position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;
+  background:rgba(0,0,0,.45);color:#fff;display:flex;align-items:center;justify-content:center;
+  backdrop-filter:blur(6px);
+}
+.reel-ig svg{width:18px;height:18px}
+.reel-body{padding:18px 20px 20px}
 .reel-label{
-  display:block;padding:14px 18px;
+  display:block;
   font-size:11px;letter-spacing:.18em;text-transform:uppercase;
-  color:var(--accent);font-weight:600;text-align:center;
+  color:#0a7bb0;font-weight:600;
 }
+.reel-name{font-family:var(--serif);font-size:1.2rem;color:var(--sand-ink);margin:6px 0 4px}
+.reel-note{font-size:13px;color:var(--sand-ink-soft);margin:0}
 @media(max-width:900px){.reels-grid{grid-template-columns:1fr;max-width:400px;margin-inline:auto}}
-
-/* White-section overrides for advisor spotlight */
-.white-section .reel-card{
-  background:#fff;border:1px solid #e0e8ef;
-  box-shadow:0 4px 20px rgba(10,42,72,.08);
-}
-.white-section .reel-card:hover{
-  border-color:#0a7bb0;box-shadow:0 12px 40px rgba(10,42,72,.15);
-}
-.white-section .reel-label{color:#0a7bb0}
 
 /* ---------- SOCIAL FOLLOW + INSTAGRAM ---------- */
 .social-follow-head{margin-bottom:48px}
