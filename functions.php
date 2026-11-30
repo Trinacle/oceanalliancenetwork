@@ -291,15 +291,14 @@ function oan_meta_tags() {
     // Current page URL.
     $current_url = home_url(add_query_arg(array(), (isset($_SERVER['REQUEST_URI']) ? $_SERVER['REQUEST_URI'] : '')));
 
-    // An SEO plugin owns the head when one is active. Printing our tags next
-    // to it gives crawlers two or three og:title and canonical tags per page.
+    // An SEO plugin owns the head when one is active. Printing a full set of
+    // our tags next to it gave crawlers three og:title and canonical tags per
+    // page. The theme only adds the meta description where the plugin leaves
+    // it empty (the front page and pages without an excerpt).
     if (defined('WPSEO_VERSION') || defined('RANK_MATH_VERSION') || class_exists('RankMath')) {
-        // Hand the SEO plugin our text only when it has no description of its own.
-        $fill = function ($plugin_desc) use ($desc) {
-            return (trim((string) $plugin_desc) === '') ? $desc : $plugin_desc;
-        };
-        add_filter('wpseo_metadesc', $fill);
-        add_filter('rank_math/frontend/description', $fill);
+        if (oan_plugin_description() === '') {
+            echo '<meta name="description" content="' . esc_attr($desc) . '">' . "\n";
+        }
         return;
     }
 
@@ -335,6 +334,26 @@ function oan_meta_tags() {
     }
 }
 add_action('wp_head', 'oan_meta_tags', 5);
+
+/**
+ * The meta description the active SEO plugin is going to print, or an
+ * empty string when it has none. Checked through each plugin's own API.
+ */
+function oan_plugin_description() {
+    try {
+        if (function_exists('YoastSEO')) {
+            $found = YoastSEO()->meta->for_current_page()->description;
+            if (is_string($found) && $found !== '') return $found;
+        }
+        if (function_exists('rank_math_get_value')) {
+            $found = rank_math_get_value('description', is_singular() ? get_queried_object_id() : 0);
+            if (is_string($found) && $found !== '') return $found;
+        }
+    } catch (Throwable $e) {
+        // Better one extra description tag than a broken page.
+    }
+    return '';
+}
 
 /* =====================================================================
    2026 REBUILD: shared links, people, partners, contest entries, pages
