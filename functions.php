@@ -293,7 +293,15 @@ function oan_meta_tags() {
 
     // An SEO plugin owns the head when one is active. Printing our tags next
     // to it gives crawlers two or three og:title and canonical tags per page.
-    if (defined('WPSEO_VERSION') || defined('RANK_MATH_VERSION') || class_exists('RankMath')) return;
+    if (defined('WPSEO_VERSION') || defined('RANK_MATH_VERSION') || class_exists('RankMath')) {
+        // Hand the SEO plugin our text only when it has no description of its own.
+        $fill = function ($plugin_desc) use ($desc) {
+            return (trim((string) $plugin_desc) === '') ? $desc : $plugin_desc;
+        };
+        add_filter('wpseo_metadesc', $fill);
+        add_filter('rank_math/frontend/description', $fill);
+        return;
+    }
 
     echo '<meta name="description" content="' . esc_attr($desc) . '">' . "\n";
     echo '<meta property="og:site_name" content="' . esc_attr($site_name) . '">' . "\n";

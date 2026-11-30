@@ -1132,7 +1132,8 @@ ul{margin:0;padding:0;list-style:none}
   font-size:13px;font-weight:600;color:var(--sand-ink);
 }
 
-.steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:0;padding:0;list-style:none}
+.form-row label{font-family:var(--sans)}
 .step-card{
   position:relative;padding:52px 28px 28px;border-radius:20px;
   background:var(--navy-glass);border:1px solid var(--line);backdrop-filter:blur(10px);
