@@ -171,64 +171,26 @@ $uri = get_template_directory_uri();
             <h2 class="section-title">Strategic Advisors</h2>
             <p class="lead">Our advisors share their expertise, creativity, and connections to strengthen OAN&rsquo;s programs, expand opportunities for students, and bring new collaborators into the work.</p>
         </div>
-        <div class="people-grid">
-            <?php
-            // Titles come from the old flyer until Ana's Canva sheet arrives.
-            $advisors = array(
-                'jimmy-thomas'              => array('Jimmy Thomas', 'Media Producer'),
-                'alex-avant'                => array('Alex Avant', 'Creative Artist Agency'),
-                'david-chokachi'            => array('David Chokachi', 'Baywatch'),
-                'david-electric'            => array('David Electric', 'Steel Pulse'),
-                'metta-world-peace'         => array('Metta World Peace', 'Lakers NBA Champion'),
-                'nathan-banda'              => array('Nathan Banda', 'Tribal Chairman, Juaneño Band of Mission Indians, Acjachemen Nation'),
-                'kevin-legrett'             => array('Kevin Legrett', 'iHeart Media President'),
-                'myguymars'                 => array('MyGuyMars', 'Grammy Producer, 1500 or Nothin’'),
-                'ed-begley-jr'              => array('Ed Begley, Jr.', 'Founding Celebrity LEAF Partner'),
-                'charles-hambleton'         => array('Charles Hambleton', 'Associate Producer of Oscar Best Documentary “The Cove”'),
-                'pierre-andre-senizergues'  => array('Pierre-André Senizergues', 'Former World Champion Skateboarder and CEO/Owner of etnies'),
-            );
-            $advisor_uri = $uri . '/assets/img/advisors';
-            foreach ($advisors as $slug => $advisor) { ?>
-                <article class="person reveal">
-                    <div class="person-photo"><img src="<?php echo esc_url($advisor_uri . '/' . $slug . '.webp'); ?>" alt="<?php echo esc_attr($advisor[0]); ?>" loading="lazy"/></div>
-                    <h4><?php echo esc_html($advisor[0]); ?></h4>
-                    <p class="person-title"><?php echo esc_html($advisor[1]); ?></p>
+        <div class="advisor-grid">
+            <?php foreach (oan_advisors() as $advisor) { ?>
+                <article class="advisor-card reveal">
+                    <div class="advisor-photo"><img src="<?php echo esc_url($advisor['img']); ?>" alt="<?php echo esc_attr($advisor['name']); ?>" loading="lazy" width="400" height="500"/></div>
+                    <h3><?php echo esc_html($advisor['name']); ?></h3>
+                    <p><?php echo esc_html($advisor['title']); ?></p>
                 </article>
             <?php } ?>
         </div>
     </div>
 </section>
 
-<!-- ADVISOR REELS: still frames that link to Instagram. No embeds, so like and view counts never show. -->
+<!-- ADVISOR REELS: still frames that link to Instagram -->
 <section id="advisor-reels" class="section white-section" style="padding-top:0">
     <div class="container">
         <div class="section-head center reveal">
             <span class="eyebrow">From Instagram</span>
             <h2 class="section-title">Advisors in their <em>own words.</em></h2>
         </div>
-        <div class="reels-grid">
-            <?php
-            // Name and note are the captions on the reels themselves.
-            $reels = array(
-                'DZVLvIzBXKI' => array('name' => 'David Chokachi', 'note' => 'Strategic Advisor'),
-                'DXaGLv0SPm2' => array('name' => 'Chad Penry',    'note' => 'OAN Board of Directors, Altamont Family'),
-                'DXXnyqVhHbm' => array('name' => 'Jimmy Thomas',   'note' => 'Streamer'),
-            );
-            foreach ($reels as $reel_id => $reel) { ?>
-                <a class="reel-card reveal" href="https://www.instagram.com/oceanalliancenetwork/reel/<?php echo esc_attr($reel_id); ?>/" target="_blank" rel="noopener">
-                    <div class="reel-thumb">
-                        <img src="<?php echo esc_url($uri); ?>/assets/img/reels/<?php echo esc_attr($reel_id); ?>.webp" alt="<?php echo esc_attr($reel['name']); ?> in an Ocean Alliance Network reel" loading="lazy" width="540" height="960"/>
-                        <span class="reel-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
-                        <span class="reel-ig" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span>
-                    </div>
-                    <div class="reel-body">
-                        <span class="reel-label">Watch on Instagram</span>
-                        <h3 class="reel-name"><?php echo esc_html($reel['name']); ?></h3>
-                        <p class="reel-note"><?php echo esc_html($reel['note']); ?></p>
-                    </div>
-                </a>
-            <?php } ?>
-        </div>
+        <?php get_template_part('template-parts/advisor-reels'); ?>
     </div>
 </section>
 
