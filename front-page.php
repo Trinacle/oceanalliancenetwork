@@ -1,6 +1,9 @@
 <?php
 /**
- * The homepage template.
+ * The homepage, built from the approved homepage doc.
+ * Order: hero, promo videos, Our Mission, Our Priorities, Our Initiatives
+ * (Road Map to 2028), Honor the Wisdom, Our Work in Action, Our Partners,
+ * Our Advisors, the donate block. The footer follows.
  *
  * @package OceanAlliance
  */
@@ -8,10 +11,12 @@
 get_header();
 
 $uri = get_template_directory_uri();
+$img = $uri . '/assets/img';
+$challenge = oan_page_url('leaf-rocks') . '#entry-form';
 ?>
 
 <!-- ============================================
-     HERO — the ocean surface
+     HERO: the contest is the first thing people see
      ============================================ -->
 <section id="hero">
     <div class="hero-bg" aria-hidden="true">
@@ -27,321 +32,232 @@ $uri = get_template_directory_uri();
     </div>
 
     <div class="hero-content reveal">
-        <span class="eyebrow">Innovation, Collaboration &amp; Conservation</span>
-        <h1 class="hero-title">
-            Uniting Leaders for<br/>
-            Ocean <em>Conservation</em>,<br/>
-            Innovation &amp; Impact.
-        </h1>
-        <p class="hero-sub">OAN brings together coastal stakeholders, educators, innovators, investors, influencers, and community leaders to protect our oceans, improve water quality, and build a thriving Blue Economy.</p>
+        <span class="eyebrow">Collaboration. Conservation. Culture. Future.</span>
+        <h1 class="hero-title">Protect our oceans.<br/>Empower our <em>future leaders.</em></h1>
+        <p class="hero-sub">Ocean Alliance Network brings people, ideas, and resources together to protect our waters, celebrate Indigenous cultures, and create opportunities for the next generation.</p>
         <div class="hero-cta">
-            <a href="<?php echo esc_url(oan_page_url('donate')); ?>" class="btn btn--primary">Dive in — Donate</a>
-            <a href="#mission" class="btn btn--ghost">Explore the depths</a>
+            <a href="<?php echo esc_url($challenge); ?>" class="btn btn--primary">Enter the I SEA Oceans challenge</a>
+            <a href="<?php echo esc_url(oan_page_url('donate')); ?>" class="btn btn--ghost">Donate to OAN</a>
+            <a href="<?php echo esc_url(oan_page_url('sponsors')); ?>" class="btn btn--ghost">Become a Brand Sponsor</a>
         </div>
     </div>
 
     <a href="#mission" class="scroll-cue" aria-label="<?php esc_attr_e('Scroll down', 'ocean-alliance'); ?>">
         <span class="mouse"><span class="wheel"></span></span>
-        <span class="scroll-cue-text">SCROLL TO DESCEND</span>
+        <span class="scroll-cue-text">SCROLL TO EXPLORE</span>
     </a>
 </section>
 
+<!-- Influencer shoutout videos, in a row right under the hero. Hidden until Ana's videos are added. -->
+<?php get_template_part('template-parts/promo-videos'); ?>
+
 <!-- ============================================
-     FLAGSHIP CAMPAIGNS — full-width WHITE section (right below hero)
+     OUR MISSION and the three pillars
      ============================================ -->
-<section id="campaigns" class="section white-section">
+<section id="mission" class="section white-section">
+    <div class="container">
+        <div class="container narrow center" style="padding:0;margin-bottom:64px">
+            <span class="eyebrow reveal">Our mission</span>
+            <h2 class="mission-statement reveal">To unite leaders to advance sustainable economic growth, protect water and oceans, honor Indigenous ancestors and living cultures, and empower future leaders through collaboration, education, innovation, and storytelling.</h2>
+        </div>
+        <div class="card-grid card-grid--3">
+            <article class="sand-card reveal">
+                <span class="card-num">01</span>
+                <h3>Sustainable Development</h3>
+            </article>
+            <article class="sand-card reveal">
+                <span class="card-num">02</span>
+                <h3>Career Pathways</h3>
+            </article>
+            <article class="sand-card reveal">
+                <span class="card-num">03</span>
+                <h3>Community Impact</h3>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================
+     OUR PRIORITIES
+     ============================================ -->
+<section id="priorities" class="section depth-sunlight">
     <div class="container">
         <div class="section-head reveal">
-            <span class="eyebrow">What we do</span>
-            <h2 class="section-title">Three flagship initiatives.</h2>
-            <p class="lead">Each campaign bridges science and storytelling to drive measurable protection for marine ecosystems.</p>
+            <span class="eyebrow">Our priorities</span>
         </div>
-        <div class="campaigns-grid">
-            <article class="campaign-card reveal">
-                <span class="campaign-tag">Voice 4 Oceans · LEAF</span>
-                <h3>Listen. Engage. Act. Forward.</h3>
-                <p>Our flagship engagement framework — turning awareness into action by amplifying the voices of coastal communities, scientists, and the next generation of ocean stewards.</p>
+        <div class="card-grid card-grid--2">
+            <article class="glass-card reveal">
+                <h3>Build partnerships that create lasting impact.</h3>
+                <p>Bring together business, education, nonprofit, Indigenous, and community leaders to develop conservation initiatives, expand opportunities for young people, and strengthen communities.</p>
             </article>
-            <article class="campaign-card reveal">
-                <span class="campaign-tag">TMDL Awareness</span>
-                <h3>Total Maximum Daily Load</h3>
-                <p>Driving public understanding of water-quality limits under the Clean Water Act — because what runs off our land ends up in the sea.</p>
-            </article>
-            <article class="campaign-card reveal">
-                <span class="campaign-tag">Whale Strike Reduction</span>
-                <h3>Protecting whales from ship strikes</h3>
-                <p>Working with maritime partners on slow-transit corridors and real-time monitoring to reduce fatal vessel collisions with migrating whales.</p>
+            <article class="glass-card reveal">
+                <h3>Connect innovation with the needs of our communities and planet.</h3>
+                <p>Connect practical solutions, expertise, and resources with sustainable development needs, from local waterways to global ocean challenges. Support nonprofit partners, research, and initiatives that advance conservation and the United Nations Sustainable Development Goals.</p>
             </article>
         </div>
     </div>
 </section>
 
 <!-- ============================================
-     MISSION — sunlight zone
+     OUR INITIATIVES: Road Map to 2028
      ============================================ -->
-<section id="mission" class="section depth-sunlight">
-    <div class="container">
-        <div class="mission-intro reveal" style="text-align:center;max-width:700px;margin:0 auto 60px">
-            <span class="eyebrow">Our mission</span>
-            <h2 class="section-title">Smart Seas, <em>Safe Ocean.</em></h2>
-            <p class="lead">
-                To advance Ocean Conservation, Empower Future Leaders and build Sustainable Communities through collaboration, innovation, education, and storytelling.
-            </p>
-        </div>
-    </div>
-
-    <!-- Focus area 1: Protect Oceans -->
-    <div class="focus-section reveal">
-        <div class="container">
-            <div class="focus-row">
-                <div class="focus-img"><img src="<?php echo esc_url($uri); ?>/assets/img/focus-protect-oceans.jpg" alt="Protect Oceans" loading="lazy"/></div>
-                <div class="focus-content">
-                    <span class="focus-tag">01 — Protect Oceans</span>
-                    <h3>Protect Oceans. Empower Students. Create Lasting Impact.</h3>
-                    <p>OAN supports partnerships and programs that protect local waterways and advance healthier coastal ecosystems.</p>
-                    <ul class="focus-bullets">
-                        <li>Protecting water quality in coastal and urban waterways</li>
-                        <li>Reducing TMDL pollutants, including copper-based boat paint contamination</li>
-                        <li>Reducing plastic pollution and marine debris</li>
-                        <li>Reducing impacts of DDT on Southern California coastline</li>
-                        <li>Supporting innovative technologies that improve ocean and watershed health</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Focus area 2: Ocean Innovation -->
-    <div class="focus-section reveal">
-        <div class="container">
-            <div class="focus-row focus-row--reverse">
-                <div class="focus-img"><img src="<?php echo esc_url($uri); ?>/assets/img/focus-ocean-innovation.jpg" alt="Ocean Innovation" loading="lazy"/></div>
-                <div class="focus-content">
-                    <span class="focus-tag">02 — Ocean Innovation</span>
-                    <h3>Advancing solutions for a sustainable Blue Economy</h3>
-                    <p>OAN helps connect innovators, investors, researchers, and community leaders to advance practical solutions for ocean conservation.</p>
-                    <ul class="focus-bullets">
-                        <li>Advancing AI and emerging technologies to prevent whale strikes</li>
-                        <li>Supporting clean marine transportation and sustainable ocean industries</li>
-                        <li>Showcasing solutions that strengthen the Blue Economy</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Focus area 3: Youth Leadership -->
-    <div class="focus-section reveal">
-        <div class="container">
-            <div class="focus-row">
-                <div class="focus-img"><img src="<?php echo esc_url($uri); ?>/assets/img/focus-youth-leadership.jpg" alt="Youth Leadership" loading="lazy"/></div>
-                <div class="focus-content">
-                    <span class="focus-tag">03 — Empower Students</span>
-                    <h3>Youth Leadership &amp; Workforce Development</h3>
-                    <p>OAN empowers students through environmental education, storytelling, mentorship, and hands-on career experiences.</p>
-                    <ul class="focus-bullets">
-                        <li>Environmental leadership and storytelling programs</li>
-                        <li>Career pathways in sustainability, media, science, and technology</li>
-                        <li>Student access to industry leaders, mentors, and real-world opportunities</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Focus area 4: Community Engagement -->
-    <div class="focus-section reveal">
-        <div class="container">
-            <div class="focus-row focus-row--reverse">
-                <div class="focus-img"><img src="<?php echo esc_url($uri); ?>/assets/img/focus-community.jpg" alt="Community Engagement" loading="lazy"/></div>
-                <div class="focus-content">
-                    <span class="focus-tag">04 — Community Engagement</span>
-                    <h3>Curated events that inspire collaboration and action</h3>
-                    <p>OAN produces and supports ocean conservation events that bring together stakeholders, students, media, businesses, and local communities.</p>
-                    <ul class="focus-bullets">
-                        <li>Curated events that inspire collaboration and action</li>
-                        <li>Educational experiences that connect communities to ocean solutions</li>
-                        <li>Partnerships that turn awareness into measurable impact</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Focus area 5: Storytelling / Media Division -->
-    <div class="focus-section reveal">
-        <div class="container">
-            <div class="focus-row">
-                <div class="focus-img"><img src="<?php echo esc_url($uri); ?>/assets/img/focus-media-division.jpg" alt="OAN Media Division" loading="lazy"/></div>
-                <div class="focus-content">
-                    <span class="focus-tag">05 — Storytelling</span>
-                    <h3>Ocean Alliance Network Media Division</h3>
-                    <p>The OAN Media Division creates opportunities for emerging storytellers and young talent to cover influential events, interview industry leaders, and produce content that inspires environmental awareness and action.</p>
-                    <ul class="focus-bullets">
-                        <li>Media training, mentorship, and hands-on experiences</li>
-                        <li>LEAF Student Impact Series — Leaders of Environmental Action Films</li>
-                        <li>Coverage of events like Roth Capital, Billabong XXL Awards, and pro surf contests</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="stats-grid">
-        <div class="stat reveal">
-            <span class="stat-num" data-count="71">0</span><span class="stat-unit">%</span>
-            <p>of Earth covered by ocean</p>
-        </div>
-        <div class="stat reveal">
-            <span class="stat-num" data-count="50">0</span><span class="stat-unit">%</span>
-            <p>of the oxygen we breathe comes from the sea</p>
-        </div>
-        <div class="stat reveal">
-            <span class="stat-num" data-count="3" data-suffix="B">0</span>
-            <p>people depend on the ocean for their livelihoods</p>
-        </div>
-        <div class="stat reveal">
-            <span class="stat-num" data-count="1" data-suffix="/3">0</span>
-            <p>of marine life is at risk without action</p>
-        </div>
-    </div>
-</section>
-
-<!-- ============================================
-     TURTLE PARALLAX — full-width image break
-     ============================================ -->
-<section id="turtle-break" class="parallax-break">
-    <div class="parallax-bg" style="background-image:url('<?php echo esc_url($uri); ?>/assets/img/ocean-turtle.webp');"></div>
-    <div class="parallax-overlay"></div>
-    <div class="container narrow center parallax-content">
-        <div class="reveal">
-            <span class="eyebrow">Every creature counts</span>
-            <h2 class="section-title">Six of seven sea turtle species are threatened with extinction.</h2>
-            <p class="lead">From coral reefs to the open ocean, the ecosystems we depend on are connected by species like this one. OAN funds the science, the storytelling, and the community action that gives them a chance.</p>
-            <a href="<?php echo esc_url(oan_page_url('donate')); ?>" class="btn btn--primary">Protect marine life</a>
-        </div>
-    </div>
-</section>
-
-<!-- ============================================
-     HOW WE WORK — the OAN approach
-     ============================================ -->
-<section id="work" class="section depth-twilight">
+<section id="initiatives" class="section white-section">
     <div class="container">
         <div class="section-head reveal">
-            <span class="eyebrow">How we work</span>
-            <h2 class="section-title">Bridging conservation and action.</h2>
-            <p class="lead">OAN connects the dots between research, storytelling, and the people who can turn both into policy and protection.</p>
+            <span class="eyebrow">Our initiatives</span>
+            <h2 class="section-title">Road Map to 2028</h2>
+            <p class="lead">Choose where you want to make a difference.</p>
+            <p class="lead">Help a classroom discover its connection to the ocean. Give a young storyteller an opportunity to be heard. Bring a community together to turn shared purpose into action.</p>
         </div>
 
-        <div class="pillars">
-            <article class="pillar reveal">
-                <h3>Storytelling</h3>
-                <p>Original films, commercials, and documentary series that bring the ocean to millions who may never see it.</p>
-            </article>
-            <article class="pillar reveal">
-                <h3>Technology</h3>
-                <p>Data, monitoring, and platforms that turn science into accessible tools for communities and decision-makers.</p>
-            </article>
-            <article class="pillar reveal">
-                <h3>Partnerships</h3>
-                <p>Strategic alliances uniting researchers, creators, brands, and coastal communities around shared goals.</p>
-            </article>
-            <article class="pillar reveal">
-                <h3>Education</h3>
-                <p>Programs and summits that empower the next generation of ocean stewards and informed citizens.</p>
-            </article>
-        </div>
+        <!-- ADOPT-A-CLASS -->
+        <article class="initiative reveal">
+            <div class="initiative-media">
+                <img src="<?php echo esc_url($img); ?>/programs/adopt-a-class-banner.webp" alt="Adopt a Class: Waterways to Ocean program" loading="lazy" width="1600" height="534"/>
+            </div>
+            <div class="initiative-body">
+                <span class="eyebrow">Adopt-A-Class</span>
+                <h3>Adopt-A-Class: Waterways to Ocean</h3>
+                <h4>Connect the classroom to the coast.</h4>
+                <p>Help students understand how Indigenous history, clean drinking water, local waterways, and ocean health are connected.</p>
+                <p>Developed with the Juaneño Band of Mission Indians, Acjachemen Nation, the Metropolitan Water District of Southern California, and support from USC Sea Grant, the program brings classroom learning and hands-on experiences to students in grades 3–5.</p>
+                <p>Beginning in early 2027, students will explore how caring for water in their own communities helps protect our shared ocean.</p>
+                <p>Your support helps bring these learning experiences to life.</p>
+                <!-- Nathan K. Banda's video goes beside this description when its link arrives. -->
+                <a href="<?php echo esc_url(oan_link('adopt')); ?>" target="_blank" rel="noopener" class="btn btn--primary">Support Adopt-A-Class</a>
+            </div>
+        </article>
+
+        <!-- LEAF -->
+        <article class="initiative initiative--reverse reveal">
+            <div class="initiative-media initiative-media--video">
+                <iframe src="https://www.youtube-nocookie.com/embed/lt-kQPcQzS0?rel=0" title="What Is LEAF?" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            <div class="initiative-body">
+                <span class="eyebrow">LEAF</span>
+                <h3>LEAF: Impact Storytelling</h3>
+                <h4>Give future leaders a voice, and opportunities to use it.</h4>
+                <p>Leaders of Environmental Action Films (LEAF) empowers young people to inspire environmental action through film, art, music, fashion, sports, and technology.</p>
+                <p>Through creative challenges, mentorship, screenings, and recognition, students develop their talents, share their perspectives, and connect with opportunities in creative industries.</p>
+                <p>Our developing challenge series includes:</p>
+                <ul class="dot-list">
+                    <li><strong>I-SEA Oceans:</strong> Student videos celebrating surf culture, ocean protection, and our connection to the sea.</li>
+                    <li><strong>I-SEA Skate</strong> (Indigenous Student Creative Challenge): Celebrating Indigenous students&rsquo; original artwork, cultural storytelling, and creative expression through skateboarding, film, and design.</li>
+                </ul>
+                <p>Your support helps students create, connect, and be seen.</p>
+                <div class="btn-row">
+                    <a href="<?php echo esc_url($challenge); ?>" class="btn btn--primary">Enter the I SEA Oceans challenge</a>
+                    <a href="<?php echo esc_url(oan_link('leaf')); ?>" target="_blank" rel="noopener" class="btn btn--ghost">Support LEAF</a>
+                    <a href="<?php echo esc_url(oan_link('leaf_video')); ?>" target="_blank" rel="noopener" class="btn-mini">Watch: What Is LEAF?</a>
+                </div>
+            </div>
+        </article>
+
+        <!-- COMMUNITY EVENTS -->
+        <article class="initiative reveal">
+            <div class="initiative-media initiative-media--logos">
+                <img src="<?php echo esc_url($img); ?>/programs/local-legends-luau-logo.webp" alt="Local Legends Luau" loading="lazy" width="700" height="700"/>
+                <img src="<?php echo esc_url($img); ?>/programs/ocean-vibes-luau-logo.webp" alt="Ocean Vibes Luau" loading="lazy" width="700" height="700"/>
+            </div>
+            <div class="initiative-body">
+                <span class="eyebrow">Community Events</span>
+                <h3>Community Events: Road Map to 2028</h3>
+                <h4>Bring people together. Turn connections into action.</h4>
+                <p>OAN connects community leaders, brands, educators, artists, athletes, and supporters through gatherings that celebrate culture, advance conservation, and create opportunities for young people.</p>
+                <p>Our Road Map to 2028 brings these efforts together in the lead-up to the 2028 Olympic Games and beyond.</p>
+                <ul class="dot-list">
+                    <li><strong>Local Legends Luau</strong><br/>Celebrating the people whose contributions to ocean conservation, Indigenous culture, surf and skate communities, and local leadership inspire others to act.</li>
+                    <li><strong>Community Gatherings &amp; Student Showcases</strong><br/>Creating opportunities to share student work, recognize changemakers, connect potential partners, and build support for education and conservation.</li>
+                </ul>
+                <a href="<?php echo esc_url(oan_page_url('sponsors')); ?>" class="btn btn--primary">Sponsor an Event</a>
+            </div>
+        </article>
     </div>
 </section>
 
 <!-- ============================================
-     FEATURED FILM — local legends
+     HONOR THE WISDOM. EMPOWER THE FUTURE.
      ============================================ -->
-<section id="featured-film" class="section depth-twilight">
-    <div class="container wide">
-        <div class="film-card reveal">
-            <div class="film-media">
-                <img src="<?php echo esc_url($uri); ?>/assets/img/oan-media-8.jpg" alt="Local Legends — OAN crew on the water" loading="lazy" />
-                <button class="film-play" aria-label="Play film"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button>
-                <div class="film-shimmer"></div>
-            </div>
-            <div class="film-body">
-                <span class="eyebrow">Featured series</span>
-                <h2 class="section-title">Local Legends</h2>
-                <p>Profiles of the surfers, divers, fishers, and scientists who have made protecting the ocean their life's work. A documentary series from the Ocean Alliance Network Media Division.</p>
-                <a href="<?php echo esc_url(oan_anchor_url('media', 'local-legends')); ?>" class="btn btn--ghost">Watch the series →</a>
-            </div>
-        </div>
+<section id="honor" class="section sec-photo" style="background-image:url('<?php echo esc_url($img); ?>/ocean-turtle.webp');">
+    <div class="container narrow center">
+        <h2 class="section-title reveal">Honor the Wisdom. <em>Empower the Future.</em></h2>
+        <p class="lead reveal">Protecting our land, water, and oceans means honoring the Indigenous ancestors who cared for them for generations, and respecting the knowledge and leadership of Indigenous communities today.</p>
+        <p class="lead reveal">It also means giving young people opportunities to learn, create, and lead.</p>
+        <p class="lead reveal">OAN brings these commitments together through education, cultural storytelling, community partnerships, and experiences that help future leaders understand their connection to the world around them.</p>
+        <a href="<?php echo esc_url(oan_link('leaf')); ?>" target="_blank" rel="noopener" class="btn btn--primary reveal">Help Support Future Leaders</a>
     </div>
 </section>
 
 <!-- ============================================
-     STRATEGIC ADVISORS (white bg): reel thumbnails that link to Instagram.
-     Still frames only. No embeds, so like and view counts never show.
+     OUR WORK IN ACTION
      ============================================ -->
-<section id="advisor-spotlight" class="section white-section">
+<section id="work-in-action" class="section white-section">
     <div class="container">
         <div class="section-head center reveal">
-            <span class="eyebrow">Strategic Advisors</span>
-            <h2 class="section-title">The names behind the <em>mission.</em></h2>
-            <p class="lead">Celebrities, scientists, and ocean advocates who lend their voice, expertise, and platform to the Ocean Alliance Network.</p>
+            <span class="eyebrow">Our work in action</span>
+            <h2 class="section-title">The people. The partnerships. <em>The possibilities.</em></h2>
+            <p class="lead">Explore moments from OAN&rsquo;s work and LEAF&rsquo;s history of student storytelling, from creative challenges and industry experiences to cultural celebrations and community gatherings.</p>
         </div>
-        <div class="reels-grid">
-            <?php
-            // Name and note are the captions on the reels themselves.
-            $reels = array(
-                'DZVLvIzBXKI' => array('name' => 'David Chokachi', 'note' => 'Strategic Advisor'),
-                'DXaGLv0SPm2' => array('name' => 'Chad Penry',    'note' => 'OAN Board of Directors, Altamont Family'),
-                'DXXnyqVhHbm' => array('name' => 'Jimmy Thomas',   'note' => 'Streamer'),
-            );
-            foreach ($reels as $reel_id => $reel) { ?>
-                <a class="reel-card reveal" href="https://www.instagram.com/oceanalliancenetwork/reel/<?php echo esc_attr($reel_id); ?>/" target="_blank" rel="noopener">
-                    <div class="reel-thumb">
-                        <img src="<?php echo esc_url($uri); ?>/assets/img/reels/<?php echo esc_attr($reel_id); ?>.webp" alt="<?php echo esc_attr($reel['name']); ?> in an Ocean Alliance Network reel" loading="lazy" width="540" height="960"/>
-                        <span class="reel-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
-                        <span class="reel-ig" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span>
-                    </div>
-                    <div class="reel-body">
-                        <span class="reel-label">Watch on Instagram</span>
-                        <h3 class="reel-name"><?php echo esc_html($reel['name']); ?></h3>
-                        <p class="reel-note"><?php echo esc_html($reel['note']); ?></p>
-                    </div>
-                </a>
+
+        <?php
+        // Four caption groups from the approved doc. Photos open in the lightbox.
+        $groups = array(
+            array(
+                'title' => 'Student Voices',
+                'text'  => 'Young filmmakers, artists, and storytellers sharing their work.',
+                'photos' => array(
+                    array($img . '/gallery/student-certificates.webp', 'Students holding certificates'),
+                    array($img . '/oan-media-9.jpg',                  'Students at an OAN event'),
+                    array($img . '/oan-media-7.jpg',                  'Student interview at an OAN event'),
+                ),
+            ),
+            array(
+                'title' => 'Learning Through Experience',
+                'text'  => 'Mentorship, interviews, and opportunities to build creative skills.',
+                'photos' => array(
+                    array($img . '/gallery/roth-conference-2025.webp', 'Roth Capital Conference 2025'),
+                    array($img . '/oan-media-15.jpg',                 'Camera crew filming at a skate ramp'),
+                    array($img . '/oan-media-10.jpg',                 'Interview on the coast'),
+                ),
+            ),
+            array(
+                'title' => 'Culture &amp; Community',
+                'text'  => 'Indigenous leadership, cultural celebrations, and collaboration.',
+                'photos' => array(
+                    array($img . '/gallery/adopt-a-class-award.webp', 'Adopt-A-Class presentation'),
+                    array($img . '/gallery/awards-on-stage.webp',     'Awards on stage'),
+                    array($img . '/oan-media-4.jpg',                  'Award presentation at an OAN event'),
+                ),
+            ),
+            array(
+                'title' => 'Local Legends',
+                'text'  => 'Honoring people who inspire conservation and community impact.',
+                'photos' => array(
+                    array($img . '/oan-media-13.jpg',                 'Audience at an OAN event'),
+                    array($img . '/oan-media-14.jpg',                 'Award presentation at an OAN event'),
+                    array($img . '/oan-media-3.jpg',                  'Interview on stage at an OAN event'),
+                ),
+            ),
+        );
+        ?>
+        <div class="gallery-groups">
+            <?php foreach ($groups as $group) { ?>
+                <div class="gallery-group reveal">
+                    <h3><?php echo $group['title']; // one title carries a pre-escaped &amp; ?></h3>
+                    <p><?php echo esc_html($group['text']); ?></p>
+                    <?php foreach ($group['photos'] as $photo) { ?>
+                        <button class="event-gallery-item" type="button" data-full="<?php echo esc_url($photo[0]); ?>" aria-label="<?php echo esc_attr($photo[1]); ?> (opens larger)">
+                            <img src="<?php echo esc_url($photo[0]); ?>" alt="<?php echo esc_attr($photo[1]); ?>" loading="lazy"/>
+                        </button>
+                    <?php } ?>
+                </div>
             <?php } ?>
         </div>
     </div>
 </section>
 
-<!-- ============================================
-     EVENT PHOTO GALLERY — clickable lightbox, lazy-loaded
-     ============================================ -->
-<section id="event-gallery" class="section depth-twilight">
-    <div class="container wide">
-        <div class="section-head center reveal">
-            <span class="eyebrow">Event Gallery</span>
-            <h2 class="section-title">Moments that <em>matter.</em></h2>
-            <p class="lead">From Local Legends Luau to Ocean Alliance Summits, Tide to Table, and student film premieres — these are the gatherings that bring our mission to life.</p>
-        </div>
-        <div class="event-gallery-grid reveal" id="event-gallery-grid">
-            <button class="event-gallery-item" data-full="<?php echo esc_url($uri); ?>/assets/img/oan-media-2.jpg"><img src="<?php echo esc_url($uri); ?>/assets/img/oan-media-2.jpg" alt="OAN event" loading="lazy"/></button>
-            <button class="event-gallery-item" data-full="<?php echo esc_url($uri); ?>/assets/img/oan-media-3.jpg"><img src="<?php echo esc_url($uri); ?>/assets/img/oan-media-3.jpg" alt="OAN event" loading="lazy"/></button>
-            <button class="event-gallery-item" data-full="<?php echo esc_url($uri); ?>/assets/img/oan-media-5.jpg"><img src="<?php echo esc_url($uri); ?>/assets/img/oan-media-5.jpg" alt="OAN event" loading="lazy"/></button>
-            <button class="event-gallery-item" data-full="<?php echo esc_url($uri); ?>/assets/img/oan-media-4.jpg"><img src="<?php echo esc_url($uri); ?>/assets/img/oan-media-4.jpg" alt="OAN event" loading="lazy"/></button>
-            <button class="event-gallery-item" data-full="<?php echo esc_url($uri); ?>/assets/img/oan-media-6.jpg"><img src="<?php echo esc_url($uri); ?>/assets/img/oan-media-6.jpg" alt="OAN event" loading="lazy"/></button>
-            <button class="event-gallery-item" data-full="<?php echo esc_url($uri); ?>/assets/img/oan-media-9.jpg"><img src="<?php echo esc_url($uri); ?>/assets/img/oan-media-9.jpg" alt="OAN event" loading="lazy"/></button>
-            <button class="event-gallery-item" data-full="<?php echo esc_url($uri); ?>/assets/img/oan-media-10.jpg"><img src="<?php echo esc_url($uri); ?>/assets/img/oan-media-10.jpg" alt="OAN event" loading="lazy"/></button>
-            <button class="event-gallery-item" data-full="<?php echo esc_url($uri); ?>/assets/img/oan-media-11.jpg"><img src="<?php echo esc_url($uri); ?>/assets/img/oan-media-11.jpg" alt="OAN event" loading="lazy"/></button>
-            <button class="event-gallery-item" data-full="<?php echo esc_url($uri); ?>/assets/img/oan-media-12.jpg"><img src="<?php echo esc_url($uri); ?>/assets/img/oan-media-12.jpg" alt="OAN event" loading="lazy"/></button>
-            <button class="event-gallery-item" data-full="<?php echo esc_url($uri); ?>/assets/img/oan-media-13.jpg"><img src="<?php echo esc_url($uri); ?>/assets/img/oan-media-13.jpg" alt="OAN event" loading="lazy"/></button>
-            <button class="event-gallery-item" data-full="<?php echo esc_url($uri); ?>/assets/img/oan-media-14.jpg"><img src="<?php echo esc_url($uri); ?>/assets/img/oan-media-14.jpg" alt="OAN event" loading="lazy"/></button>
-            <button class="event-gallery-item" data-full="<?php echo esc_url($uri); ?>/assets/img/oan-media-15.jpg"><img src="<?php echo esc_url($uri); ?>/assets/img/oan-media-15.jpg" alt="OAN event" loading="lazy"/></button>
-        </div>
-    </div>
-</section>
-
 <!-- Lightbox overlay -->
-<div class="lightbox" id="lightbox" aria-hidden="true" role="dialog">
+<div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Photo viewer">
     <button class="lightbox-close" id="lightbox-close" aria-label="Close">&times;</button>
     <button class="lightbox-prev" id="lightbox-prev" aria-label="Previous">&#8249;</button>
     <img class="lightbox-img" id="lightbox-img" src="" alt="" />
@@ -349,152 +265,72 @@ $uri = get_template_directory_uri();
 </div>
 
 <!-- ============================================
-     2026 SUMMIT — save the date
+     OUR PARTNERS
      ============================================ -->
-<section id="summit" class="section depth-midnight">
+<section id="partners" class="section depth-sunlight">
     <div class="container">
-        <div class="summit-card reveal">
-            <div class="summit-date">
-                <span class="summit-month">SPRING</span>
-                <span class="summit-year">2026</span>
-            </div>
-            <div class="summit-body">
-                <span class="eyebrow">Save the date</span>
-                <h2 class="section-title">Ocean Alliance Summit 2026</h2>
-                <p>The next convening of the Ocean Alliance Network — bringing together scientists, storytellers, policymakers, and community leaders to align on the next wave of ocean protection. Three days of keynotes, working groups, film screenings, and a coastal cleanup.</p>
-                <div class="summit-cta">
-                    <a href="<?php echo esc_url(oan_anchor_url('community', 'events')); ?>" class="btn btn--ghost">Details →</a>
-                    <a href="<?php echo esc_url(oan_page_url('donate')); ?>" class="btn btn--primary">Sponsor the summit</a>
+        <div class="section-head center reveal">
+            <span class="eyebrow">Our partners</span>
+            <h2 class="section-title">Shared purpose. <em>Greater impact.</em></h2>
+            <p class="lead">Our partners bring knowledge, creativity, relationships, and resources to a common goal: healthier waters, thriving communities, and opportunities for future leaders.</p>
+        </div>
+        <?php get_template_part('template-parts/partners'); ?>
+        <p class="center" style="margin-top:48px"><a href="<?php echo esc_url(oan_page_url('sponsors')); ?>" class="btn btn--ghost reveal">Explore a Partnership</a></p>
+    </div>
+</section>
+
+<!-- ============================================
+     OUR ADVISORS
+     ============================================ -->
+<section id="advisors" class="section white-section">
+    <div class="container">
+        <div class="section-head center reveal">
+            <span class="eyebrow">Our advisors</span>
+            <h2 class="section-title">Our Advisors</h2>
+            <p class="lead">Experience and relationships that help move our mission forward.</p>
+            <p class="lead">Our advisors share their expertise, creativity, and connections to strengthen OAN&rsquo;s programs, expand opportunities for students, and bring new collaborators into the work.</p>
+        </div>
+        <div class="advisor-grid advisor-grid--home">
+            <?php foreach (oan_advisors() as $advisor) { ?>
+                <article class="advisor-card reveal">
+                    <div class="advisor-photo"><img src="<?php echo esc_url($advisor['img']); ?>" alt="<?php echo esc_attr($advisor['name']); ?>" loading="lazy" width="400" height="500"/></div>
+                    <h3><?php echo esc_html($advisor['name']); ?></h3>
+                    <p><?php echo esc_html($advisor['title']); ?></p>
+                </article>
+            <?php } ?>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================
+     DONATE BLOCK
+     ============================================ -->
+<section id="donate" class="section sec-photo" style="background-image:url('<?php echo esc_url($img); ?>/ocean-deep.webp');">
+    <div class="container">
+        <div class="section-head center reveal">
+            <h2 class="section-title">Help Make the Next Chapter <em>Possible.</em></h2>
+            <p class="lead">A healthier ocean. An inspired student. A stronger community.</p>
+            <p class="lead">Your support helps OAN develop educational experiences, amplify student voices, honor Indigenous culture, and build partnerships that advance conservation.</p>
+        </div>
+        <div class="card-grid card-grid--2">
+            <article class="glass-card glass-card--light reveal">
+                <h3>Make a Donation</h3>
+                <p>Support OAN&rsquo;s overall mission or give directly to the initiative that matters most to you.</p>
+                <div class="btn-row btn-row--stack">
+                    <a href="<?php echo esc_url(oan_page_url('donate')); ?>" class="btn btn--primary">Donate to OAN</a>
+                    <a href="<?php echo esc_url(oan_link('adopt')); ?>" target="_blank" rel="noopener" class="btn btn--ghost">Support Adopt-A-Class</a>
+                    <a href="<?php echo esc_url(oan_link('leaf')); ?>" target="_blank" rel="noopener" class="btn btn--ghost">Support LEAF</a>
                 </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- ============================================
-     VOICES OF THE ALLIANCE — supporter stories
-     ============================================ -->
-<section id="supporter-circle" class="section depth-midnight">
-    <div class="container">
-        <div class="section-head center reveal">
-            <span class="eyebrow">Voices of the Alliance</span>
-            <h2 class="section-title">A community of <em>ocean defenders.</em></h2>
-            <p class="lead">Scientists, storytellers, students, and coastal leaders — united by a belief that the ocean is worth fighting for. These are a few of the people who make OAN possible.</p>
-        </div>
-        <div class="voices-grid">
-            <article class="voice-card reveal">
-                <p class="voice-quote">"Storytelling is how we turn science into action. A single film can reach more people than a decade of research papers."</p>
-                <p class="voice-name">— OAN Media Division</p>
             </article>
-            <article class="voice-card reveal">
-                <p class="voice-quote">"Our coastline is our livelihood. When we protect the ocean, we protect our families, our economy, and our future."</p>
-                <p class="voice-name">— Coastal Ambassador</p>
-            </article>
-            <article class="voice-card reveal">
-                <p class="voice-quote">"The next generation will inherit whatever ocean we leave them. That's why we educate, engage, and empower young ocean stewards."</p>
-                <p class="voice-name">— Student Program Lead</p>
+            <article class="glass-card glass-card--light reveal">
+                <h3>Become a Brand Sponsor</h3>
+                <p>Connect your brand with student education, creative challenges, conservation initiatives, or community events. Opportunities include financial sponsorship, in-kind contributions, student prizes, mentorship, and event support.</p>
+                <div class="btn-row btn-row--stack">
+                    <a href="<?php echo esc_url(oan_page_url('sponsors')); ?>" class="btn btn--primary">Become a Brand Sponsor</a>
+                </div>
             </article>
         </div>
     </div>
 </section>
 
-<!-- ============================================
-     AMBASSADOR CTA — the deep
-     ============================================ -->
-<section id="ambassador-cta" class="section depth-abyss">
-    <div class="container">
-        <div class="ambassador-split">
-            <div class="reveal">
-                <span class="eyebrow">Become an Ambassador</span>
-                <h2 class="section-title">Lead the movement on your coastline.</h2>
-                <p class="lead">Ambassadors organize events, host screenings, and represent Ocean Alliance Network in their communities. Join a global network of ocean defenders.</p>
-                <a href="<?php echo esc_url(oan_anchor_url('community', 'ambassadors')); ?>" class="btn btn--primary">Apply to be an Ambassador</a>
-            </div>
-            <div class="ambassador-photo reveal">
-                <img src="<?php echo esc_url($uri); ?>/assets/img/oan-media-9.jpg" alt="Local Legends Live — OAN community event" loading="lazy" />
-                <span class="photo-caption">Local Legends Live</span>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- ============================================
-     WAYS TO SUPPORT
-     ============================================ -->
-<section id="support" class="section depth-abyss">
-    <div class="container">
-        <div class="section-head center reveal">
-            <span class="eyebrow">Ways to support</span>
-            <h2 class="section-title">There's a role for everyone.</h2>
-        </div>
-        <div class="support-grid">
-            <article class="support-card reveal">
-                <h3>Support our work</h3>
-                <p>Fund the films, science, and community programs that protect the ocean.</p>
-                <a href="<?php echo esc_url(oan_page_url('donate')); ?>" class="link-arrow">Learn more →</a>
-            </article>
-            <article class="support-card reveal">
-                <h3>Become an Ambassador</h3>
-                <p>Lead OAN's work in your community — host events, screen films, and rally your coastline.</p>
-                <a href="<?php echo esc_url(oan_anchor_url('community', 'ambassadors')); ?>" class="link-arrow">Apply →</a>
-            </article>
-            <article class="support-card reveal">
-                <h3>Partner with us</h3>
-                <p>Brands, foundations, and institutions backing ocean protection through collaboration.</p>
-                <a href="mailto:hello@oceanalliancenetwork.org" class="link-arrow">Reach out →</a>
-            </article>
-            <article class="support-card reveal">
-                <h3>Spread the word</h3>
-                <p>Share our films, follow our campaigns, and amplify the voices fighting for the ocean.</p>
-                <a href="<?php echo esc_url(oan_page_url('media')); ?>" class="link-arrow">Watch + share →</a>
-            </article>
-        </div>
-    </div>
-</section>
-
-<!-- ============================================
-     FOLLOW ON SOCIAL (IG button + social links, no widget)
-     ============================================ -->
-<section id="social-follow" class="section depth-abyss">
-    <div class="container">
-        <div class="social-follow-head center reveal">
-            <span class="eyebrow">Follow the movement</span>
-            <h2 class="section-title">Join us on <em>Instagram.</em></h2>
-            <a href="https://www.instagram.com/oceanalliancenetwork/" target="_blank" rel="noopener" class="btn btn--primary social-follow-btn">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
-                @oceanalliancenetwork
-            </a>
-        </div>
-        <div class="social-links-row reveal">
-            <a href="https://www.instagram.com/oceanalliancenetwork/" target="_blank" rel="noopener" class="social-link" aria-label="Instagram">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
-            </a>
-            <a href="#" class="social-link" aria-label="YouTube">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2s-.2-1.4-.8-2c-.8-.8-1.7-.8-2.1-.9C15.9 4 12 4 12 4s-3.9 0-6.7.3c-.4 0-1.3.1-2.1.9-.6.6-.8 2-.8 2S2 8.8 2 10.5v1.6c0 1.7.2 3.3.2 3.3s.2 1.4.8 2c.8.8 1.9.8 2.4.9 1.7.2 6.6.3 6.6.3s3.9 0 6.7-.3c.4 0 1.3-.1 2.1-.9.6-.6.8-2 .8-2s.2-1.6.2-3.3v-1.6c0-1.7-.2-3.3-.2-3.3zM9.8 14.4V8l5.2 3.2-5.2 3.2z"/></svg>
-            </a>
-            <a href="#" class="social-link" aria-label="LinkedIn">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 2h-17A1.5 1.5 0 002 3.5v17A1.5 1.5 0 003.5 22h17a1.5 1.5 0 001.5-1.5v-17A1.5 1.5 0 0020.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 118.3 6.5a1.78 1.78 0 01-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0013 14.19a.66.66 0 000 .14V19h-3v-9h2.9v1.3a3.11 3.11 0 012.7-1.4c1.55 0 3.36.86 3.36 3.66z"/></svg>
-            </a>
-        </div>
-    </div>
-</section>
-
-<!-- ============================================
-     PARTNERS — In Good Company
-     ============================================ -->
-<section id="partners" class="section depth-abyss">
-    <div class="container">
-        <div class="partners-wrap reveal">
-            <span class="eyebrow">In good company</span>
-            <div class="partners-row">
-                <div class="partner-logo"><img src="<?php echo esc_url($uri); ?>/assets/img/partner-uscseagrant.png" alt="USC Sea Grant" /></div>
-                <div class="partner-logo"><img src="<?php echo esc_url($uri); ?>/assets/img/partner-sustainoc.png" alt="Sustain OC" /></div>
-                <div class="partner-logo partner-logo--text">LookOut</div>
-                <div class="partner-logo partner-logo--text">Local Legends</div>
-            </div>
-        </div>
-    </div>
-</section>
-
-
-<?php get_footer(); ?>
+<?php get_footer();
