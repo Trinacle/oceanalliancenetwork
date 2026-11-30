@@ -1,9 +1,8 @@
-# Ocean Alliance Network — WordPress Theme
+# Ocean Alliance Network WordPress Theme
 
-A modern, ocean-themed WordPress theme for Ocean Alliance Network. Built around a
-**"Descend Into the Deep"** concept: the ocean darkens from surface (header) through six
-depth zones to the abyss (footer), with rising bubbles, god-rays, an animated depth gauge,
-glassmorphic mega menu, and editorial typography (Fraunces + Inter).
+A modern, ocean-themed WordPress theme for Ocean Alliance Network. A real ocean photo sits
+behind every page and stays visible from top to bottom, with drifting sea life, an animated
+depth gauge, a glass mega menu, and editorial typography (Fraunces + Inter).
 
 Designed for foundation / charity / nonprofit use.
 
@@ -16,16 +15,14 @@ Designed for foundation / charity / nonprofit use.
 
 ## ✨ Features
 
-- **Scroll-driven ocean descent** — fixed gradient backdrop shifts through 6 depth zones as you scroll
-- **Live depth gauge** (right edge) — counts up in meters, shows current zone (SURFACE → TRENCH)
-- **Rising bubble particle canvas** — vanilla JS, no libraries, auto-reduces on mobile
-- **God-rays + caustic light** + animated surface waves
+- **Ocean photo backdrop**: two fixed layers that crossfade gently as you scroll
+- **Live depth gauge** (right edge): counts up in meters, shows the current zone
 - **Reveal-on-scroll** via `IntersectionObserver`, with staggered delays
 - **Animated stat counters**
 - **Glassmorphic mega menu** (3 panels: About / Media / Community)
 - **Mobile hamburger drawer** with accordion sub-menus
-- **Custom logo support** — upload your logo in the Customizer, SVG fallback included
-- **Auto-creates 4 core pages + sets static front page** on theme activation
+- **Custom logo support**: upload your logo in the Customizer, bundled logo as the fallback
+- **Auto-creates the core pages + sets the static front page** on first load
 - **Full `prefers-reduced-motion` support**
 - **Translation-ready** (`text-domain: ocean-alliance`)
 
@@ -65,7 +62,7 @@ ocean-alliance/                     ← this repo = the theme root
 
 ---
 
-## 🚀 Deploy — GitHub Actions auto-deploy (skill standard)
+## 🚀 Deploy: GitHub Actions auto-deploy (skill standard)
 
 Every push to `main` triggers a GitHub Actions workflow that rsyncs the theme to the
 Bluehost server over SSH. **No manual cPanel steps.** Gated on a repo variable so you can
@@ -74,7 +71,7 @@ pause deploys.
 **Environments:**
 | | URL | Server path |
 |--|-----|-------------|
-| **Staging** | `https://oceanalliancenetwork.org/staging/2135/` | `/home1/thefindg/public_html/website_76291747/staging/wp-content/themes/oceanalliancenetwork` |
+| **Staging** | `https://oceanalliancenetwork.org/staging/2135/` | `/home1/thefindg/public_html/website_76291747/staging/2135/wp-content/themes/oceanalliancenetwork` |
 
 ### One-time setup (SSH keypair + GitHub secrets)
 
@@ -92,11 +89,11 @@ pause deploys.
    **New repository secret**):
    | Secret | Value |
    |--------|-------|
-   | `SSH_HOST` | `XXX.bluehost.com` (your Bluehost server hostname — see cPanel) |
+   | `SSH_HOST` | `XXX.bluehost.com` (your Bluehost server hostname, see cPanel) |
    | `SSH_USER` | your cPanel username |
    | `SSH_PORT` | `22` |
    | `SSH_KEY` | the PRIVATE key contents (`~/.ssh/oan_deploy`, the file without `.pub`) |
-   | `DEPLOY_PATH` | `/home1/thefindg/public_html/website_76291747/staging/wp-content/themes/oceanalliancenetwork` |
+   | `DEPLOY_PATH` | `/home1/thefindg/public_html/website_76291747/staging/2135/wp-content/themes/oceanalliancenetwork` (the `/staging/2135/` part is required) |
 
 4. **Add the gate variable** (same page → **Variables** tab → **New repository variable**):
    - Name: `DEPLOY_ENABLED` · Value: `true`
@@ -109,7 +106,7 @@ pause deploys.
 
 ### The update loop (every change)
 1. Edit theme files → `git push origin main`.
-2. GitHub Actions runs `deploy.yml` → rsyncs to the server (~30–45s).
+2. GitHub Actions runs `deploy.yml` and rsyncs to the server (about 30 to 45 seconds).
 3. Verify with a cache-busting fetch (LiteSpeed serves stale HTML otherwise):
    ```bash
    curl -s "https://oceanalliancenetwork.org/staging/2135/?nc=$(date +%s)" \
@@ -128,9 +125,9 @@ Staging → production is your call. Either point production at the same repo wi
 The Donate page has a working amount selector (presets + custom + one-time/monthly toggle)
 and tier cards. The submit button currently shows a placeholder. To go live, pick one:
 
-### Option A — Stripe Payment Link (simplest, ~5 min)
+### Option A: Stripe Payment Link (simplest, about 5 minutes)
 1. In Stripe, create **Payment Links** for one-time and monthly giving.
-2. Edit `assets/js/donate.js` — in the submit handler, replace the `alert(...)` with:
+2. Edit `assets/js/donate.js`. In the submit handler, replace the `alert(...)` with:
    ```js
    var freq = document.querySelector('.freq-opt input:checked').value;
    var links = {
@@ -141,13 +138,13 @@ and tier cards. The submit button currently shows a placeholder. To go live, pic
    ```
 3. Commit + push → redeploy in cPanel.
 
-### Option B — Stripe Checkout via WP REST (recommended for production)
+### Option B: Stripe Checkout via WP REST (recommended for production)
 1. `composer require stripe/stripe-php` (or via a WP Stripe plugin).
 2. Register a REST endpoint in `functions.php` (e.g. `/wp-json/oan/v1/checkout`) that creates
    a `\\Stripe\\Checkout\\Session` with the chosen amount and frequency.
 3. `donate.js` `fetch()`es the endpoint and redirects to `session.url`.
 
-**Never put your Stripe SECRET key in the browser** — only `pk_live_...`. Secrets live on
+**Never put your Stripe SECRET key in the browser.** Only `pk_live_...` belongs there. Secrets live on
 the server.
 
 ---
@@ -172,11 +169,11 @@ These are flagged for a future enhancement round.
 
 You can preview the theme locally in a few ways:
 
-- **Local by Flywheel / DevKinsta / XAMPP** — install WordPress, drop this folder in
+- **Local by Flywheel / DevKinsta / XAMPP**: install WordPress, drop this folder in
   `wp-content/themes/`, activate.
 - **WP-CLI scaffold:** `wp server` after symlinking the theme.
 - **Quick static preview:** the design source (pre-conversion) lives in
-  `C:\Users\kevin\ZCodeProject\ocean-alliance\` — run
+  `C:\Users\kevin\ZCodeProject\ocean-alliance\` and run
   `python -m http.server 8765` there for a no-WP preview of the exact design.
 
 ---

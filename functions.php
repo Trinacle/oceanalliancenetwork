@@ -340,6 +340,8 @@ add_action('wp_head', 'oan_meta_tags', 5);
  * empty string when it has none. Checked through each plugin's own API.
  */
 function oan_plugin_description() {
+    // Both plugins build a description from the excerpt of a post or page.
+    if (is_singular() && has_excerpt()) return 'excerpt';
     try {
         if (function_exists('YoastSEO')) {
             $found = YoastSEO()->meta->for_current_page()->description;
