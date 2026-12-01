@@ -102,6 +102,15 @@
     </div>
 </footer>
 
+<!-- Lightbox overlay (site-wide: any .event-gallery-item opens it) -->
+<div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Photo viewer">
+    <button class="lightbox-close" id="lightbox-close" aria-label="Close">&times;</button>
+    <button class="lightbox-prev" id="lightbox-prev" aria-label="Previous">&#8249;</button>
+    <img class="lightbox-img" id="lightbox-img" src="" alt="" />
+    <p class="lightbox-cap" id="lightbox-cap"></p>
+    <button class="lightbox-next" id="lightbox-next" aria-label="Next">&#8250;</button>
+</div>
+
 <?php wp_footer(); ?>
 </body>
 </html>

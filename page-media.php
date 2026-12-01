@@ -46,11 +46,45 @@ $uri = get_template_directory_uri();
             </article>
         </div>
 
-        <!-- More student films placeholder -->
-        <div class="placeholder-gallery reveal" style="--cols:3;margin-top:24px">
-            <div class="placeholder placeholder--video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4z" fill="currentColor"/></svg><span>More Student Films</span></div>
-            <div class="placeholder placeholder--video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4z" fill="currentColor"/></svg><span>More Student Films</span></div>
-            <div class="placeholder placeholder--video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4z" fill="currentColor"/></svg><span>More Student Films</span></div>
+    </div>
+</section>
+
+<!-- GET INVOLVED AS A STUDENT: the LEAF Rocks path, in three steps -->
+<section id="get-involved" class="section white-section">
+    <div class="container">
+        <div class="involve-grid">
+            <div class="reveal">
+                <span class="eyebrow">For students</span>
+                <h2 class="section-title">Get involved as a student</h2>
+                <p class="lead">Leaders of Environmental Action Films (LEAF) empowers young people to inspire environmental action through film, art, music, fashion, sports, and technology.</p>
+                <ol class="involve-list">
+                    <li class="involve-step reveal">
+                        <span class="step-num">1</span>
+                        <div>
+                            <h4>Enter the I SEA Oceans challenge</h4>
+                            <p>Make a 15 to 30 second video and post it on your own Instagram or TikTok. <a href="<?php echo esc_url(oan_page_url('leaf-rocks')); ?>#how-to-enter">How to enter</a></p>
+                        </div>
+                    </li>
+                    <li class="involve-step reveal">
+                        <span class="step-num">2</span>
+                        <div>
+                            <h4>Follow and tag</h4>
+                            <p>Follow <a href="https://www.instagram.com/leafrocks/" target="_blank" rel="noopener">@leafrocks</a> and <a href="https://www.instagram.com/oceanalliancenetwork/" target="_blank" rel="noopener">@oceanalliancenetwork</a>.</p>
+                        </div>
+                    </li>
+                    <li class="involve-step reveal">
+                        <span class="step-num">3</span>
+                        <div>
+                            <h4>Send us your link</h4>
+                            <p>Submit the link to your post through the entry form. <a href="<?php echo esc_url(oan_page_url('leaf-rocks')); ?>#entry-form">Go to the form</a></p>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+            <figure class="involve-art reveal">
+                <img src="<?php echo esc_url($uri); ?>/assets/img/oan-media-9.jpg" alt="Students at an OAN event" loading="lazy" width="640" height="480"/>
+                <a href="<?php echo esc_url(oan_page_url('leaf-rocks')); ?>#entry-form" class="btn btn--primary">Enter the challenge</a>
+            </figure>
         </div>
     </div>
 </section>
@@ -104,7 +138,7 @@ $uri = get_template_directory_uri();
 </section>
 
 <!-- CONFERENCES -->
-<section id="conferences" class="section depth-midnight">
+<section id="conferences" class="section white-section">
     <div class="container">
         <div class="section-head reveal">
             <span class="eyebrow">Convenings</span>
@@ -139,15 +173,19 @@ $uri = get_template_directory_uri();
             </article>
         </div>
 
-        <!-- Conference photo gallery placeholder -->
-        <div class="section-head reveal" style="margin-top:60px">
-            <h3 style="font-size:1.4rem;color:var(--ink-soft)">Summit &amp; Conference Gallery</h3>
+        <!-- Conference photo gallery: real event photos, each opens in the lightbox -->
+        <div class="section-head reveal" style="margin-top:72px;margin-bottom:32px">
+            <h3 style="font-size:1.4rem;color:var(--sand-ink)">Summit &amp; Conference Gallery</h3>
         </div>
-        <div class="placeholder-gallery reveal" style="--cols:4">
-            <div class="placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M3 17l5-4 4 3 4-5 5 6"/></svg><span>Photo</span></div>
-            <div class="placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M3 17l5-4 4 3 4-5 5 6"/></svg><span>Photo</span></div>
-            <div class="placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M3 17l5-4 4 3 4-5 5 6"/></svg><span>Photo</span></div>
-            <div class="placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M3 17l5-4 4 3 4-5 5 6"/></svg><span>Photo</span></div>
+        <div class="event-gallery-grid">
+            <?php
+            // Event photos from the OAN media library.
+            $event_photos = array('oan-media-2.jpg', 'oan-media-3.jpg', 'oan-media-5.jpg', 'oan-media-6.jpg', 'oan-media-7.jpg', 'oan-media-10.jpg', 'oan-media-11.jpg', 'oan-media-8.jpg');
+            foreach ($event_photos as $event_photo) { ?>
+                <button class="event-gallery-item" type="button" data-full="<?php echo esc_url($uri . '/assets/img/' . $event_photo); ?>" data-caption="OAN event" aria-label="OAN event photo (opens larger)">
+                    <img src="<?php echo esc_url($uri . '/assets/img/' . $event_photo); ?>" alt="OAN event" loading="lazy"/>
+                </button>
+            <?php } ?>
         </div>
     </div>
 </section>

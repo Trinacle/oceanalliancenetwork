@@ -2,14 +2,15 @@
 /**
  * Template Name: LEAF Rocks
  * The student challenges hub. Today it carries the first challenge,
- * I-SEA Oceans: the artwork, a text version of the poster, how to enter,
- * the details from the flyer, and the entry form.
+ * I-SEA Oceans: the postcard front and back, the poster as text, how to
+ * enter, the details from the flyer, a photo gallery, and the entry form.
  *
  * @package OceanAlliance
  */
 
 get_header();
 $uri = get_template_directory_uri();
+$img = $uri . '/assets/img';
 
 $entered = !empty($_GET['entered']);
 $error   = isset($_GET['entry_error']) ? sanitize_key(wp_unslash($_GET['entry_error'])) : '';
@@ -24,15 +25,30 @@ $messages = array(
     'save'       => 'Something went wrong saving your entry. Please try again, or email ana@oceanalliancenetwork.org.',
 );
 
+// Moments from OAN's work. Photos open in the lightbox.
+$photos = array(
+    array('gallery/student-certificates.webp', 'Students holding certificates at an OAN event'),
+    array('gallery/roth-conference-2025.webp', 'Roth Capital Conference 2025'),
+    array('gallery/awards-on-stage.webp',     'Awards on stage'),
+    array('gallery/adopt-a-class-award.webp', 'Adopt-A-Class presentation'),
+    array('oan-media-9.jpg',                  'Students at an OAN event'),
+    array('oan-media-15.jpg',                 'Camera crew filming at a skate ramp'),
+    array('oan-media-13.jpg',                 'Audience at an OAN event'),
+    array('oan-media-4.jpg',                  'Award presentation at an OAN event'),
+);
 ?>
 
-<!-- PAGE HERO: the contest artwork with a short intro beside it -->
+<!-- PAGE HERO: the front of the postcard with a short intro beside it -->
 <section class="page-hero page-hero--compact contest-hero">
     <div class="container">
         <div class="contest-hero-grid">
-            <figure class="contest-art reveal">
-                <img src="<?php echo esc_url($uri); ?>/assets/img/programs/i-sea-oceans-poster.webp" alt="I-SEA Oceans! Student Contest. Surf and social media challenge. Make Waves. Win Big. Create a fun 15 to 30 second video inspired by surf culture, ocean protection and why the ocean matters to you. Enter to win I-SEA sunglasses, YETI prizes, recognition and more." width="1103" height="1426" fetchpriority="high"/>
-            </figure>
+            <button class="event-gallery-item zoomable contest-art reveal" type="button"
+                    data-full="<?php echo esc_url($img); ?>/programs/i-sea-oceans-poster.webp"
+                    data-caption="I-SEA Oceans! Student Contest. The front of the postcard."
+                    aria-label="Open the I-SEA Oceans postcard front, larger">
+                <img src="<?php echo esc_url($img); ?>/programs/i-sea-oceans-poster.webp" alt="I-SEA Oceans! Student Contest. Surf and social media challenge. Make Waves. Win Big. Create a fun 15 to 30 second video inspired by surf culture, ocean protection and why the ocean matters to you. Enter to win I-SEA sunglasses, YETI prizes, recognition and more." width="1103" height="1426" fetchpriority="high"/>
+                <span class="zoom-hint" aria-hidden="true">Click to enlarge</span>
+            </button>
             <div class="contest-hero-copy reveal">
                 <span class="eyebrow">LEAF Rocks · Student Challenges</span>
                 <h1>I-SEA Oceans! <em>Student Contest</em></h1>
@@ -47,19 +63,33 @@ $messages = array(
     </div>
 </section>
 
-<!-- THE POSTER AS TEXT: the same words, so they read on any phone -->
+<!-- THE BACK OF THE POSTCARD: the flyer, and the same words as text -->
 <section id="about" class="section white-section">
-    <div class="container narrow center">
-        <span class="eyebrow reveal">I-SEA Oceans! Student Contest</span>
-        <h2 class="section-title reveal">Make Waves. <em>Win Big.</em></h2>
-        <p class="lead reveal">Create a fun 15-30 second video inspired by surf culture, ocean protection and why the ocean matters to you.</p>
-        <p class="lead reveal">Enter to win: I-SEA sunglasses, YETI prizes, recognition and more!</p>
-        <ul class="tag-chips reveal">
-            <li>For students</li>
-            <li>Surf culture</li>
-            <li>Ocean protection</li>
-            <li>Creativity</li>
-        </ul>
+    <div class="container">
+        <div class="postcard-split">
+            <div class="reveal">
+                <span class="postcard-side">The back of the postcard</span>
+                <button class="event-gallery-item zoomable" type="button"
+                        data-full="<?php echo esc_url($img); ?>/programs/i-sea-oceans-flyer.webp"
+                        data-caption="I-SEA Oceans Student Video Challenge. The back of the postcard."
+                        aria-label="Open the I-SEA Oceans postcard back, larger">
+                    <img src="<?php echo esc_url($img); ?>/programs/i-sea-oceans-flyer.webp" alt="I-SEA Oceans student video challenge flyer. Empower students 4 oceans, follow tag and share, purchase the I-SEA Oceans cap." loading="lazy" width="1200" height="1679"/>
+                    <span class="zoom-hint" aria-hidden="true">Click to enlarge</span>
+                </button>
+            </div>
+            <div class="center">
+                <span class="eyebrow reveal">I-SEA Oceans! Student Contest</span>
+                <h2 class="section-title reveal">Make Waves. <em>Win Big.</em></h2>
+                <p class="lead reveal">Create a fun 15-30 second video inspired by surf culture, ocean protection and why the ocean matters to you.</p>
+                <p class="lead reveal">Enter to win: I-SEA sunglasses, YETI prizes, recognition and more!</p>
+                <ul class="tag-chips reveal">
+                    <li>For students</li>
+                    <li>Surf culture</li>
+                    <li>Ocean protection</li>
+                    <li>Creativity</li>
+                </ul>
+            </div>
+        </div>
     </div>
 </section>
 
@@ -108,10 +138,12 @@ $messages = array(
                 <p>Winners will be showcased at the 2027 I-SEA Trestles Pro WSL Community Event!</p>
             </article>
             <article class="detail-card detail-card--hat reveal">
-                <img src="<?php echo esc_url($uri); ?>/assets/img/programs/i-sea-oceans-hat.webp" alt="I-SEA Oceans cap" loading="lazy" width="900" height="894"/>
-                <span class="eyebrow">I-SEA Oceans Cap $50</span>
-                <p>100% supports the LEAF video challenge series.</p>
-                <a href="<?php echo esc_url(oan_link('isea')); ?>" target="_blank" rel="noopener" class="btn btn--ghost">To order visit iseasunglasses.com</a>
+                <img src="<?php echo esc_url($img); ?>/programs/i-sea-oceans-hat.webp" alt="I-SEA Oceans cap" loading="lazy" width="900" height="894"/>
+                <div>
+                    <span class="eyebrow">I-SEA Oceans Cap $50</span>
+                    <p>100% supports the LEAF video challenge series.</p>
+                    <a href="<?php echo esc_url(oan_link('isea')); ?>" target="_blank" rel="noopener" class="btn btn--ghost">To order visit iseasunglasses.com</a>
+                </div>
             </article>
             <article class="detail-card reveal">
                 <span class="eyebrow">Donate or Brand Sponsorship</span>
@@ -126,8 +158,26 @@ $messages = array(
     </div>
 </section>
 
-<!-- ENTRY FORM -->
-<section id="entry-form" class="section depth-twilight">
+<!-- GALLERY: moments from OAN's work. Photos open in the lightbox. -->
+<section id="gallery" class="section white-section">
+    <div class="container">
+        <div class="section-head center reveal">
+            <span class="eyebrow">Our work in action</span>
+            <h2 class="section-title">The people. The partnerships. <em>The possibilities.</em></h2>
+            <p class="lead">Explore moments from OAN&rsquo;s work and LEAF&rsquo;s history of student storytelling, from creative challenges and industry experiences to cultural celebrations and community gatherings.</p>
+        </div>
+        <div class="event-gallery-grid">
+            <?php foreach ($photos as $photo) { ?>
+                <button class="event-gallery-item" type="button" data-full="<?php echo esc_url($img . '/' . $photo[0]); ?>" data-caption="<?php echo esc_attr($photo[1]); ?>" aria-label="<?php echo esc_attr($photo[1]); ?> (opens larger)">
+                    <img src="<?php echo esc_url($img . '/' . $photo[0]); ?>" alt="<?php echo esc_attr($photo[1]); ?>" loading="lazy"/>
+                </button>
+            <?php } ?>
+        </div>
+    </div>
+</section>
+
+<!-- ENTRY FORM: on plain white -->
+<section id="entry-form" class="section white-section white-section--pure">
     <div class="container">
         <div class="entry-grid">
             <div class="entry-intro reveal">

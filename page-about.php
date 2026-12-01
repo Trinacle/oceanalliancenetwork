@@ -39,7 +39,7 @@ $uri = get_template_directory_uri();
 </section>
 
 <!-- OUR FOCUS AREAS: the five rows Kevin approved earlier -->
-<section id="focus" class="section depth-sunlight" style="padding-top:0">
+<section id="focus" class="section white-section">
     <div class="container">
         <span class="eyebrow reveal">Our focus areas</span>
     </div>

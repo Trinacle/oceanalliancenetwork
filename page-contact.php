@@ -1,7 +1,8 @@
 <?php
 /**
  * Template Name: Contact
- * A contact page with a working contact form (wp_mail + nonce).
+ * A contact page with the ways to reach OAN and a working form
+ * (wp_mail + nonce). The cards and the form sit on white.
  *
  * @package OceanAlliance
  */
@@ -56,43 +57,58 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['oan_contact'])) {
     </div>
 </section>
 
-<!-- CONTACT FORM -->
-<section class="section depth-sunlight" style="padding-bottom:40px">
+<!-- CONTACT: ways to reach us, and the form. Both on white. -->
+<section class="section white-section white-section--pure" style="padding-top:72px">
     <div class="container">
         <div class="contact-layout">
+            <div class="reveal">
+                <h2 class="section-title" style="font-size:clamp(1.7rem,3vw,2.4rem)">Reach out</h2>
+                <p class="contact-desc">Ocean Alliance Network is a fiscally sponsored initiative of Sustain OC Foundation, a 501(c)(3) nonprofit.</p>
 
-            <!-- Left: contact info -->
-            <div class="contact-info reveal">
-                <h3>Reach out</h3>
-                <p class="contact-desc">Ocean Alliance Network is a fiscally sponsored initiative under the Sustain OC Foundation, a 501(c)(3) nonprofit (EIN: 27-4353381).</p>
+                <div class="contact-cards">
+                    <a class="contact-card" href="mailto:ana@oceanalliancenetwork.org">
+                        <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+                        <div class="contact-card-body">
+                            <h3>Email us</h3>
+                            <p>ana@oceanalliancenetwork.org</p>
+                        </div>
+                    </a>
 
-                <div class="contact-method">
-                    <span class="contact-label">Email</span>
-                    <a href="mailto:ana@oceanalliancenetwork.org">ana@oceanalliancenetwork.org</a>
-                </div>
+                    <a class="contact-card" href="<?php echo esc_url(oan_link('sponsor')); ?>">
+                        <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18v10a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><path d="M8 8V6a2 2 0 012-2h4a2 2 0 012 2v2"/><path d="M3 12h18"/></svg></span>
+                        <div class="contact-card-body">
+                            <h3>Sponsorship</h3>
+                            <p>Lily Konstanznig · OAN Sponsorship Director</p>
+                            <p>lily@oceanalliancenetwork.org</p>
+                        </div>
+                    </a>
 
-                <div class="contact-method">
-                    <span class="contact-label">Follow</span>
-                    <div class="contact-social">
-                        <a href="https://www.instagram.com/oceanalliancenetwork/" target="_blank" rel="noopener" aria-label="Instagram">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
-                        </a>
-                        <a href="#" aria-label="YouTube">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2s-.2-1.4-.8-2c-.8-.8-1.7-.8-2.1-.9C15.9 4 12 4 12 4s-3.9 0-6.7.3c-.4 0-1.3.1-2.1.9-.6.6-.8 2-.8 2S2 8.8 2 10.5v1.6c0 1.7.2 3.3.2 3.3s.2 1.4.8 2c.8.8 1.9.8 2.4.9 1.7.2 6.6.3 6.6.3s3.9 0 6.7-.3c.4 0 1.3-.1 2.1-.9.6-.6.8-2 .8-2s.2-1.6.2-3.3v-1.6c0-1.7-.2-3.3-.2-3.3zM9.8 14.4V8l5.2 3.2-5.2 3.2z"/></svg>
-                        </a>
-                        <a href="#" aria-label="LinkedIn">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 2h-17A1.5 1.5 0 002 3.5v17A1.5 1.5 0 003.5 22h17a1.5 1.5 0 001.5-1.5v-17A1.5 1.5 0 0020.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 118.3 6.5a1.78 1.78 0 01-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0013 14.19a.66.66 0 000 .14V19h-3v-9h2.9v1.3a3.11 3.11 0 012.7-1.4c1.55 0 3.36.86 3.36 3.66z"/></svg>
-                        </a>
+                    <a class="contact-card contact-card--ig" href="https://www.instagram.com/oceanalliancenetwork/" target="_blank" rel="noopener">
+                        <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span>
+                        <div class="contact-card-body">
+                            <h3>Instagram</h3>
+                            <p>@oceanalliancenetwork</p>
+                        </div>
+                    </a>
+
+                    <a class="contact-card" href="<?php echo esc_url(oan_page_url('leaf-rocks')); ?>#entry-form">
+                        <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v4a4 4 0 01-8 0z"/><path d="M8 6H5a3 3 0 003 3M16 6h3a3 3 0 01-3 3"/><path d="M12 12v4M9 20h6M10 16h4v4"/></svg></span>
+                        <div class="contact-card-body">
+                            <h3>Contest entries</h3>
+                            <p>Enter the I SEA Oceans challenge with the form on the LEAF Rocks page.</p>
+                        </div>
+                    </a>
+
+                    <div class="contact-card">
+                        <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 14l2 2 4-4"/></svg></span>
+                        <div class="contact-card-body">
+                            <h3>Tax ID (EIN)</h3>
+                            <p>27-4353381</p>
+                        </div>
                     </div>
-                </div>
-
-                <div class="contact-method">
-                    <span class="contact-label">Tax ID (EIN)</span>
-                    <span class="contact-value">27-4353381</span>
                 </div>
             </div>
 
-            <!-- Right: form -->
             <div class="contact-form-wrap reveal">
                 <?php if ($contact_sent) { ?>
                     <div class="contact-success">
@@ -101,19 +117,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['oan_contact'])) {
                         <p>Thanks for reaching out. We'll get back to you soon.</p>
                     </div>
                 <?php } else { ?>
+                    <h2 class="section-title" style="font-size:clamp(1.5rem,2.6vw,2rem);margin-bottom:24px">Send a message</h2>
                     <?php if ($contact_error) { ?>
                         <div class="contact-error"><?php echo esc_html($contact_error); ?></div>
                     <?php } ?>
                     <form method="post" class="contact-form">
                         <?php wp_nonce_field('oan_contact_form', 'oan_contact_nonce'); ?>
                         <input type="hidden" name="oan_contact" value="1" />
-                        <div class="form-row">
-                            <label for="contact-name">Name *</label>
-                            <input type="text" id="contact-name" name="contact_name" required value="<?php echo esc_attr($_POST['contact_name'] ?? ''); ?>" />
-                        </div>
-                        <div class="form-row">
-                            <label for="contact-email">Email *</label>
-                            <input type="email" id="contact-email" name="contact_email" required value="<?php echo esc_attr($_POST['contact_email'] ?? ''); ?>" />
+                        <div class="form-cols">
+                            <div class="form-row">
+                                <label for="contact-name">Name *</label>
+                                <input type="text" id="contact-name" name="contact_name" required autocomplete="name" value="<?php echo esc_attr($_POST['contact_name'] ?? ''); ?>" />
+                            </div>
+                            <div class="form-row">
+                                <label for="contact-email">Email *</label>
+                                <input type="email" id="contact-email" name="contact_email" required autocomplete="email" value="<?php echo esc_attr($_POST['contact_email'] ?? ''); ?>" />
+                            </div>
                         </div>
                         <div class="form-row">
                             <label for="contact-subject">Subject</label>
@@ -131,4 +150,4 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['oan_contact'])) {
     </div>
 </section>
 
-<?php get_footer(); ?>
+<?php get_footer();

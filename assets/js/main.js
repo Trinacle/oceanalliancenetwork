@@ -64,20 +64,49 @@
   window.addEventListener('scroll', onScroll, {passive:true});
   onScroll();
 
-  /* ---------- 2. MOBILE DRAWER ---------- */
+  /* ---------- 2. MOBILE DRAWER + MEGA MENU ---------- */
   const toggle = document.getElementById('menu-toggle');
   const drawer = document.getElementById('mobile-drawer');
   if(toggle && drawer){
-    toggle.addEventListener('click', ()=>{
-      const open = drawer.classList.toggle('open');
+    const setDrawer = (open) => {
+      drawer.classList.toggle('open', open);
+      drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
       document.body.style.overflow = open ? 'hidden' : '';
+      if(header) header.classList.toggle('menu-open', open);
+    };
+    toggle.addEventListener('click', ()=>{
+      setDrawer(!drawer.classList.contains('open'));
     });
-    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', ()=>{
-      drawer.classList.remove('open');
-      toggle.setAttribute('aria-expanded','false');
-      document.body.style.overflow = '';
-    }));
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', ()=> setDrawer(false)));
+
+    // Mega menus open on hover. On a touch screen the first tap opens the
+    // panel and the second tap follows the link.
+    const megas = Array.from(document.querySelectorAll('.has-mega'));
+    const coarse = window.matchMedia('(hover: none)').matches;
+    megas.forEach(li => {
+      const link = li.querySelector(':scope > a');
+      if(!link) return;
+      link.addEventListener('click', (e) => {
+        if(!coarse || li.classList.contains('open')) return;
+        e.preventDefault();
+        megas.forEach(other => other.classList.toggle('open', other === li));
+      });
+      li.addEventListener('focusout', () => {
+        // closing the panel with the keyboard (tab past it) must not leave it stuck
+        setTimeout(() => { if(!li.contains(document.activeElement)) li.classList.remove('open'); }, 0);
+      });
+    });
+    document.addEventListener('click', (e) => {
+      if(e.target.closest('.has-mega')) return;
+      megas.forEach(li => li.classList.remove('open'));
+    });
+    document.addEventListener('keydown', (e) => {
+      if(e.key !== 'Escape') return;
+      megas.forEach(li => li.classList.remove('open'));
+      if(drawer.classList.contains('open')) setDrawer(false);
+    });
   }
 
   /* ---------- 3. REVEAL ON SCROLL ---------- */
@@ -136,48 +165,54 @@
     });
   });
 
-  /* ---------- 6. CLOSE MEGA ON ESC / CLICK OUT ---------- */
-  document.addEventListener('keydown', (e)=>{
-    if(e.key === 'Escape' && drawer && drawer.classList.contains('open')){
-      drawer.classList.remove('open');
-      toggle.setAttribute('aria-expanded','false');
-      document.body.style.overflow = '';
-    }
-  });
-
-  /* ---------- 7. LIGHTBOX GALLERY ---------- */
+  /* ---------- 6. LIGHTBOX GALLERY ---------- */
+  /* Any element with the class event-gallery-item opens the lightbox.
+     data-full is the large image, data-caption is the line under it. */
   var lb = document.getElementById('lightbox');
   var lbImg = document.getElementById('lightbox-img');
+  var lbCap = document.getElementById('lightbox-cap');
   var lbClose = document.getElementById('lightbox-close');
   var lbPrev = document.getElementById('lightbox-prev');
   var lbNext = document.getElementById('lightbox-next');
   var galleryItems = document.querySelectorAll('.event-gallery-item');
   var currentIdx = 0;
+  var lastTrigger = null;
 
   if (lb && galleryItems.length) {
     var images = Array.from(galleryItems).map(function(item) {
-      return item.getAttribute('data-full');
+      return { src: item.getAttribute('data-full'), cap: item.getAttribute('data-caption') || '' };
     });
 
-    function openLb(idx) {
+    function showLb(idx) {
       currentIdx = idx;
-      lbImg.src = images[idx];
+      lbImg.src = images[idx].src;
+      lbImg.alt = images[idx].cap || '';
+      if (lbCap) lbCap.textContent = images[idx].cap;
+      // restart the small zoom-in on every change
+      lbImg.style.animation = 'none';
+      void lbImg.offsetWidth;
+      lbImg.style.animation = '';
+    }
+    function openLb(idx, trigger) {
+      lastTrigger = trigger || null;
+      showLb(idx);
       lb.classList.add('open');
       lb.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
+      if (lbClose) lbClose.focus();
     }
     function closeLb() {
       lb.classList.remove('open');
       lb.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
+      if (lastTrigger) lastTrigger.focus();
     }
     function navLb(dir) {
-      currentIdx = (currentIdx + dir + images.length) % images.length;
-      lbImg.src = images[currentIdx];
+      showLb((currentIdx + dir + images.length) % images.length);
     }
 
     galleryItems.forEach(function(item, idx) {
-      item.addEventListener('click', function() { openLb(idx); });
+      item.addEventListener('click', function() { openLb(idx, item); });
     });
     if (lbClose) lbClose.addEventListener('click', closeLb);
     if (lbPrev) lbPrev.addEventListener('click', function() { navLb(-1); });

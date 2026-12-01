@@ -125,27 +125,35 @@
                     <a href="<?php echo esc_url(oan_page_url('about')); ?>"><?php esc_html_e('About', 'ocean-alliance'); ?> <span class="caret"></span></a>
                     <div class="mega-wrap">
                         <div class="mega" role="region" aria-label="<?php esc_attr_e('About', 'ocean-alliance'); ?>">
-                            <div class="mega-head">
-                                <span class="mega-tag">About</span>
-                                <h4>The organization</h4>
-                            </div>
-                            <div class="mega-grid">
-                                <div class="mega-col">
-                                    <h5>Who we are</h5>
-                                    <ul>
-                                        <li><a href="<?php echo esc_url(oan_page_url('about')); ?>">Our Story</a></li>
-                                        <li><a href="<?php echo esc_url(oan_anchor_url('about', 'strategic-advisors')); ?>">Strategic Advisors</a></li>
-                                    </ul>
+                            <div class="mega-main">
+                                <div class="mega-head">
+                                    <span class="mega-tag">About</span>
+                                    <h4>The organization</h4>
                                 </div>
-                                <div class="mega-col">
-                                    <h5>Accountability</h5>
-                                    <ul>
-                                        <li><a href="<?php echo esc_url(oan_anchor_url('about', 'fiscal-sponsor')); ?>">Fiscal Sponsor &amp; Tax ID</a></li>
-                                        <li><a href="<?php echo esc_url(oan_page_url('contact')); ?>">Contact</a></li>
-                                        <li><a href="<?php echo esc_url(oan_page_url('donate')); ?>">Donate</a></li>
-                                    </ul>
+                                <div class="mega-grid">
+                                    <div class="mega-col">
+                                        <h5>Who we are</h5>
+                                        <ul>
+                                            <li><a href="<?php echo esc_url(oan_page_url('about')); ?>">Our Mission</a></li>
+                                            <li><a href="<?php echo esc_url(oan_anchor_url('about', 'focus')); ?>">What We Focus On</a></li>
+                                            <li><a href="<?php echo esc_url(oan_anchor_url('about', 'strategic-advisors')); ?>">Strategic Advisors</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="mega-col">
+                                        <h5>Accountability</h5>
+                                        <ul>
+                                            <li><a href="<?php echo esc_url(oan_anchor_url('about', 'fiscal-sponsor')); ?>">Fiscal Sponsor &amp; Tax ID</a></li>
+                                            <li><a href="<?php echo esc_url(oan_page_url('sponsors')); ?>">Partners &amp; Sponsors</a></li>
+                                            <li><a href="<?php echo esc_url(oan_page_url('contact')); ?>">Contact</a></li>
+                                        </ul>
+                                    </div>
                                 </div>
                             </div>
+                            <a class="mega-feature" href="<?php echo esc_url(oan_anchor_url('about', 'strategic-advisors')); ?>" style="background-image:url('<?php echo esc_url($oan_uri); ?>/assets/img/reels/DZVLvIzBXKI.webp');">
+                                <span>Featured</span>
+                                <strong>Strategic Advisors</strong>
+                                <em>Experience and relationships that help move our mission forward.</em>
+                            </a>
                         </div>
                     </div>
                 </li>
@@ -155,26 +163,34 @@
                     <a href="<?php echo esc_url(oan_page_url('media')); ?>"><?php esc_html_e('Media', 'ocean-alliance'); ?> <span class="caret"></span></a>
                     <div class="mega-wrap">
                         <div class="mega" role="region" aria-label="<?php esc_attr_e('Media', 'ocean-alliance'); ?>">
-                            <div class="mega-head">
-                                <span class="mega-tag">Media</span>
-                                <h4>Films &amp; series</h4>
-                            </div>
-                            <div class="mega-grid">
-                                <div class="mega-col">
-                                    <h5>Original series</h5>
-                                    <ul>
-                                        <li><a href="<?php echo esc_url(oan_anchor_url('media', 'wavemaker')); ?>">Wave Maker</a></li>
-                                        <li><a href="<?php echo esc_url(oan_anchor_url('media', 'local-legends')); ?>">Local Legends</a></li>
-                                    </ul>
+                            <div class="mega-main">
+                                <div class="mega-head">
+                                    <span class="mega-tag">Media</span>
+                                    <h4>Films &amp; series</h4>
                                 </div>
-                                <div class="mega-col">
-                                    <h5>Programs &amp; events</h5>
-                                    <ul>
-                                        <li><a href="<?php echo esc_url(oan_anchor_url('media', 'students')); ?>">Student Commercials</a></li>
-                                        <li><a href="<?php echo esc_url(oan_anchor_url('media', 'conferences')); ?>">Conferences &amp; Summits</a></li>
-                                    </ul>
+                                <div class="mega-grid">
+                                    <div class="mega-col">
+                                        <h5>Original series</h5>
+                                        <ul>
+                                            <li><a href="<?php echo esc_url(oan_anchor_url('media', 'wavemaker')); ?>">Wave Maker</a></li>
+                                            <li><a href="<?php echo esc_url(oan_anchor_url('media', 'local-legends')); ?>">Local Legends</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="mega-col">
+                                        <h5>Programs &amp; events</h5>
+                                        <ul>
+                                            <li><a href="<?php echo esc_url(oan_anchor_url('media', 'students')); ?>">Student Video Commercials</a></li>
+                                            <li><a href="<?php echo esc_url(oan_page_url('leaf-rocks')); ?>">LEAF Rocks Challenge</a></li>
+                                            <li><a href="<?php echo esc_url(oan_anchor_url('media', 'conferences')); ?>">Conferences &amp; Summits</a></li>
+                                        </ul>
+                                    </div>
                                 </div>
                             </div>
+                            <a class="mega-feature" href="<?php echo esc_url(oan_anchor_url('media', 'local-legends')); ?>" style="background-image:url('<?php echo esc_url($oan_uri); ?>/assets/img/oan-media-13.jpg');">
+                                <span>Featured</span>
+                                <strong>Local Legends</strong>
+                                <em>Honoring people who inspire conservation and community impact.</em>
+                            </a>
                         </div>
                     </div>
                 </li>
@@ -184,26 +200,34 @@
                     <a href="<?php echo esc_url(oan_page_url('community')); ?>"><?php esc_html_e('Community', 'ocean-alliance'); ?> <span class="caret"></span></a>
                     <div class="mega-wrap">
                         <div class="mega" role="region" aria-label="<?php esc_attr_e('Community', 'ocean-alliance'); ?>">
-                            <div class="mega-head">
-                                <span class="mega-tag">Community</span>
-                                <h4>Get involved</h4>
-                            </div>
-                            <div class="mega-grid">
-                                <div class="mega-col">
-                                    <h5>Join us</h5>
-                                    <ul>
-                                        <li><a href="<?php echo esc_url(oan_anchor_url('community', 'ambassadors')); ?>">Ambassadors</a></li>
-                                        <li><a href="<?php echo esc_url(oan_anchor_url('community', 'events')); ?>">Past Events</a></li>
-                                    </ul>
+                            <div class="mega-main">
+                                <div class="mega-head">
+                                    <span class="mega-tag">Community</span>
+                                    <h4>Get involved</h4>
                                 </div>
-                                <div class="mega-col">
-                                    <h5>Stay connected</h5>
-                                    <ul>
-                                        <li><a href="<?php echo esc_url(oan_anchor_url('community', 'blog')); ?>">Blog &amp; Stories</a></li>
-                                        <li><a href="<?php echo esc_url(oan_page_url('donate')); ?>">Support the movement</a></li>
-                                    </ul>
+                                <div class="mega-grid">
+                                    <div class="mega-col">
+                                        <h5>Join us</h5>
+                                        <ul>
+                                            <li><a href="<?php echo esc_url(oan_anchor_url('community', 'ambassadors')); ?>">Ambassadors</a></li>
+                                            <li><a href="<?php echo esc_url(oan_anchor_url('community', 'events')); ?>">Past Events</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="mega-col">
+                                        <h5>Stay connected</h5>
+                                        <ul>
+                                            <li><a href="<?php echo esc_url(oan_anchor_url('community', 'blog')); ?>">Blog &amp; Stories</a></li>
+                                            <li><a href="https://www.instagram.com/oceanalliancenetwork/" target="_blank" rel="noopener">Instagram</a></li>
+                                            <li><a href="<?php echo esc_url(oan_page_url('donate')); ?>">Support the movement</a></li>
+                                        </ul>
+                                    </div>
                                 </div>
                             </div>
+                            <a class="mega-feature" href="<?php echo esc_url(oan_page_url('leaf-rocks')); ?>" style="background-image:url('<?php echo esc_url($oan_uri); ?>/assets/img/programs/i-sea-oceans-poster.webp');">
+                                <span>Student challenges</span>
+                                <strong>LEAF Rocks</strong>
+                                <em>Make Waves. Win Big.</em>
+                            </a>
                         </div>
                     </div>
                 </li>
@@ -228,8 +252,10 @@
         <a href="<?php echo esc_url(home_url('/')); ?>">Home</a>
         <details <?php oan_open('about'); ?>>
             <summary>About</summary>
-            <a href="<?php echo esc_url(oan_anchor_url('about', 'fiscal-sponsor')); ?>">Fiscal Sponsor &amp; Tax ID</a>
+            <a href="<?php echo esc_url(oan_page_url('about')); ?>">Our Mission</a>
+            <a href="<?php echo esc_url(oan_anchor_url('about', 'focus')); ?>">What We Focus On</a>
             <a href="<?php echo esc_url(oan_anchor_url('about', 'strategic-advisors')); ?>">Strategic Advisors</a>
+            <a href="<?php echo esc_url(oan_anchor_url('about', 'fiscal-sponsor')); ?>">Fiscal Sponsor &amp; Tax ID</a>
         </details>
         <details <?php oan_open('media'); ?>>
             <summary>Media</summary>
