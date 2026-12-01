@@ -251,6 +251,7 @@ ul{margin:0;padding:0;list-style:none}
 }
 .header-inner{
   width:100%;max-width:1560px;margin:0 auto;padding:0 32px;
+  height:var(--header-h);
   display:flex;align-items:center;justify-content:space-between;gap:32px;
 }
 .brand{display:flex;align-items:center;gap:12px;color:var(--ink)}
@@ -259,9 +260,9 @@ ul{margin:0;padding:0;list-style:none}
 @media(max-width:540px){.brand-logo{width:124px;height:auto}}
 
 /* nav: bigger text, brighter links */
-#primary-nav{display:flex;align-items:center}
-.nav-list{display:flex;align-items:center;gap:4px}
-.nav-list > li{position:static}
+#primary-nav{display:flex;align-items:stretch;height:100%}
+.nav-list{display:flex;align-items:stretch;gap:4px;height:100%}
+.nav-list > li{position:static;display:flex;align-items:center}
 .nav-list > li > a{
   display:inline-flex;align-items:center;gap:7px;
   padding:11px 15px;border-radius:100px;
@@ -303,14 +304,18 @@ ul{margin:0;padding:0;list-style:none}
 /* ---------- MEGA MENU: white panel, link columns plus a featured card ---------- */
 /* The wrapper spans the full header width, so the mouse can travel from the
    link down to the panel and the panel can center in the viewport. */
+/* The menu items stretch to the bottom of the header, so the hover area
+   runs on without a gap from the link into the panel. Closing waits a
+   moment, so a small slip of the mouse does not drop the panel. */
 .mega-wrap{
-  position:absolute;left:0;right:0;top:100%;padding-top:18px;
+  position:absolute;left:0;right:0;top:100%;padding-top:6px;
   opacity:0;visibility:hidden;pointer-events:none;
   transform:translateY(-8px);
-  transition:opacity .28s var(--ease-out),transform .28s var(--ease-out),visibility .28s;
+  transition:opacity .2s var(--ease-out),transform .2s var(--ease-out),visibility 0s .16s;
 }
 .has-mega:hover .mega-wrap,.has-mega:focus-within .mega-wrap,.has-mega.open .mega-wrap{
   opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0);
+  transition:opacity .2s var(--ease-out),transform .2s var(--ease-out),visibility 0s 0s;
 }
 .mega{
   width:min(940px,94vw);margin:0 auto;
@@ -1403,3 +1408,41 @@ ul{margin:0;padding:0;list-style:none}
 body.has-webgl .marine-life{display:none}
 /* italics inside light sections: the teal accent is too pale on sand */
 .white-section em{color:#0a7bb0}
+
+/* ---------- LIGHT SECTIONS AFTER THE HEROES ---------- */
+/* These sections used to sit straight on the backdrop. They are light
+   now, so the animated ocean only shows further down each page. */
+.white-section .pillar-chips li{background:#fff;border:1px solid var(--sand-deep)}
+
+/* Media: student films */
+.white-section .video-card{background:#fff;border-color:var(--sand-deep);box-shadow:0 8px 26px rgba(10,42,72,.07)}
+.white-section .video-card:hover{background:#fff;border-color:#0a7bb0;box-shadow:0 18px 44px rgba(10,42,72,.14)}
+.white-section .video-body h3{color:var(--sand-ink)}
+.white-section .video-body p{color:var(--sand-ink-soft)}
+
+/* Community: ambassadors */
+.white-section .amb-card{background:#fff;border-color:var(--sand-deep);box-shadow:0 6px 20px rgba(10,42,72,.06)}
+.white-section .amb-card:hover{background:#fff;border-color:#0a7bb0}
+.white-section .amb-avatar{background:#e3f1f5;border-color:rgba(10,123,176,.25);color:#0a7bb0}
+.white-section .amb-card p{color:var(--sand-ink-soft)}
+
+/* Donate: the card and its controls */
+.white-section .donate-card{background:#fff;border-color:var(--sand-deep);box-shadow:0 18px 50px rgba(10,42,72,.08);backdrop-filter:none}
+.white-section .donate-subtitle{color:var(--sand-ink-soft)}
+.white-section .donate-frequency{background:#eef3f6}
+.white-section .freq-opt span{color:var(--sand-ink-soft)}
+.white-section .amount-btn{background:#f5f7f9;border-color:#d9e1e8;color:var(--sand-ink)}
+.white-section .amount-btn:hover{background:#fff;border-color:#0a7bb0}
+.white-section .amount-btn--active{background:#0a7bb0;color:#fff;border-color:#0a7bb0}
+.white-section .custom-amount span,
+.white-section .donate-trust,
+.white-section .custom-input .dollar{color:#7a8b9c}
+.white-section .custom-input input{background:#f5f7f9;border-color:#d9e1e8;color:var(--sand-ink)}
+.white-section .custom-input input:focus{border-color:#0a7bb0}
+.white-section .donate-aside{background:#eef6f8}
+.white-section .donate-aside h3{color:var(--sand-ink)}
+.white-section .impact-list li{color:var(--sand-ink-soft);border-bottom-color:#dbe6ea}
+.white-section .impact-list li strong{color:#0a7bb0}
+.white-section .aside-note{color:var(--sand-ink-soft)}
+.white-section .aside-note a,
+.white-section .donate-trust svg{color:#0a7bb0}

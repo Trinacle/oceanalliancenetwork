@@ -24,7 +24,7 @@ $uri = get_template_directory_uri();
 </section>
 
 <!-- STUDENT COMMERCIALS -->
-<section id="students" class="section depth-sunlight">
+<section id="students" class="section white-section">
     <div class="container">
         <div class="section-head reveal">
             <span class="eyebrow">Student Program</span>

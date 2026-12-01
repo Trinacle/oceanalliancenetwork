@@ -85,7 +85,7 @@ export function start(canvas, name, assetUri) {
   // ---- specks ------------------------------------------------------------
   const speckTex = particleAtlas();
   const rand = rng(20261201);
-  const speckCount = small ? 240 : 620;
+  const speckCount = small ? 170 : 420;
   const uniformsOf = () => ({ uTime: { value: 0 }, uDepth: { value: 0 }, uDpr: { value: dpr }, uBubble: { value: v.particles.bubbles }, uSnow: { value: v.particles.snow }, uPlankton: { value: v.particles.plankton } });
   const pointMats = [];
 
@@ -123,7 +123,7 @@ export function start(canvas, name, assetUri) {
   }
   // bubbles and snow blend normally, glowing plankton adds light.
   // sizes are listed per kind (the first two kinds are not used by the glow cloud)
-  const softSpecks = makeSpecks(Math.round(speckCount * 0.7), [[0.6, 0], [1, 1]], [[5, 26], [2, 5], [0, 0], [0, 0]], 3, THREE.NormalBlending, 0xffffff);
+  const softSpecks = makeSpecks(Math.round(speckCount * 0.7), [[0.6, 0], [1, 1]], [[4, 16], [2, 5], [0, 0], [0, 0]], 3, THREE.NormalBlending, 0xffffff);
   const glowSpecks = makeSpecks(speckCount - Math.round(speckCount * 0.7), [[0.7, 2], [1, 3]], [[0, 0], [0, 0], [3, 9], [5, 13]], 4, THREE.AdditiveBlending, name === 'twilight' ? 0xbfe9ff : 0xdff6ff);
 
   // ---- schools of fish ---------------------------------------------------
@@ -198,7 +198,7 @@ export function start(canvas, name, assetUri) {
       mesh.frustumCulled = false;
       mesh.renderOrder = 14;
       scene.add(mesh);
-      jellies.push({ mesh, mat, x: 0.06 + rand() * 0.88, y: rand(), h: 0.15 + rand() * 0.1, speed: 0.004 + rand() * 0.008, d0: 0.3 + rand() * 0.45, alpha: 0.5 + rand() * 0.2 });
+      jellies.push({ mesh, mat, x: 0.06 + rand() * 0.88, y: rand(), h: 0.09 + rand() * 0.06, speed: 0.004 + rand() * 0.008, d0: 0.3 + rand() * 0.45, alpha: 0.5 + rand() * 0.2 });
     }
   }
 

@@ -26,7 +26,7 @@ $uri = get_template_directory_uri();
 </section>
 
 <!-- OUR MISSION and the three pillars (approved homepage copy) -->
-<section id="mission" class="section depth-sunlight">
+<section id="mission" class="section white-section">
     <div class="container narrow">
         <span class="eyebrow reveal">Our mission</span>
         <h2 class="mission-statement reveal">To unite leaders to advance sustainable economic growth, protect water and oceans, honor Indigenous ancestors and living cultures, and empower future leaders through collaboration, education, innovation, and storytelling.</h2>

@@ -64,30 +64,33 @@ void main() {
   float murk = fbm3(p * 1.9 + vec2(t * 0.012, -t * 0.008));
   col *= 0.90 + 0.20 * murk;
 
-  // the sun above the surface
+  // the sun above the surface, shimmering a little
   vec2 sp = uv - vec2(0.5, 1.16);
   sp.x *= aspect;
   float glow = exp(-dot(sp, sp) * 4.5);
+  glow *= 0.85 + 0.15 * sin(t * 0.6 + sin(t * 0.23) * 2.0);
   col += uGlow * glow * (1.0 - uDepth * 0.8) * vec3(0.30, 0.36, 0.34);
 
-  // light shafts fanning down from the sun, swaying slowly
-  float ang = atan(sp.x, -sp.y);
-  float rays = 0.0;
-  for (int i = 0; i < 5; i++) {
-    float fi = float(i);
-    float a = (fi - 2.0) * 0.22 + 0.07 * sin(t * (0.11 + fi * 0.017) + fi * 1.7);
-    float w = 0.035 + 0.02 * sin(fi * 2.3);
-    rays += smoothstep(w, 0.0, abs(ang - a)) * (0.55 + 0.45 * sin(t * 0.23 + fi * 2.1));
-  }
-  rays *= smoothstep(0.0, 0.35, uv.y) * (1.0 - uDepth * 0.85);
-  col += uRays * rays * 0.085 * vec3(0.75, 0.95, 1.0);
+  // the underside of the surface: a pale wavy band along the top edge
+  float band = smoothstep(0.9, 1.0, uv.y + 0.015 * sin(p.x * 9.0 + t * 0.8) + 0.01 * sin(p.x * 23.0 - t * 1.3));
+  col += (1.0 - uDepth) * band * 0.12 * vec3(0.8, 1.0, 1.0);
+
+  // soft shafts of light coming down through the surface: broad and
+  // blurred, leaning slightly outward, swaying slowly, gone by mid depth
+  float lean = (uv.x - 0.5) * (1.0 - uv.y) * 0.35;
+  float sx = (uv.x + lean) * aspect * 2.2 + 0.3 * sin(t * 0.05);
+  float shaft = fbm2(vec2(sx + t * 0.008, t * 0.03));
+  float shaft2 = fbm2(vec2(sx * 1.7 + 4.3 - t * 0.01, t * 0.026));
+  shaft = smoothstep(0.38, 0.82, shaft * 0.7 + shaft2 * 0.3);
+  float fall = pow(smoothstep(0.0, 1.0, uv.y), 1.6) * (1.0 - uDepth * 0.75);
+  col += uRays * shaft * fall * 0.13 * vec3(0.78, 0.96, 1.0);
 
   // caustics: a net of light that fades with depth
   vec2 q = p * 2.4 + vec2(fbm2(p * 1.1 + t * 0.03), fbm2(p * 1.1 - t * 0.025 + 7.0)) * 0.9;
   float c1 = noise(q + vec2(t * 0.05, -t * 0.04));
   float c2 = noise(q * 1.27 - vec2(t * 0.045, -t * 0.05));
   float caust = pow(max(1.0 - abs(c1 - c2) * 3.2, 0.0), 6.0);
-  col += uCaustics * caust * smoothstep(0.1, 1.0, uv.y) * (1.0 - uDepth * 0.9) * 0.42 * vec3(0.7, 0.95, 1.0);
+  col += uCaustics * caust * smoothstep(0.1, 1.0, uv.y) * (1.0 - uDepth * 0.9) * 0.30 * vec3(0.7, 0.95, 1.0);
 
   // a soft seabed for the reef
   float fl = smoothstep(0.14, 0.0, uv.y + 0.06 * murk - 0.02);

@@ -19,7 +19,7 @@ $uri = get_template_directory_uri();
 </section>
 
 <!-- DONATION FORM -->
-<section class="section depth-sunlight">
+<section class="section white-section">
     <div class="container narrow">
         <div class="donate-card reveal">
             <div class="donate-form">

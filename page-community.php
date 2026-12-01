@@ -24,7 +24,7 @@ $uri = get_template_directory_uri();
 </section>
 
 <!-- AMBASSADORS -->
-<section id="ambassadors" class="section depth-sunlight">
+<section id="ambassadors" class="section white-section">
     <div class="container">
         <div class="ambassador-grid">
             <div class="reveal">
