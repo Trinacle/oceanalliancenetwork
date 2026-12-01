@@ -433,6 +433,29 @@ function oan_advisors() {
 }
 
 /**
+ * The founders. Drop ana-rothwell.webp into assets/img/founders and her
+ * card shows the photo instead of the monogram.
+ */
+function oan_founders() {
+    $dir = get_template_directory() . '/assets/img/founders';
+    $uri = get_template_directory_uri() . '/assets/img/founders';
+    return array(
+        array(
+            'name'     => 'Ana Rothwell',
+            'title'    => 'Founder',
+            'initials' => 'AR',
+            'img'      => file_exists($dir . '/ana-rothwell.webp') ? $uri . '/ana-rothwell.webp' : '',
+        ),
+        array(
+            'name'     => 'Joel Romero',
+            'title'    => 'Co-Founder',
+            'initials' => 'JR',
+            'img'      => $uri . '/joel-romero.webp',
+        ),
+    );
+}
+
+/**
  * Advisor reels. A still frame plus the link to the post, so no
  * Instagram embed and no like or view counts. Name and note are the
  * captions on the reels themselves.

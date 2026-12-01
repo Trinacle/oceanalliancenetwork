@@ -163,11 +163,33 @@ $uri = get_template_directory_uri();
     </div>
 </section>
 
+<!-- OUR FOUNDERS -->
+<section id="founders" class="section white-section" style="padding-bottom:48px">
+    <div class="container">
+        <div class="section-head center reveal" style="margin-bottom:48px">
+            <span class="eyebrow">Leadership</span>
+            <h2 class="section-title">Our Founders</h2>
+        </div>
+        <div class="founder-grid">
+            <?php foreach (oan_founders() as $founder) { ?>
+                <article class="founder-card reveal">
+                    <?php if ($founder['img']) { ?>
+                        <div class="founder-photo"><img src="<?php echo esc_url($founder['img']); ?>" alt="<?php echo esc_attr($founder['name']); ?>" loading="lazy" width="600" height="750"/></div>
+                    <?php } else { ?>
+                        <div class="founder-photo founder-photo--monogram" role="img" aria-label="<?php echo esc_attr($founder['name']); ?>"><span aria-hidden="true"><?php echo esc_html($founder['initials']); ?></span></div>
+                    <?php } ?>
+                    <h3><?php echo esc_html($founder['name']); ?></h3>
+                    <p><?php echo esc_html($founder['title']); ?></p>
+                </article>
+            <?php } ?>
+        </div>
+    </div>
+</section>
+
 <!-- STRATEGIC ADVISORS (single section, sand bg) -->
-<section id="strategic-advisors" class="section white-section">
+<section id="strategic-advisors" class="section white-section" style="padding-top:48px">
     <div class="container">
         <div class="section-head center reveal">
-            <span class="eyebrow">Leadership</span>
             <h2 class="section-title">Strategic Advisors</h2>
             <p class="lead">Our advisors share their expertise, creativity, and connections to strengthen OAN&rsquo;s programs, expand opportunities for students, and bring new collaborators into the work.</p>
         </div>

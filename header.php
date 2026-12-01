@@ -144,6 +144,7 @@ $oan_bundle = $oan_dir . '/assets/js/ocean/ocean.bundle.min.js';
                                         <ul>
                                             <li><a href="<?php echo esc_url(oan_page_url('about')); ?>">Our Mission</a></li>
                                             <li><a href="<?php echo esc_url(oan_anchor_url('about', 'focus')); ?>">What We Focus On</a></li>
+                                            <li><a href="<?php echo esc_url(oan_anchor_url('about', 'founders')); ?>">Our Founders</a></li>
                                             <li><a href="<?php echo esc_url(oan_anchor_url('about', 'strategic-advisors')); ?>">Strategic Advisors</a></li>
                                         </ul>
                                     </div>
@@ -262,6 +263,7 @@ $oan_bundle = $oan_dir . '/assets/js/ocean/ocean.bundle.min.js';
             <summary>About</summary>
             <a href="<?php echo esc_url(oan_page_url('about')); ?>">Our Mission</a>
             <a href="<?php echo esc_url(oan_anchor_url('about', 'focus')); ?>">What We Focus On</a>
+            <a href="<?php echo esc_url(oan_anchor_url('about', 'founders')); ?>">Our Founders</a>
             <a href="<?php echo esc_url(oan_anchor_url('about', 'strategic-advisors')); ?>">Strategic Advisors</a>
             <a href="<?php echo esc_url(oan_anchor_url('about', 'fiscal-sponsor')); ?>">Fiscal Sponsor &amp; Tax ID</a>
         </details>
