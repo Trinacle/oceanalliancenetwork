@@ -1389,3 +1389,15 @@ ul{margin:0;padding:0;list-style:none}
 .contact-card-body{display:block}
 /* the label inside the dark photo overlay keeps its light color */
 .white-section .conf-banner .video-cat{color:var(--accent)}
+
+/* ---------- ANIMATED OCEAN BACKDROP (Three.js) ---------- */
+/* The canvas sits under the two photo layers and stays transparent
+   until the scene has drawn. Then the photo fades out as the scene
+   fades in. With no WebGL nothing changes and the photo stays. */
+#ocean-canvas{
+  position:absolute;inset:0;width:100%;height:100%;display:block;
+  opacity:0;transition:opacity 1.6s ease;
+}
+#ocean-bg.has-webgl #ocean-canvas{opacity:1}
+#ocean-bg.has-webgl .ocean-layer{visibility:hidden}
+body.has-webgl .marine-life{display:none}

@@ -21,9 +21,17 @@
 
 <!-- OCEAN BACKGROUND: two fixed layers that crossfade on scroll.
      Shallow layer carries the dolphin photo, so the page never loads black. -->
+<?php
+$oan_dir = get_template_directory();
+$oan_bundle = $oan_dir . '/assets/js/ocean/ocean.bundle.min.js';
+?>
 <div id="ocean-bg" aria-hidden="true">
     <div class="ocean-layer ocean-shallow"></div>
     <div class="ocean-layer ocean-deep"></div>
+    <!-- Animated ocean (Three.js). Empty until the scene draws; the photo layers above are the fallback. -->
+    <canvas id="ocean-canvas" aria-hidden="true"
+            data-assets="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/"
+            data-build="<?php echo esc_attr(file_exists($oan_bundle) ? filemtime($oan_bundle) : ''); ?>"></canvas>
 </div>
 
 <!-- MARINE LIFE: scrolls WITH the page (not fixed).

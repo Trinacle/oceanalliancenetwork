@@ -63,6 +63,13 @@ function oan_assets() {
     // Main interactions: scroll depth, mega menu, reveal, counters, lightbox.
     wp_enqueue_script('oan-main', $uri . '/assets/js/main.js', array(), filemtime($path . '/assets/js/main.js'), true);
 
+    // Animated ocean backdrop. The loader is small and the 3D scene is
+    // fetched only once the page is idle. With no WebGL the photo stays.
+    wp_enqueue_script_module('oan-ocean', $uri . '/assets/js/ocean/loader.js', array(), array(
+        'version'   => filemtime($path . '/assets/js/ocean/loader.js'),
+        'in_footer' => true,
+    ));
+
     // Donate page script, only on the Donate page template.
     if (is_page_template('page-donate.php')) {
         wp_enqueue_script('oan-donate', $uri . '/assets/js/donate.js', array(), filemtime($path . '/assets/js/donate.js'), true);
@@ -81,9 +88,22 @@ function oan_body_classes($classes) {
     if (is_page('donate'))     $classes[] = 'oan-donate';
     if (is_page('leaf-rocks'))  $classes[] = 'oan-leaf-rocks';
     if (is_page('sponsors'))    $classes[] = 'oan-sponsors';
+    // which look of the animated ocean backdrop this page uses
+    $classes[] = 'ocean-' . oan_ocean_variant();
     return $classes;
 }
 add_filter('body_class', 'oan_body_classes');
+
+/**
+ * Which look of the animated ocean backdrop a page uses.
+ * Any page can be previewed with another look by adding
+ * ?ocean=surface, ?ocean=reef or ?ocean=twilight to its URL.
+ */
+function oan_ocean_variant() {
+    if (is_singular('post') || is_page(array('media', 'community'))) return 'twilight';
+    if (is_page(array('about', 'contact'))) return 'reef';
+    return 'surface';
+}
 
 /**
  * Helper: echo 'active' when the given page slug is the current page.
