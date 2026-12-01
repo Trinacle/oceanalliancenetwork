@@ -1401,3 +1401,5 @@ ul{margin:0;padding:0;list-style:none}
 #ocean-bg.has-webgl #ocean-canvas{opacity:1}
 #ocean-bg.has-webgl .ocean-layer{visibility:hidden}
 body.has-webgl .marine-life{display:none}
+/* italics inside light sections: the teal accent is too pale on sand */
+.white-section em{color:#0a7bb0}
