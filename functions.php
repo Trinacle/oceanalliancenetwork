@@ -65,10 +65,7 @@ function oan_assets() {
 
     // Animated ocean backdrop. The loader is small and the 3D scene is
     // fetched only once the page is idle. With no WebGL the photo stays.
-    wp_enqueue_script_module('oan-ocean', $uri . '/assets/js/ocean/loader.js', array(), array(
-        'version'   => filemtime($path . '/assets/js/ocean/loader.js'),
-        'in_footer' => true,
-    ));
+    wp_enqueue_script_module('oan-ocean', $uri . '/assets/js/ocean/loader.js', array(), (string) filemtime($path . '/assets/js/ocean/loader.js'));
 
     // Donate page script, only on the Donate page template.
     if (is_page_template('page-donate.php')) {
