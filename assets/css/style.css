@@ -1747,3 +1747,7 @@ body.has-webgl .marine-life{display:none}
   .team-grid{grid-template-columns:1fr;gap:36px}
   .share-card{grid-template-columns:1fr;gap:28px;padding:32px 24px}
 }
+
+/* hero with the contest tile: the title on one line, room above the scroll cue */
+.hero-content{max-width:1140px}
+#hero{padding-bottom:130px}
