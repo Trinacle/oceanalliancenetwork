@@ -896,8 +896,11 @@ add_action('manage_oan_message_posts_custom_column', 'oan_entry_column', 10, 2);
  */
 function oan_is_web_link($url) {
     $scheme = strtolower((string) wp_parse_url($url, PHP_URL_SCHEME));
-    $host   = (string) wp_parse_url($url, PHP_URL_HOST);
-    return in_array($scheme, array('http', 'https'), true) && $host !== '';
+    $host   = strtolower((string) wp_parse_url($url, PHP_URL_HOST));
+    // A real domain name with a dot. esc_url() puts http:// in front of any
+    // text without a colon, so a bare word must never count as a link.
+    $is_host = (bool) preg_match('/^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$/', $host);
+    return in_array($scheme, array('http', 'https'), true) && $is_host;
 }
 
 /**
@@ -926,11 +929,12 @@ function oan_handle_message() {
 
     $name  = sanitize_text_field(wp_unslash($_POST['msg_name'] ?? ''));
     $email = sanitize_email(wp_unslash($_POST['msg_email'] ?? ''));
-    $link  = esc_url_raw(wp_unslash($_POST['msg_link'] ?? ''));
+    $typed = sanitize_text_field(wp_unslash($_POST['msg_link'] ?? ''));
+    $link  = esc_url_raw($typed);
 
     if ($name === '') $fail('name');
     if (!is_email($email)) $fail('email');
-    if ($link === '' || !oan_is_web_link($link)) $fail('link');
+    if ($link === '' || !oan_is_web_link($typed)) $fail('link');
 
     // One message per address every two minutes.
     $ip   = isset($_SERVER['REMOTE_ADDR']) ? sanitize_text_field($_SERVER['REMOTE_ADDR']) : '';
