@@ -20,20 +20,37 @@ jobs:
           mkdir -p ~/.ssh
           printf '%s\n' "${{ secrets.SSH_KEY }}" > ~/.ssh/id_deploy
           chmod 600 ~/.ssh/id_deploy
-          # SSH config with IdentitiesOnly (prevents "Too many auth failures")
+          # SSH config with IdentitiesOnly (prevents "Too many auth failures").
+          # ControlMaster opens one connection and reuses it in every later
+          # step: Bluehost sometimes drops a second connection that follows
+          # the first one too quickly (seen on 2026-12-04).
           cat > ~/.ssh/config <<EOF
           Host deploy
             HostName ${{ secrets.SSH_HOST }}
             User ${{ secrets.SSH_USER }}
             Port ${{ secrets.SSH_PORT }}
             IdentityFile ~/.ssh/id_deploy
+            IdentitiesOnly yes
             UserKnownHostsFile ~/.ssh/known_hosts
+            ControlMaster auto
+            ControlPath ~/.ssh/cm-%C
+            ControlPersist 15m
+            ConnectTimeout 20
+            ServerAliveInterval 30
           EOF
           chmod 600 ~/.ssh/config
           ssh-keyscan -p ${{ secrets.SSH_PORT }} ${{ secrets.SSH_HOST }} >> ~/.ssh/known_hosts
 
       - name: Test SSH connection
-        run: ssh deploy 'echo "connected as $(whoami) on $(hostname)"'
+        # Up to five tries: the shared host does not always accept the
+        # connection on the first attempt.
+        run: |
+          for i in 1 2 3 4 5; do
+            if ssh deploy 'echo "connected as $(whoami) on $(hostname)"'; then exit 0; fi
+            echo "attempt $i failed, retrying in 15 seconds"
+            sleep 15
+          done
+          exit 1
 
       - name: Ensure deploy target exists
         # mkdir -p creates the full path tree if any parent is missing.
