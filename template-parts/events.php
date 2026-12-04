@@ -1,9 +1,9 @@
 <?php
 /**
  * Upcoming community events, one card per event.
- * Each item in oan_events() needs 'date', 'title', 'place', 'tag' (the
- * short label on the photo), 'img' and 'url'.
- * Empty until real events are added. Templates skip the section while it is empty.
+ * Each item in oan_events() has 'id', 'tag', 'date', 'title', 'place',
+ * 'text', 'img' and 'url'. An empty 'url' shows "Details coming soon".
+ * Empty until events are added. Templates skip the section while it is empty.
  *
  * @package OceanAlliance
  */
@@ -23,7 +23,7 @@ if (!$events) return;
         </div>
         <div class="event-cards">
             <?php foreach ($events as $event) { ?>
-                <article class="event-card reveal">
+                <article id="<?php echo esc_attr($event['id']); ?>" class="event-card reveal">
                     <div class="event-card-media">
                         <img src="<?php echo esc_url($event['img']); ?>" alt="<?php echo esc_attr($event['title']); ?>" loading="lazy" width="600" height="300"/>
                         <span class="event-tag"><?php echo esc_html($event['tag']); ?></span>
@@ -31,9 +31,16 @@ if (!$events) return;
                     <div class="event-card-body">
                         <p class="event-date"><?php echo esc_html($event['date']); ?></p>
                         <h3><?php echo esc_html($event['title']); ?></h3>
-                        <p class="event-place"><?php echo esc_html($event['place']); ?></p>
-                        <?php if (!empty($event['url'])) { ?>
+                        <?php if ($event['place'] !== '') { ?>
+                            <p class="event-place"><?php echo esc_html($event['place']); ?></p>
+                        <?php } ?>
+                        <?php if ($event['text'] !== '') { ?>
+                            <p class="event-text"><?php echo esc_html($event['text']); ?></p>
+                        <?php } ?>
+                        <?php if ($event['url'] !== '') { ?>
                             <a class="event-rsvp" href="<?php echo esc_url($event['url']); ?>">RSVP</a>
+                        <?php } else { ?>
+                            <span class="event-soon">Details coming soon</span>
                         <?php } ?>
                     </div>
                 </article>

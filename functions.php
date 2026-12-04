@@ -776,20 +776,27 @@ function oan_event_photos() {
 
 /**
  * The three innovation cards under "Innovation for a sustainable
- * development", from the client's demo.
+ * development", from the client's demo, each with a photo.
  */
 function oan_innovation_focus() {
+    $img = get_template_directory_uri() . '/assets/img/innovation';
     return array(
         array(
             'title' => 'Reducing TMDL',
+            'img'   => $img . '/innovation.webp',
+            'alt'   => 'Navigation and whale detection screens on a boat',
             'lines' => array('Reducing Total Maximum Daily Load (TMDL) pollutants, including copper-based boat paint contamination containing Cuprous Oxide'),
         ),
         array(
             'title' => 'Reducing Whale Strikes and boater safety',
+            'img'   => $img . '/lookout-whale.webp',
+            'alt'   => 'The Lookout system detecting a whale blow from a boat',
             'lines' => array('Advancing AI and emerging technologies to help prevent whale strikes', 'Supporting clean marine transportation and sustainable ocean industries.'),
         ),
         array(
             'title' => 'Reducing Plastics and harmful toxins in waterways and drinking water',
+            'img'   => $img . '/plastics.webp',
+            'alt'   => 'Plastic bottles washed up on a beach',
             'lines' => array('Reducing plastic pollution and marine debris', 'Reducing impacts of DDT on Southern California coastline'),
         ),
     );
@@ -812,41 +819,75 @@ function oan_supporter_video() {
 }
 
 /**
- * Cards for "Upcoming community events". Each item needs 'date', 'title',
- * 'place', 'tag' (the short label on the photo), 'img' and 'url'.
- * The section stays hidden until real events are added here.
+ * Cards for "Upcoming community events": the events the client named.
+ * Each item has 'id' (anchor), 'tag' (the short label on the photo),
+ * 'date', 'title', 'place', 'text', 'img' and 'url'. An empty 'url'
+ * shows "Details coming soon". Dates, places and links wait for the client.
  */
 function oan_events() {
-    return array();
-}
-
-/**
- * The cards in the LEAF section. Each one links to a real page:
- * 'tag', 'title', 'text', 'img' and 'href'.
- */
-function oan_leaf_cards() {
     $img = get_template_directory_uri() . '/assets/img';
     return array(
         array(
-            'tag'   => 'Past LEAF Winners',
+            'id'    => 'event-trestles',
+            'tag'   => 'Surf',
+            'date'  => 'Date to be announced',
+            'title' => 'I-SEA Trestles Pro',
+            'place' => '',
+            'text'  => '',
+            'img'   => $img . '/oan-media-13.jpg',
+            'url'   => '',
+        ),
+        array(
+            'id'    => 'event-local-legends-2027',
+            'tag'   => 'Celebration',
+            'date'  => '2027',
+            'title' => 'Local Legends 2027',
+            'place' => '',
+            'text'  => 'Celebrating the people whose contributions to ocean conservation, Indigenous culture, surf and skate communities, and local leadership inspire others to act.',
+            'img'   => $img . '/events/luau-02-tile.webp',
+            'url'   => '',
+        ),
+        array(
+            'id'    => 'event-isea-skate',
+            'tag'   => 'Skate',
+            'date'  => 'Date to be announced',
+            'title' => 'I-SEA Skate',
+            'place' => '',
+            'text'  => 'Celebrating Indigenous students\' original artwork, cultural storytelling, and creative expression through skateboarding, film, and design.',
+            'img'   => $img . '/oan-media-15.jpg',
+            'url'   => '',
+        ),
+    );
+}
+
+/**
+ * The three reference tiles in the LEAF card: past winners, celebrity
+ * voices and LEAF projects. Each one links to a real page: 'title',
+ * 'text', 'img', 'pos' (where the photo sits in the tile) and 'href'.
+ */
+function oan_leaf_references() {
+    $img = get_template_directory_uri() . '/assets/img';
+    return array(
+        array(
             'title' => 'Past LEAF Winners',
             'text'  => 'Students recognized for their films, art, and storytelling at LEAF challenges and celebrations.',
             'img'   => $img . '/gallery/student-certificates.webp',
+            'pos'   => '50% 30%',
             'href'  => oan_anchor_url('leaf-rocks', 'gallery'),
         ),
         array(
-            'tag'   => 'LEAF Projects',
+            'title' => 'Celebrity Voices',
+            'text'  => 'Watch videos from our strategic advisors.',
+            'img'   => $img . '/advisors/david-chokachi.webp',
+            'pos'   => '50% 15%',
+            'href'  => oan_anchor_url('about', 'advisor-reels'),
+        ),
+        array(
             'title' => 'LEAF Projects',
             'text'  => 'Original student commercials and documentary work from the LEAF filmmaking program.',
             'img'   => $img . '/oan-media-10.jpg',
+            'pos'   => '50% 35%',
             'href'  => oan_anchor_url('media', 'students'),
-        ),
-        array(
-            'tag'   => 'Current Challenge',
-            'title' => 'I-SEA Oceans Student Contest',
-            'text'  => 'Make Waves. Win Big. Create a 15 to 30 second video inspired by surf culture and ocean protection.',
-            'img'   => $img . '/oan-media-13.jpg',
-            'href'  => oan_page_url('leaf-rocks') . '#entry-form',
         ),
     );
 }

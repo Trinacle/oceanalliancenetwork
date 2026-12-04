@@ -1499,12 +1499,14 @@ body.has-webgl .marine-life{display:none}
 }
 .innovation-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .innovation-card{
-  padding:28px;border-radius:18px;
+  display:flex;flex-direction:column;overflow:hidden;padding:0;border-radius:18px;
   background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);
   backdrop-filter:blur(6px);
   transition:transform .5s var(--ease-out),background .3s;
 }
 .innovation-card:hover{transform:translateY(-4px);background:rgba(255,255,255,.16)}
+.innovation-card-img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-bottom:1px solid rgba(255,255,255,.2)}
+.innovation-card-body{padding:26px 28px 28px}
 .innovation-card h4{font-size:1.25rem;font-weight:500;line-height:1.2;color:#fff;margin:0 0 12px}
 .innovation-card p{font-size:.95rem;line-height:1.6;color:rgba(234,246,255,.84);margin:0}
 .innovation-card p + p{margin-top:6px}
@@ -1538,10 +1540,6 @@ body.has-webgl .marine-life{display:none}
   background:linear-gradient(135deg,#1a6090 0%,#0d3a5c 100%);border-color:rgba(255,255,255,.08);
 }
 .initiative-card--navy .initiative-card-body{padding:44px 52px}
-.initiative-float{
-  float:right;width:150px;height:auto;border-radius:12px;margin:4px 0 16px 32px;
-  box-shadow:0 20px 44px rgba(0,0,0,.45);
-}
 .initiative-brand{display:flex;align-items:center;gap:14px;margin-bottom:18px}
 .initiative-brand img{width:44px;height:44px;object-fit:contain;flex-shrink:0}
 .initiative-brand .eyebrow{display:block;color:var(--accent-2);margin-bottom:2px}
@@ -1552,13 +1550,10 @@ body.has-webgl .marine-life{display:none}
   text-transform:uppercase;color:var(--accent-2);margin-bottom:12px;
 }
 .challenge-row{display:flex;align-items:center;gap:16px;margin-bottom:12px}
-.challenge-badge{
-  display:block;flex-shrink:0;width:64px;height:64px;border-radius:50%;overflow:hidden;
-  border:2px solid var(--accent);box-shadow:0 8px 20px rgba(0,0,0,.3);
-  transition:transform .4s var(--ease-out);
+.challenge-art{
+  flex-shrink:0;width:104px;height:auto;border-radius:10px;
+  box-shadow:0 14px 30px rgba(0,0,0,.4);
 }
-.challenge-badge:hover{transform:scale(1.08)}
-.challenge-badge img{width:100%;height:100%;object-fit:cover}
 .challenge-pill{
   display:inline-block;padding:4px 12px;border-radius:100px;
   background:var(--accent);color:#03241b;
@@ -1575,13 +1570,11 @@ body.has-webgl .marine-life{display:none}
   font-size:12.5px;font-weight:500;color:#fff;
 }
 .initiative-card--navy .btn-mini{color:var(--accent-2)}
-@media(max-width:700px){.initiative-float{display:none}}
 @media(max-width:900px){
   .initiative-card{grid-template-columns:1fr}
   .initiative-card-body,.initiative-card--navy .initiative-card-body{padding:32px 24px}
   .initiative-card-media{min-height:0;padding:24px}
   .initiative-card-media--contain{padding:24px}
-  .initiative-float{width:110px;margin:0 0 12px 16px}
 }
 
 /* ---------- SIGNATURE EVENTS: banner and photo tiles ---------- */
@@ -1624,15 +1617,20 @@ body.has-webgl .marine-life{display:none}
 .quote-card figcaption strong{display:block;font-family:var(--sans);font-size:.95rem;color:var(--sand-ink)}
 .quote-card figcaption span{font-size:.85rem;color:var(--sand-ink-soft)}
 
-/* ---------- LEAF IMPACT STORYTELLING ---------- */
-.leaf-head{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center;margin-bottom:56px}
-.leaf-logo{width:64px;height:64px;object-fit:contain;margin-bottom:16px;filter:drop-shadow(0 6px 16px rgba(0,0,0,.5))}
+/* ---------- LEAF: inside the navy initiative card ---------- */
+.leaf-split{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:start;margin-bottom:36px}
+.leaf-challenge .challenge-row{align-items:flex-start}
+.leaf-video-wrap{margin:0}
+.leaf-video-wrap figcaption{margin-top:14px;font-size:14px;line-height:1.6;color:rgba(234,246,255,.78)}
+.leaf-more{margin-bottom:14px}
 .leaf-video{
   position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#000;
   border:1px solid var(--line);box-shadow:0 30px 70px rgba(2,14,28,.55);
 }
 .leaf-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.leaf-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.leaf-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.initiative-card--navy .leaf-card{box-shadow:0 10px 26px rgba(0,0,0,.3)}
+.initiative-card--navy .leaf-card-title{font-size:1.2rem}
 .leaf-card{
   position:relative;display:block;aspect-ratio:3/2;overflow:hidden;isolation:isolate;
   border-radius:20px;background:#0d3a5c;
@@ -1640,31 +1638,25 @@ body.has-webgl .marine-life{display:none}
   transition:transform .5s var(--ease-out),box-shadow .4s;
 }
 .leaf-card:hover{transform:translateY(-6px);box-shadow:0 28px 60px rgba(2,14,28,.55)}
-.leaf-card > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease-out)}
+.leaf-card > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 35%);transition:transform 1s var(--ease-out)}
 .leaf-card:hover > img{transform:scale(1.06)}
 .leaf-card::after{
   content:"";position:absolute;inset:0;
   background:linear-gradient(to top,rgba(3,20,35,.93) 0%,rgba(3,20,35,.4) 58%,rgba(3,20,35,.05) 100%);
 }
 .leaf-card-body{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:22px 22px 20px}
-.leaf-card-tag{
-  display:inline-block;padding:4px 12px;border-radius:100px;
-  background:var(--accent);color:#03241b;
-  font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
-  margin-bottom:10px;
-}
 .leaf-card-title{display:block;font-family:var(--serif);font-size:1.35rem;line-height:1.15;color:#fff;margin-bottom:6px}
 .leaf-card-text{display:block;font-family:var(--sans);font-size:14px;line-height:1.5;color:rgba(234,246,255,.84)}
 @media(max-width:1000px){.leaf-cards{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:900px){.leaf-head{grid-template-columns:1fr;gap:32px}}
+@media(max-width:900px){.leaf-split{grid-template-columns:1fr;gap:28px}}
 @media(max-width:560px){.leaf-cards{grid-template-columns:1fr}}
 
-/* ---------- UPCOMING EVENTS (hidden until real events arrive) ---------- */
+/* ---------- UPCOMING COMMUNITY EVENTS ---------- */
 .events-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:48px}
 .events-head .section-title{color:var(--sand-ink);margin-bottom:12px}
 .event-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .event-card{
-  background:#fff;border:1px solid var(--sand-deep);border-radius:20px;overflow:hidden;
+  display:flex;flex-direction:column;background:#fff;border:1px solid var(--sand-deep);border-radius:20px;overflow:hidden;
   transition:transform .5s var(--ease-out),box-shadow .4s;
 }
 .event-card:hover{transform:translateY(-4px);box-shadow:0 18px 44px rgba(10,42,72,.14)}
@@ -1674,7 +1666,8 @@ body.has-webgl .marine-life{display:none}
   position:absolute;top:12px;left:12px;padding:4px 12px;border-radius:100px;
   background:#0a7bb0;color:#fff;font-family:var(--sans);font-size:12px;font-weight:600;
 }
-.event-card-body{padding:22px 24px 24px}
+.event-card-body{padding:22px 24px 24px;display:flex;flex-direction:column;flex:1}
+.event-text{font-size:.95rem;line-height:1.55;color:var(--sand-ink-soft);margin:0 0 12px}
 .event-date{
   font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
   color:#0a7bb0;margin:0 0 6px;
@@ -1686,6 +1679,11 @@ body.has-webgl .marine-life{display:none}
   border-bottom:1px solid rgba(10,123,176,.3);
 }
 .event-rsvp:hover{border-bottom-color:#0a7bb0}
+.event-card-body .event-soon,.event-card-body .event-rsvp{margin-top:auto;align-self:flex-start}
+.event-soon{
+  display:inline-block;padding:4px 12px;border-radius:100px;background:var(--sand);
+  font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#7a8b9c;
+}
 
 /* ---------- READY TO JOIN ---------- */
 .join-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
@@ -1751,3 +1749,4 @@ body.has-webgl .marine-life{display:none}
 /* hero with the contest tile: the title on one line, room above the scroll cue */
 .hero-content{max-width:1140px}
 #hero{padding-bottom:130px}
+#mission{padding-bottom:0}

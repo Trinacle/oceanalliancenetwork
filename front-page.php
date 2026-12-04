@@ -1,12 +1,13 @@
 <?php
 /**
  * The homepage, built from the approved homepage doc and laid out with
- * the sections from the client's demo (2026-12-04).
+ * the sections from the client's demo (2026-12-04), in her order.
  * Order: hero, promo videos, Our Mission with the pillars and the
- * innovation banner, Our Priorities, Road Map to 2028, Honor the Wisdom,
- * OAN Signature Events, Voices of Supporters, LEAF Impact Storytelling,
- * Upcoming events, Our Work in Action, the join block, Our Partners,
- * Our Team, Our Advisors, the donate block. The footer follows.
+ * innovation banner, Current initiatives (Road Map to 2028), Our
+ * Priorities, Honor the Wisdom, OAN Signature Events, Voices of
+ * Supporters, Upcoming community events, Our Work in Action, the join
+ * block, Our Partners, Our Team, Our Advisors, the donate block.
+ * The footer follows.
  *
  * @package OceanAlliance
  */
@@ -84,17 +85,20 @@ $photos = oan_event_photos();
 
         <!-- INNOVATION FOR A SUSTAINABLE DEVELOPMENT -->
         <div class="innovation reveal">
-            <div class="innovation-bg" style="background-image:url('<?php echo esc_url($img); ?>/focus-ocean-innovation.jpg');" aria-hidden="true"></div>
+            <div class="innovation-bg" style="background-image:url('<?php echo esc_url($img); ?>/deep-ocean.webp');" aria-hidden="true"></div>
             <span class="eyebrow">Sustainable Development</span>
             <h3 class="innovation-title">Innovation for a sustainable development</h3>
             <p class="innovation-lead">We don&rsquo;t just study the problem. We build the solutions. Our network connects innovation solutions to meet the needs for sustainable development.</p>
             <div class="innovation-grid">
                 <?php foreach (oan_innovation_focus() as $focus) { ?>
                     <article class="innovation-card">
-                        <h4><?php echo esc_html($focus['title']); ?></h4>
-                        <?php foreach ($focus['lines'] as $line) { ?>
-                            <p><?php echo esc_html($line); ?></p>
-                        <?php } ?>
+                        <img class="innovation-card-img" src="<?php echo esc_url($focus['img']); ?>" alt="<?php echo esc_attr($focus['alt']); ?>" loading="lazy" width="1100" height="619"/>
+                        <div class="innovation-card-body">
+                            <h4><?php echo esc_html($focus['title']); ?></h4>
+                            <?php foreach ($focus['lines'] as $line) { ?>
+                                <p><?php echo esc_html($line); ?></p>
+                            <?php } ?>
+                        </div>
                     </article>
                 <?php } ?>
             </div>
@@ -103,28 +107,7 @@ $photos = oan_event_photos();
 </section>
 
 <!-- ============================================
-     OUR PRIORITIES
-     ============================================ -->
-<section id="priorities" class="section depth-sunlight">
-    <div class="container">
-        <div class="section-head reveal">
-            <span class="eyebrow">Our priorities</span>
-        </div>
-        <div class="card-grid card-grid--2">
-            <article class="glass-card reveal">
-                <h3>Build partnerships that create lasting impact.</h3>
-                <p>Bring together business, education, nonprofit, Indigenous, and community leaders to develop conservation initiatives, expand opportunities for young people, and strengthen communities.</p>
-            </article>
-            <article class="glass-card reveal">
-                <h3>Connect innovation with the needs of our communities and planet.</h3>
-                <p>Connect practical solutions, expertise, and resources with sustainable development needs, from local waterways to global ocean challenges. Support nonprofit partners, research, and initiatives that advance conservation and the United Nations Sustainable Development Goals.</p>
-            </article>
-        </div>
-    </div>
-</section>
-
-<!-- ============================================
-     OUR INITIATIVES: Road Map to 2028
+     CURRENT INITIATIVES: Road Map to 2028
      ============================================ -->
 <section id="initiatives" class="section white-section">
     <div class="container">
@@ -136,7 +119,7 @@ $photos = oan_event_photos();
         </div>
 
         <!-- ADOPT-A-CLASS -->
-        <article class="initiative-card reveal">
+        <article id="adopt" class="initiative-card reveal">
             <div class="initiative-card-media initiative-card-media--contain">
                 <img src="<?php echo esc_url($img); ?>/programs/adopt-a-class-card.webp" alt="Adopt a Class: Waterways to Ocean Program" loading="lazy" width="1400" height="788"/>
             </div>
@@ -149,10 +132,9 @@ $photos = oan_event_photos();
             </div>
         </article>
 
-        <!-- LEAF and the current challenge -->
-        <article class="initiative-card initiative-card--navy reveal">
+        <!-- LEAF: the current challenge, the video, and three reference tiles -->
+        <article id="leaf" class="initiative-card initiative-card--navy reveal">
             <div class="initiative-card-body">
-                <img class="initiative-float" src="<?php echo esc_url($img); ?>/programs/i-sea-oceans-poster.webp" alt="I-SEA Oceans! Student Contest postcard. Make Waves. Win Big." loading="lazy" width="150" height="194"/>
                 <div class="initiative-brand">
                     <img src="<?php echo esc_url($img); ?>/programs/leaf-logo.webp" alt="L.E.A.F.: Leaders of Environmental Action Films" loading="lazy" width="44" height="44"/>
                     <div>
@@ -162,28 +144,51 @@ $photos = oan_event_photos();
                 </div>
                 <p class="initiative-intro">LEAF empowers students to become environmental storytellers. They use film, photography, and social media to document the ocean&rsquo;s challenges and inspire real-world action.</p>
 
-                <span class="initiative-label">Current Challenge</span>
-                <div class="challenge-row">
-                    <a class="challenge-badge" href="<?php echo esc_url($challenge); ?>" aria-label="Enter the I SEA Oceans challenge"><img src="<?php echo esc_url($img); ?>/programs/i-sea-oceans-poster.webp" alt="" loading="lazy" width="64" height="64"/></a>
-                    <div>
-                        <span class="challenge-pill">Student Contest &middot; February 2027</span>
-                        <h4>I-SEA Oceans Student Contest</h4>
-                        <p class="challenge-slogan">Make Waves. Win Big.</p>
+                <div class="leaf-split">
+                    <div class="leaf-challenge">
+                        <span class="initiative-label">Current Challenge</span>
+                        <div class="challenge-row">
+                            <img class="challenge-art" src="<?php echo esc_url($img); ?>/programs/i-sea-oceans-poster.webp" alt="I-SEA Oceans! Student Contest postcard. Make Waves. Win Big." loading="lazy" width="104" height="134"/>
+                            <div>
+                                <span class="challenge-pill">Student Contest &middot; February 2027</span>
+                                <h4>I-SEA Oceans Student Contest</h4>
+                                <p class="challenge-slogan">Make Waves. Win Big.</p>
+                            </div>
+                        </div>
+                        <p class="challenge-line">Surf &amp; Social Media Challenge</p>
+                        <p class="challenge-text">Create a fun 15 to 30 second video inspired by surf culture, ocean protection and why the ocean matters to you. Enter to win I-SEA sunglasses, YETI prizes, recognition and more!</p>
+                        <ul class="tag-row">
+                            <li>For students</li>
+                            <li>Surf culture</li>
+                            <li>Ocean protection</li>
+                            <li>Creativity</li>
+                        </ul>
+                        <div class="btn-row">
+                            <a href="<?php echo esc_url($challenge); ?>" class="btn btn--primary">Enter to Win</a>
+                            <a href="<?php echo esc_url(oan_page_url('sponsors')); ?>" class="btn btn--ghost">Sponsor the Challenge</a>
+                        </div>
+                        <a class="btn-mini" href="<?php echo esc_url($leaf_page); ?>">See full challenge details</a>
                     </div>
+                    <figure class="leaf-video-wrap">
+                        <div class="leaf-video">
+                            <iframe src="https://www.youtube-nocookie.com/embed/lt-kQPcQzS0?rel=0" title="What Is LEAF?" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        </div>
+                        <figcaption>Through creative challenges, mentorship, screenings, and recognition, students develop their talents, share their perspectives, and connect with opportunities in creative industries.</figcaption>
+                    </figure>
                 </div>
-                <p class="challenge-line">Surf &amp; Social Media Challenge</p>
-                <p class="challenge-text">Create a fun 15 to 30 second video inspired by surf culture, ocean protection and why the ocean matters to you. Enter to win I-SEA sunglasses, YETI prizes, recognition and more!</p>
-                <ul class="tag-row">
-                    <li>For students</li>
-                    <li>Surf culture</li>
-                    <li>Ocean protection</li>
-                    <li>Creativity</li>
-                </ul>
-                <div class="btn-row">
-                    <a href="<?php echo esc_url($challenge); ?>" class="btn btn--primary">Enter to Win</a>
-                    <a href="<?php echo esc_url(oan_page_url('sponsors')); ?>" class="btn btn--ghost">Sponsor the Challenge</a>
+
+                <span class="initiative-label leaf-more">More from LEAF</span>
+                <div class="leaf-cards">
+                    <?php foreach (oan_leaf_references() as $tile) { ?>
+                        <a class="leaf-card" href="<?php echo esc_url($tile['href']); ?>" style="--pos:<?php echo esc_attr($tile['pos']); ?>">
+                            <img src="<?php echo esc_url($tile['img']); ?>" alt="" loading="lazy" width="800" height="533"/>
+                            <span class="leaf-card-body">
+                                <span class="leaf-card-title"><?php echo esc_html($tile['title']); ?></span>
+                                <span class="leaf-card-text"><?php echo esc_html($tile['text']); ?></span>
+                            </span>
+                        </a>
+                    <?php } ?>
                 </div>
-                <a class="btn-mini" href="<?php echo esc_url($leaf_page); ?>">See full challenge details</a>
             </div>
         </article>
 
@@ -210,6 +215,27 @@ $photos = oan_event_photos();
 </section>
 
 <!-- ============================================
+     OUR PRIORITIES
+     ============================================ -->
+<section id="priorities" class="section depth-sunlight">
+    <div class="container">
+        <div class="section-head reveal">
+            <span class="eyebrow">Our priorities</span>
+        </div>
+        <div class="card-grid card-grid--2">
+            <article class="glass-card reveal">
+                <h3>Build partnerships that create lasting impact.</h3>
+                <p>Bring together business, education, nonprofit, Indigenous, and community leaders to develop conservation initiatives, expand opportunities for young people, and strengthen communities.</p>
+            </article>
+            <article class="glass-card reveal">
+                <h3>Connect innovation with the needs of our communities and planet.</h3>
+                <p>Connect practical solutions, expertise, and resources with sustainable development needs, from local waterways to global ocean challenges. Support nonprofit partners, research, and initiatives that advance conservation and the United Nations Sustainable Development Goals.</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================
      HONOR THE WISDOM. EMPOWER THE FUTURE.
      ============================================ -->
 <section id="honor" class="section sec-photo" style="background-image:url('<?php echo esc_url($img); ?>/ocean-turtle.webp');">
@@ -225,7 +251,7 @@ $photos = oan_event_photos();
 <!-- ============================================
      OAN SIGNATURE EVENTS: the luaus and the VIP gatherings
      ============================================ -->
-<section id="signature-events" class="section white-section white-section--pure">
+<section id="signature-events" class="section white-section">
     <div class="container">
         <div class="section-head center reveal">
             <span class="eyebrow">OAN Signature Events</span>
@@ -273,39 +299,7 @@ $photos = oan_event_photos();
 <!-- Quotes from supporters. Hidden until real quotes are added. -->
 <?php get_template_part('template-parts/testimonials'); ?>
 
-<!-- ============================================
-     LEAF IMPACT STORYTELLING
-     ============================================ -->
-<section id="leaf-films" class="section sec-photo" style="background-image:url('<?php echo esc_url($img); ?>/oan-media-15.jpg');">
-    <div class="container">
-        <div class="leaf-head">
-            <div class="reveal">
-                <img class="leaf-logo" src="<?php echo esc_url($img); ?>/programs/leaf-logo.webp" alt="L.E.A.F.: Leaders of Environmental Action Films" loading="lazy" width="64" height="63"/>
-                <span class="eyebrow">LEAF Impact Storytelling</span>
-                <h2 class="section-title">Students using film to bring awareness</h2>
-                <p class="lead">Leaders of Environmental Action Films (LEAF) empowers young people to inspire environmental action through film, art, music, fashion, sports, and technology.</p>
-                <p class="lead">Through creative challenges, mentorship, screenings, and recognition, students develop their talents, share their perspectives, and connect with opportunities in creative industries.</p>
-            </div>
-            <div class="leaf-video reveal">
-                <iframe src="https://www.youtube-nocookie.com/embed/lt-kQPcQzS0?rel=0" title="What Is LEAF?" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-            </div>
-        </div>
-        <div class="leaf-cards">
-            <?php foreach (oan_leaf_cards() as $card) { ?>
-                <a class="leaf-card reveal" href="<?php echo esc_url($card['href']); ?>">
-                    <img src="<?php echo esc_url($card['img']); ?>" alt="" loading="lazy" width="800" height="533"/>
-                    <span class="leaf-card-body">
-                        <span class="leaf-card-tag"><?php echo esc_html($card['tag']); ?></span>
-                        <span class="leaf-card-title"><?php echo esc_html($card['title']); ?></span>
-                        <span class="leaf-card-text"><?php echo esc_html($card['text']); ?></span>
-                    </span>
-                </a>
-            <?php } ?>
-        </div>
-    </div>
-</section>
-
-<!-- Upcoming community events. Hidden until real events are added. -->
+<!-- Upcoming community events -->
 <?php get_template_part('template-parts/events'); ?>
 
 <!-- ============================================
