@@ -878,8 +878,8 @@ function oan_leaf_references() {
         array(
             'title' => 'Celebrity Voices',
             'text'  => 'Watch videos from our strategic advisors.',
-            'img'   => $img . '/advisors/david-chokachi.webp',
-            'pos'   => '50% 15%',
+            'img'   => $img . '/reels/chokachi-voice.webp',
+            'pos'   => '50% 0%',
             'href'  => oan_anchor_url('about', 'advisor-reels'),
         ),
         array(
