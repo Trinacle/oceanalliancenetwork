@@ -1,9 +1,12 @@
 <?php
 /**
- * The homepage, built from the approved homepage doc.
- * Order: hero, promo videos, Our Mission, Our Priorities, Our Initiatives
- * (Road Map to 2028), Honor the Wisdom, Our Work in Action, Our Partners,
- * Our Advisors, the donate block. The footer follows.
+ * The homepage, built from the approved homepage doc and laid out with
+ * the sections from the client's demo (2026-12-04).
+ * Order: hero, promo videos, Our Mission with the pillars and the
+ * innovation banner, Our Priorities, Road Map to 2028, Honor the Wisdom,
+ * OAN Signature Events, Voices of Supporters, LEAF Impact Storytelling,
+ * Upcoming events, Our Work in Action, the join block, Our Partners,
+ * Our Team, Our Advisors, the donate block. The footer follows.
  *
  * @package OceanAlliance
  */
@@ -13,6 +16,8 @@ get_header();
 $uri = get_template_directory_uri();
 $img = $uri . '/assets/img';
 $challenge = oan_page_url('leaf-rocks') . '#entry-form';
+$leaf_page = oan_page_url('leaf-rocks');
+$photos = oan_event_photos();
 ?>
 
 <!-- ============================================
@@ -32,12 +37,16 @@ $challenge = oan_page_url('leaf-rocks') . '#entry-form';
     </div>
 
     <div class="hero-content reveal">
-        <span class="eyebrow">Collaboration. Conservation. Culture. Future.</span>
-        <h1 class="hero-title">Protect our oceans.<br/>Empower our <em>future leaders.</em></h1>
-        <p class="hero-sub">Ocean Alliance Network brings people, ideas, and resources together to protect our waters, celebrate Indigenous cultures, and create opportunities for the next generation.</p>
+        <span class="eyebrow">Ocean Alliance Network</span>
+        <h1 class="hero-title">Our Oceans. Our Planet.<br/><em>Our Future!</em></h1>
+        <p class="hero-sub">Ocean Alliance Network unites leaders to build sustainable communities, protect waterways and oceans, and empower future leaders.</p>
         <div class="hero-cta">
-            <a href="<?php echo esc_url($challenge); ?>" class="btn btn--primary">Enter the I SEA Oceans challenge</a>
-            <a href="<?php echo esc_url(oan_page_url('donate')); ?>" class="btn btn--ghost">Donate to OAN</a>
+            <a href="<?php echo esc_url(oan_link('donate_general')); ?>" target="_blank" rel="noopener" class="btn btn--primary">Donate Today!</a>
+            <a href="<?php echo esc_url($leaf_page); ?>" class="hero-enter">
+                <img src="<?php echo esc_url($img); ?>/programs/i-sea-oceans-poster.webp" alt="" width="96" height="124"/>
+                <span class="hero-enter-kicker">Enter to Win</span>
+                <span class="hero-enter-name">I SEA Oceans</span>
+            </a>
             <a href="<?php echo esc_url(oan_page_url('sponsors')); ?>" class="btn btn--ghost">Become a Brand Sponsor</a>
         </div>
     </div>
@@ -52,7 +61,7 @@ $challenge = oan_page_url('leaf-rocks') . '#entry-form';
 <?php get_template_part('template-parts/promo-videos'); ?>
 
 <!-- ============================================
-     OUR MISSION and the three pillars
+     OUR MISSION, the three pillars, and the innovation banner
      ============================================ -->
 <section id="mission" class="section white-section">
     <div class="container">
@@ -60,19 +69,35 @@ $challenge = oan_page_url('leaf-rocks') . '#entry-form';
             <span class="eyebrow reveal">Our mission</span>
             <h2 class="mission-statement reveal">To unite leaders to advance sustainable economic growth, protect water and oceans, honor Indigenous ancestors and living cultures, and empower future leaders through collaboration, education, innovation, and storytelling.</h2>
         </div>
-        <div class="card-grid card-grid--3">
-            <article class="sand-card reveal">
-                <span class="card-num">01</span>
-                <h3>Sustainable Development</h3>
-            </article>
-            <article class="sand-card reveal">
-                <span class="card-num">02</span>
-                <h3>Career Pathways</h3>
-            </article>
-            <article class="sand-card reveal">
-                <span class="card-num">03</span>
-                <h3>Community Impact</h3>
-            </article>
+        <div class="pillar-grid">
+            <?php foreach (oan_pillars() as $pillar) { ?>
+                <article class="pillar reveal">
+                    <div class="pillar-head">
+                        <span class="card-num"><?php echo esc_html($pillar['num']); ?></span>
+                        <h3><?php echo esc_html($pillar['name']); ?></h3>
+                    </div>
+                    <p class="pillar-tag"><?php echo esc_html($pillar['tagline']); ?></p>
+                    <p class="pillar-text"><?php echo esc_html($pillar['text']); ?></p>
+                </article>
+            <?php } ?>
+        </div>
+
+        <!-- INNOVATION FOR A SUSTAINABLE DEVELOPMENT -->
+        <div class="innovation reveal">
+            <div class="innovation-bg" style="background-image:url('<?php echo esc_url($img); ?>/focus-ocean-innovation.jpg');" aria-hidden="true"></div>
+            <span class="eyebrow">Sustainable Development</span>
+            <h3 class="innovation-title">Innovation for a sustainable development</h3>
+            <p class="innovation-lead">We don&rsquo;t just study the problem. We build the solutions. Our network connects innovation solutions to meet the needs for sustainable development.</p>
+            <div class="innovation-grid">
+                <?php foreach (oan_innovation_focus() as $focus) { ?>
+                    <article class="innovation-card">
+                        <h4><?php echo esc_html($focus['title']); ?></h4>
+                        <?php foreach ($focus['lines'] as $line) { ?>
+                            <p><?php echo esc_html($line); ?></p>
+                        <?php } ?>
+                    </article>
+                <?php } ?>
+            </div>
         </div>
     </div>
 </section>
@@ -111,58 +136,67 @@ $challenge = oan_page_url('leaf-rocks') . '#entry-form';
         </div>
 
         <!-- ADOPT-A-CLASS -->
-        <article class="initiative reveal">
-            <div class="initiative-media">
-                <img src="<?php echo esc_url($img); ?>/programs/adopt-a-class-banner.webp" alt="Adopt a Class: Waterways to Ocean program" loading="lazy" width="1600" height="534"/>
+        <article class="initiative-card reveal">
+            <div class="initiative-card-media initiative-card-media--contain">
+                <img src="<?php echo esc_url($img); ?>/programs/adopt-a-class-card.webp" alt="Adopt a Class: Waterways to Ocean Program" loading="lazy" width="1400" height="788"/>
             </div>
-            <div class="initiative-body">
-                <span class="eyebrow">Adopt-A-Class</span>
-                <h3>Adopt-A-Class: Waterways to Ocean</h3>
-                <h4>Connect the classroom to the coast.</h4>
-                <p>Help students understand how Indigenous history, clean drinking water, local waterways, and ocean health are connected.</p>
-                <p>Developed with the Juaneño Band of Mission Indians, Acjachemen Nation, the Metropolitan Water District of Southern California, and support from USC Sea Grant, the program brings classroom learning and hands-on experiences to students in grades 3–5.</p>
-                <p>Beginning in early 2027, students will explore how caring for water in their own communities helps protect our shared ocean.</p>
-                <p>Your support helps bring these learning experiences to life.</p>
-                <!-- Nathan K. Banda's video goes beside this description when its link arrives. -->
-                <a href="<?php echo esc_url(oan_link('adopt')); ?>" target="_blank" rel="noopener" class="btn btn--primary">Support Adopt-A-Class</a>
+            <div class="initiative-card-body">
+                <span class="eyebrow">Current Initiative</span>
+                <h3>Adopt a Class: Waterways to Ocean Program</h3>
+                <p class="initiative-tag">Protecting our waterways, ocean, and future generations.</p>
+                <p>Sponsor a classroom and connect students directly to ocean conservation. Your support funds field trips, hands-on equipment, and curriculum that brings the ocean into their education, in partnership with Ocean Alliance Network, the USC Wrigley Institute for Environment and Sustainability, the Juaneño Band of Mission Indians, Acjachemen Nation, and the Metropolitan Water District of Southern California.</p>
+                <a href="<?php echo esc_url(oan_link('adopt')); ?>" target="_blank" rel="noopener" class="btn btn--primary">Sponsor a Class</a>
             </div>
         </article>
 
-        <!-- LEAF -->
-        <article class="initiative initiative--reverse reveal">
-            <div class="initiative-media initiative-media--video">
-                <iframe src="https://www.youtube-nocookie.com/embed/lt-kQPcQzS0?rel=0" title="What Is LEAF?" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-            </div>
-            <div class="initiative-body">
-                <span class="eyebrow">LEAF</span>
-                <h3>LEAF: Impact Storytelling</h3>
-                <h4>Give future leaders a voice, and opportunities to use it.</h4>
-                <p>Leaders of Environmental Action Films (LEAF) empowers young people to inspire environmental action through film, art, music, fashion, sports, and technology.</p>
-                <p>Through creative challenges, mentorship, screenings, and recognition, students develop their talents, share their perspectives, and connect with opportunities in creative industries.</p>
-                <p>Our developing challenge series includes:</p>
-                <ul class="dot-list">
-                    <li><strong>I-SEA Oceans:</strong> Student videos celebrating surf culture, ocean protection, and our connection to the sea.</li>
-                    <li><strong>I-SEA Skate</strong> (Indigenous Student Creative Challenge): Celebrating Indigenous students&rsquo; original artwork, cultural storytelling, and creative expression through skateboarding, film, and design.</li>
-                </ul>
-                <p>Your support helps students create, connect, and be seen.</p>
-                <div class="btn-row">
-                    <a href="<?php echo esc_url($challenge); ?>" class="btn btn--primary">Enter the I SEA Oceans challenge</a>
-                    <a href="<?php echo esc_url(oan_link('leaf')); ?>" target="_blank" rel="noopener" class="btn btn--ghost">Support LEAF</a>
-                    <a href="<?php echo esc_url(oan_link('leaf_video')); ?>" target="_blank" rel="noopener" class="btn-mini">Watch: What Is LEAF?</a>
+        <!-- LEAF and the current challenge -->
+        <article class="initiative-card initiative-card--navy reveal">
+            <div class="initiative-card-body">
+                <img class="initiative-float" src="<?php echo esc_url($img); ?>/programs/i-sea-oceans-poster.webp" alt="I-SEA Oceans! Student Contest postcard. Make Waves. Win Big." loading="lazy" width="150" height="194"/>
+                <div class="initiative-brand">
+                    <img src="<?php echo esc_url($img); ?>/programs/leaf-logo.webp" alt="L.E.A.F.: Leaders of Environmental Action Films" loading="lazy" width="44" height="44"/>
+                    <div>
+                        <span class="eyebrow">LEAF Impact Storytelling</span>
+                        <p class="initiative-brand-name">L.E.A.F.: Leaders of Environmental Action Films</p>
+                    </div>
                 </div>
+                <p class="initiative-intro">LEAF empowers students to become environmental storytellers. They use film, photography, and social media to document the ocean&rsquo;s challenges and inspire real-world action.</p>
+
+                <span class="initiative-label">Current Challenge</span>
+                <div class="challenge-row">
+                    <a class="challenge-badge" href="<?php echo esc_url($challenge); ?>" aria-label="Enter the I SEA Oceans challenge"><img src="<?php echo esc_url($img); ?>/programs/i-sea-oceans-poster.webp" alt="" loading="lazy" width="64" height="64"/></a>
+                    <div>
+                        <span class="challenge-pill">Student Contest &middot; February 2027</span>
+                        <h4>I-SEA Oceans Student Contest</h4>
+                        <p class="challenge-slogan">Make Waves. Win Big.</p>
+                    </div>
+                </div>
+                <p class="challenge-line">Surf &amp; Social Media Challenge</p>
+                <p class="challenge-text">Create a fun 15 to 30 second video inspired by surf culture, ocean protection and why the ocean matters to you. Enter to win I-SEA sunglasses, YETI prizes, recognition and more!</p>
+                <ul class="tag-row">
+                    <li>For students</li>
+                    <li>Surf culture</li>
+                    <li>Ocean protection</li>
+                    <li>Creativity</li>
+                </ul>
+                <div class="btn-row">
+                    <a href="<?php echo esc_url($challenge); ?>" class="btn btn--primary">Enter to Win</a>
+                    <a href="<?php echo esc_url(oan_page_url('sponsors')); ?>" class="btn btn--ghost">Sponsor the Challenge</a>
+                </div>
+                <a class="btn-mini" href="<?php echo esc_url($leaf_page); ?>">See full challenge details</a>
             </div>
         </article>
 
         <!-- COMMUNITY EVENTS -->
-        <article class="initiative reveal">
-            <div class="initiative-media initiative-media--logos">
+        <article class="initiative-card reveal">
+            <div class="initiative-card-media initiative-card-media--logos">
                 <img src="<?php echo esc_url($img); ?>/programs/local-legends-luau-logo.webp" alt="Local Legends Luau" loading="lazy" width="700" height="700"/>
                 <img src="<?php echo esc_url($img); ?>/programs/ocean-vibes-luau-logo.webp" alt="Ocean Vibes Luau" loading="lazy" width="700" height="700"/>
             </div>
-            <div class="initiative-body">
+            <div class="initiative-card-body">
                 <span class="eyebrow">Community Events</span>
                 <h3>Community Events: Road Map to 2028</h3>
-                <h4>Bring people together. Turn connections into action.</h4>
+                <p class="initiative-tag">Bring people together. Turn connections into action.</p>
                 <p>OAN connects community leaders, brands, educators, artists, athletes, and supporters through gatherings that celebrate culture, advance conservation, and create opportunities for young people.</p>
                 <p>Our Road Map to 2028 brings these efforts together in the lead-up to the 2028 Olympic Games and beyond.</p>
                 <ul class="dot-list">
@@ -187,6 +221,92 @@ $challenge = oan_page_url('leaf-rocks') . '#entry-form';
         <a href="<?php echo esc_url(oan_link('leaf')); ?>" target="_blank" rel="noopener" class="btn btn--primary reveal">Help Support Future Leaders</a>
     </div>
 </section>
+
+<!-- ============================================
+     OAN SIGNATURE EVENTS: the luaus and the VIP gatherings
+     ============================================ -->
+<section id="signature-events" class="section white-section white-section--pure">
+    <div class="container">
+        <div class="section-head center reveal">
+            <span class="eyebrow">OAN Signature Events</span>
+            <h2 class="section-title">Local Legends Luaus &amp; VIP Curated Stakeholder Events</h2>
+            <p class="lead">Where ocean champions gather: beachside celebrations honoring local heroes, and intimate VIP evenings connecting the leaders shaping ocean policy and conservation.</p>
+        </div>
+
+        <div class="luau-banner reveal">
+            <img class="luau-banner-bg" src="<?php echo esc_url($photos['luau'][1]['tile']); ?>" alt="" aria-hidden="true" width="800" height="450"/>
+            <img class="luau-banner-logo" src="<?php echo esc_url($img); ?>/programs/local-legends-luau-logo.webp" alt="Local Legends Luau" width="700" height="700"/>
+        </div>
+
+        <div class="event-block">
+            <div class="section-head reveal">
+                <span class="eyebrow">Local Legends Luaus</span>
+                <h3 class="event-title">Celebrating Ocean Champions in Every Community</h3>
+                <p class="lead">Our Local Legends Luaus bring together students, educators, community leaders, and ocean advocates for a night of storytelling, music, and celebration. Each event honors the people doing the work: classroom teachers, Indigenous stewards, and youth activists.</p>
+            </div>
+            <div class="event-tiles reveal">
+                <?php foreach ($photos['luau'] as $photo) { ?>
+                    <button class="event-gallery-item event-gallery-item--wide" type="button" data-full="<?php echo esc_url($photo['full']); ?>" data-caption="<?php echo esc_attr($photo['cap']); ?>" aria-label="<?php echo esc_attr($photo['cap']); ?> (opens larger)">
+                        <img src="<?php echo esc_url($photo['tile']); ?>" alt="<?php echo esc_attr($photo['cap']); ?>" loading="lazy" width="800" height="450"/>
+                    </button>
+                <?php } ?>
+            </div>
+        </div>
+
+        <div class="event-block">
+            <div class="section-head reveal">
+                <span class="eyebrow">VIP Curated Stakeholder Events</span>
+                <h3 class="event-title">Intimate VIP Tide to Table Gatherings for Oceans</h3>
+                <p class="lead">Our VIP Stakeholder Events bring together a curated group of business leaders, philanthropists, policymakers, and conservation experts for candid conversations about the future of our oceans. These evenings are designed to forge the partnerships that move the needle.</p>
+            </div>
+            <div class="event-tiles event-tiles--4 reveal">
+                <?php foreach ($photos['vip'] as $photo) { ?>
+                    <button class="event-gallery-item event-gallery-item--wide" type="button" data-full="<?php echo esc_url($photo['full']); ?>" data-caption="<?php echo esc_attr($photo['cap']); ?>" aria-label="<?php echo esc_attr($photo['cap']); ?> (opens larger)">
+                        <img src="<?php echo esc_url($photo['tile']); ?>" alt="<?php echo esc_attr($photo['cap']); ?>" loading="lazy" width="800" height="450"/>
+                    </button>
+                <?php } ?>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Quotes from supporters. Hidden until real quotes are added. -->
+<?php get_template_part('template-parts/testimonials'); ?>
+
+<!-- ============================================
+     LEAF IMPACT STORYTELLING
+     ============================================ -->
+<section id="leaf-films" class="section sec-photo" style="background-image:url('<?php echo esc_url($img); ?>/oan-media-15.jpg');">
+    <div class="container">
+        <div class="leaf-head">
+            <div class="reveal">
+                <img class="leaf-logo" src="<?php echo esc_url($img); ?>/programs/leaf-logo.webp" alt="L.E.A.F.: Leaders of Environmental Action Films" loading="lazy" width="64" height="63"/>
+                <span class="eyebrow">LEAF Impact Storytelling</span>
+                <h2 class="section-title">Students using film to bring awareness</h2>
+                <p class="lead">Leaders of Environmental Action Films (LEAF) empowers young people to inspire environmental action through film, art, music, fashion, sports, and technology.</p>
+                <p class="lead">Through creative challenges, mentorship, screenings, and recognition, students develop their talents, share their perspectives, and connect with opportunities in creative industries.</p>
+            </div>
+            <div class="leaf-video reveal">
+                <iframe src="https://www.youtube-nocookie.com/embed/lt-kQPcQzS0?rel=0" title="What Is LEAF?" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        </div>
+        <div class="leaf-cards">
+            <?php foreach (oan_leaf_cards() as $card) { ?>
+                <a class="leaf-card reveal" href="<?php echo esc_url($card['href']); ?>">
+                    <img src="<?php echo esc_url($card['img']); ?>" alt="" loading="lazy" width="800" height="533"/>
+                    <span class="leaf-card-body">
+                        <span class="leaf-card-tag"><?php echo esc_html($card['tag']); ?></span>
+                        <span class="leaf-card-title"><?php echo esc_html($card['title']); ?></span>
+                        <span class="leaf-card-text"><?php echo esc_html($card['text']); ?></span>
+                    </span>
+                </a>
+            <?php } ?>
+        </div>
+    </div>
+</section>
+
+<!-- Upcoming community events. Hidden until real events are added. -->
+<?php get_template_part('template-parts/events'); ?>
 
 <!-- ============================================
      OUR WORK IN ACTION
@@ -257,6 +377,24 @@ $challenge = oan_page_url('leaf-rocks') . '#entry-form';
 </section>
 
 <!-- ============================================
+     READY TO JOIN THE ALLIANCE?
+     ============================================ -->
+<section id="join" class="section white-section white-section--pure">
+    <div class="container">
+        <div class="join-grid">
+            <div class="reveal">
+                <h2 class="section-title">Ready to join the alliance?</h2>
+                <p class="lead">Whether you&rsquo;re a student, researcher, community organizer, or partner organization, there&rsquo;s a place for you in this network.</p>
+                <a href="<?php echo esc_url(oan_page_url('contact')); ?>" class="btn btn--primary">Join the Network</a>
+            </div>
+            <div class="join-media reveal">
+                <img src="<?php echo esc_url($img); ?>/oan-media-6.jpg" alt="Students with a camera at an OAN event" loading="lazy" width="1200" height="800"/>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================
      OUR PARTNERS
      ============================================ -->
 <section id="partners" class="section depth-sunlight">
@@ -272,7 +410,34 @@ $challenge = oan_page_url('leaf-rocks') . '#entry-form';
 </section>
 
 <!-- ============================================
-     OUR ADVISORS
+     OUR TEAM
+     ============================================ -->
+<section id="team" class="section white-section white-section--pure">
+    <div class="container">
+        <div class="section-head center reveal">
+            <span class="eyebrow">Our Team</span>
+            <h2 class="section-title">The people behind the mission</h2>
+            <p class="lead">Passionate leaders dedicated to protecting our oceans and empowering the next generation.</p>
+        </div>
+        <div class="team-grid">
+            <?php foreach (oan_team() as $member) { ?>
+                <article class="team-card reveal">
+                    <?php if ($member['img']) { ?>
+                        <div class="team-photo"><img src="<?php echo esc_url($member['img']); ?>" alt="<?php echo esc_attr($member['name']); ?>" loading="lazy" width="256" height="256"/></div>
+                    <?php } else { ?>
+                        <div class="team-photo team-photo--monogram" role="img" aria-label="<?php echo esc_attr($member['name']); ?>"><span aria-hidden="true"><?php echo esc_html($member['initials']); ?></span></div>
+                    <?php } ?>
+                    <h3><?php echo esc_html($member['name']); ?></h3>
+                    <p class="team-title"><?php echo esc_html($member['title']); ?></p>
+                    <p class="team-bio"><?php echo esc_html($member['bio']); ?></p>
+                </article>
+            <?php } ?>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================
+     OUR ADVISORS, and the form to share a message of support
      ============================================ -->
 <section id="advisors" class="section white-section">
     <div class="container">
@@ -291,8 +456,82 @@ $challenge = oan_page_url('leaf-rocks') . '#entry-form';
                 </article>
             <?php } ?>
         </div>
+
+        <?php
+        // Result of the share form. Read here for a fresh page, and by the
+        // script below when the cache serves an older copy.
+        $messages = array(
+            'security' => 'The form expired. Please reload the page and try again.',
+            'name'     => 'Please add your name and title.',
+            'email'    => 'Please enter a valid email address.',
+            'link'     => 'Please paste a link to your video (YouTube, Vimeo, Google Drive or similar).',
+            'wait'     => 'Please wait a moment before sending another message.',
+            'save'     => 'Sorry, the message could not be saved. Please email ana@oceanalliancenetwork.org.',
+        );
+        $shared = isset($_GET['shared']) ? '1' : '';
+        $error  = ($shared === '' && isset($_GET['share_error'])) ? sanitize_key(wp_unslash($_GET['share_error'])) : '';
+        ?>
+        <div id="advisor-form" class="share-card reveal">
+            <div class="share-intro">
+                <span class="eyebrow">Share Your Voice</span>
+                <h3>Share your message of support</h3>
+                <p>Are you an advisor, partner, or champion of OAN? Submit a short video message and we&rsquo;ll feature it here.</p>
+            </div>
+            <div class="share-form-wrap">
+                <?php if ($shared || $error !== '') { ?>
+                    <div id="share-status" class="share-status <?php echo $shared ? 'is-ok' : 'is-error'; ?>" data-shown="1" role="status"><?php echo esc_html($shared ? 'Thank you. Your video is in. We will be in touch.' : (isset($messages[$error]) ? $messages[$error] : $messages['save'])); ?></div>
+                <?php } else { ?>
+                    <div id="share-status" class="share-status" role="status"></div>
+                <?php } ?>
+
+                <?php if (!$shared) { ?>
+                <form id="share-form-tag" class="share-form" method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
+                    <?php wp_nonce_field('oan_message_form', 'oan_message_nonce'); ?>
+                    <input type="hidden" name="action" value="oan_message" />
+                    <!-- Honeypot: hidden off-screen, skipped by keyboards, filled in by bots -->
+                    <div class="hp-wrap" aria-hidden="true">
+                        <label for="oan-share-site">Website</label>
+                        <input type="text" id="oan-share-site" name="oan_website" tabindex="-1" autocomplete="off" />
+                    </div>
+                    <div class="share-field">
+                        <label for="share-name">Your name and title *</label>
+                        <input type="text" id="share-name" name="msg_name" required autocomplete="name" />
+                    </div>
+                    <div class="share-field">
+                        <label for="share-email">Your email address *</label>
+                        <input type="email" id="share-email" name="msg_email" required autocomplete="email" />
+                    </div>
+                    <div class="share-field">
+                        <label for="share-link">Link to your video *</label>
+                        <input type="url" id="share-link" name="msg_link" required placeholder="YouTube, Vimeo, Google Drive or similar" inputmode="url" />
+                    </div>
+                    <button type="submit" class="btn btn--primary">Submit Your Video</button>
+                </form>
+                <?php } ?>
+            </div>
+        </div>
     </div>
 </section>
+
+<script>
+(function () {
+  // The thank-you also has to show when the cache serves an older copy
+  // of this page, so the result is read from the address bar as well.
+  var q = new URLSearchParams(window.location.search);
+  var ok = q.get('shared'), err = q.get('share_error');
+  if (!ok && !err) return;
+  var box = document.getElementById('share-status');
+  if (!box || box.getAttribute('data-shown')) return;
+  var MSG = <?php echo wp_json_encode($messages); ?>;
+  var form = document.getElementById('share-form-tag');
+  box.className = 'share-status ' + (ok ? 'is-ok' : 'is-error');
+  box.textContent = ok ? 'Thank you. Your video is in. We will be in touch.' : (MSG[err] || MSG.save);
+  if (ok && form) form.hidden = true;
+  box.setAttribute('data-shown', '1');
+  box.scrollIntoView({ block: 'center' });
+  if (window.history && history.replaceState) history.replaceState(null, '', window.location.pathname + '#advisor-form');
+})();
+</script>
 
 <!-- ============================================
      DONATE BLOCK

@@ -386,6 +386,7 @@ function oan_links() {
         'adopt'      => 'https://givebutter.com/adopt-a-class-waterways-to-ocean-xjkj0y',
         'leaf'       => 'https://givebutter.com/c/leaders-of-environmental-action-films-leaf-hoijre',
         'leaf_video' => 'https://www.youtube.com/watch?v=lt-kQPcQzS0',
+        'donate_general' => 'https://givebutter.com/general-donations-zztqav',
         'instagram'  => 'https://www.instagram.com/oceanalliancenetwork/',
         'isea'       => 'https://iseasunglasses.com',
         'sponsor'    => 'mailto:lily@oceanalliancenetwork.org',
@@ -650,3 +651,312 @@ add_action('init', 'oan_ensure_rebuild_pages', 56);
 function oan_promo_videos() {
     return array();
 }
+
+/* =====================================================================
+   2026-12-04: homepage sections from the client's layout demo
+   ===================================================================== */
+
+/**
+ * The three pillars with the tagline and text from the client's demo.
+ */
+function oan_pillars() {
+    return array(
+        array(
+            'num'     => '01',
+            'name'    => 'Sustainable Development',
+            'tagline' => 'Connecting leaders, innovation, and resources to protect our planet.',
+            'text'    => 'We build strategic partnerships that advance sustainable solutions, support conservation and research, protect waterways and oceans, and promote economic growth aligned with the United Nations Sustainable Development Goals.',
+        ),
+        array(
+            'num'     => '02',
+            'name'    => 'Career Pathways',
+            'tagline' => 'Empowering the next generation to become storytellers, changemakers, and catalysts for impact.',
+            'text'    => 'Through hands-on educational programs, student storytelling challenges, and mentorship, we connect young people with educators, expert researchers, and industry leaders. We provide a platform for students to find their voice, share what they learn, inspire positive change, and gain recognition for their creativity and achievements, opening doors to new opportunities and future career pathways.',
+        ),
+        array(
+            'num'     => '03',
+            'name'    => 'Community Impact',
+            'tagline' => 'Uniting people and partnerships to create lasting change.',
+            'text'    => 'We bring together business, nonprofit, Indigenous, education, and community leaders to honor cultures, strengthen communities, support local initiatives, and inspire collective action through education, storytelling, and meaningful engagement.',
+        ),
+    );
+}
+
+/**
+ * The team. Titles and notes follow the client's demo. A photo goes in
+ * assets/img/team/<slug>.webp; without one the card shows a monogram.
+ */
+function oan_team() {
+    $dir = get_template_directory() . '/assets/img';
+    $uri = get_template_directory_uri() . '/assets/img';
+    $people = array(
+        array('ana-rothwell', 'Ana Rothwell', 'Co-Founder & Executive Director', 'AR',
+              'Ana brings decades of experience in ocean conservation, community organizing, and nonprofit leadership to OAN\'s mission.'),
+        array('joel-romero', 'Joel Romero', 'Co-Founder', 'JR',
+              'Joel leads OAN\'s student initiatives, LEAF challenges, and educational partnerships across the network.'),
+        array('lily-konstanznig', 'Lily Konstanznig', 'Director of Community & Events', 'LK',
+              'Lily oversees OAN\'s signature events, community partnerships, and the Local Legends Luau program.'),
+    );
+    $out = array();
+    foreach ($people as $person) {
+        $img = '';
+        foreach (array('team', 'founders') as $folder) {
+            if (file_exists($dir . '/' . $folder . '/' . $person[0] . '.webp')) {
+                $img = $uri . '/' . $folder . '/' . $person[0] . '.webp';
+                break;
+            }
+        }
+        $out[] = array(
+            'name'     => $person[1],
+            'title'    => $person[2],
+            'initials' => $person[3],
+            'bio'      => $person[4],
+            'img'      => $img,
+        );
+    }
+    return $out;
+}
+
+/**
+ * Event photos from the client's demo: the Local Legends Luaus and the
+ * VIP Tide to Table gatherings. Captions are the client's. Each photo
+ * has a wide tile for the grid and the full frame for the lightbox.
+ */
+function oan_event_photos() {
+    $uri = get_template_directory_uri() . '/assets/img/events';
+    $sets = array(
+        'luau' => array(
+            'Local Legends Luau awards ceremony',
+            'Local Legends Luau performers in colorful costumes',
+            'Local Legends Luau event photo',
+            'David Chokachi and OAN founder at Local Legends Luau',
+            'Mayor of San Clemente and Assemblywoman Laurie Davies at Local Legends Luau',
+            'Peter Townend and Joshua Paskowitz at Local Legends Luau',
+            'Colapinto family at Local Legends Luau',
+            'Mayor of San Clemente with Bob McKnight at Local Legends Luau',
+            'David Chokachi with influencer and OAN founder at Local Legends Luau',
+        ),
+        'vip' => array(
+            'VIP guests enjoying drinks at outdoor Tide to Table event',
+            'Gourmet dishes served at Tide to Table',
+            'Seared scallops with sauce at Tide to Table',
+            'Live music at Tide to Table gathering',
+            'Group photo on boat at Tide to Table',
+            'Friends at marina Tide to Table event',
+            'Three guests on boat deck at Tide to Table',
+            'Guests on boat tour at Tide to Table',
+            'Group posing on boat at Tide to Table',
+            'Guests with oysters on ice at Tide to Table',
+            'Chefs plating dishes at Tide to Table',
+            'Outdoor dinner under string lights at Tide to Table',
+            'Chef presenting steamed mussels at Tide to Table',
+            'Chefs cooking over open flame at Tide to Table',
+            'Chef grilling vegetables over fire at Tide to Table',
+            'Oysters with caviar and lime at Tide to Table',
+            'Group photo under whale skeleton at Tide to Table',
+            'Guests dining at long table at Tide to Table',
+            'Grilled tuna over open fire at Tide to Table',
+        ),
+    );
+    $out = array();
+    foreach ($sets as $key => $captions) {
+        $list = array();
+        foreach ($captions as $i => $caption) {
+            $base = $key . '-' . sprintf('%02d', $i + 1);
+            $list[] = array(
+                'tile' => $uri . '/' . $base . '-tile.webp',
+                'full' => $uri . '/' . $base . '.webp',
+                'cap'  => $caption,
+            );
+        }
+        $out[$key] = $list;
+    }
+    return $out;
+}
+
+/**
+ * The three innovation cards under "Innovation for a sustainable
+ * development", from the client's demo.
+ */
+function oan_innovation_focus() {
+    return array(
+        array(
+            'title' => 'Reducing TMDL',
+            'lines' => array('Reducing Total Maximum Daily Load (TMDL) pollutants, including copper-based boat paint contamination containing Cuprous Oxide'),
+        ),
+        array(
+            'title' => 'Reducing Whale Strikes and boater safety',
+            'lines' => array('Advancing AI and emerging technologies to help prevent whale strikes', 'Supporting clean marine transportation and sustainable ocean industries.'),
+        ),
+        array(
+            'title' => 'Reducing Plastics and harmful toxins in waterways and drinking water',
+            'lines' => array('Reducing plastic pollution and marine debris', 'Reducing impacts of DDT on Southern California coastline'),
+        ),
+    );
+}
+
+/**
+ * Quotes for "Voices of Supporters". Each item needs 'quote', 'name' and
+ * 'title'. The section stays hidden until real quotes are added here.
+ */
+function oan_testimonials() {
+    return array();
+}
+
+/**
+ * Embed URL of the supporters' video for "Voices of Supporters".
+ * Empty until a video arrives, so the player stays hidden.
+ */
+function oan_supporter_video() {
+    return '';
+}
+
+/**
+ * Cards for "Upcoming community events". Each item needs 'date', 'title',
+ * 'place', 'tag' (the short label on the photo), 'img' and 'url'.
+ * The section stays hidden until real events are added here.
+ */
+function oan_events() {
+    return array();
+}
+
+/**
+ * The cards in the LEAF section. Each one links to a real page:
+ * 'tag', 'title', 'text', 'img' and 'href'.
+ */
+function oan_leaf_cards() {
+    $img = get_template_directory_uri() . '/assets/img';
+    return array(
+        array(
+            'tag'   => 'Past LEAF Winners',
+            'title' => 'Past LEAF Winners',
+            'text'  => 'Students recognized for their films, art, and storytelling at LEAF challenges and celebrations.',
+            'img'   => $img . '/gallery/student-certificates.webp',
+            'href'  => oan_anchor_url('leaf-rocks', 'gallery'),
+        ),
+        array(
+            'tag'   => 'LEAF Projects',
+            'title' => 'LEAF Projects',
+            'text'  => 'Original student commercials and documentary work from the LEAF filmmaking program.',
+            'img'   => $img . '/oan-media-10.jpg',
+            'href'  => oan_anchor_url('media', 'students'),
+        ),
+        array(
+            'tag'   => 'Current Challenge',
+            'title' => 'I-SEA Oceans Student Contest',
+            'text'  => 'Make Waves. Win Big. Create a 15 to 30 second video inspired by surf culture and ocean protection.',
+            'img'   => $img . '/oan-media-13.jpg',
+            'href'  => oan_page_url('leaf-rocks') . '#entry-form',
+        ),
+    );
+}
+
+/**
+ * Messages of support from advisors, partners and champions. Each one is
+ * a private post of this type, listed in wp-admin under "Supporter Videos".
+ */
+function oan_message_cpt() {
+    register_post_type('oan_message', array(
+        'labels'          => array(
+            'name'          => 'Supporter Videos',
+            'singular_name' => 'Supporter Video',
+            'menu_name'     => 'Supporter Videos',
+            'all_items'     => 'All videos',
+        ),
+        'public'          => false,
+        'show_ui'         => true,
+        'show_in_menu'    => true,
+        'menu_icon'       => 'dashicons-format-video',
+        'supports'        => array('title'),
+        'capability_type' => 'post',
+        'map_meta_cap'    => true,
+        'show_in_rest'    => false,
+    ));
+}
+add_action('init', 'oan_message_cpt', 20);
+
+/**
+ * Supporter video list table: email and video link next to the name.
+ * The cells are shared with the contest entry list.
+ */
+function oan_message_columns($columns) {
+    return array(
+        'cb'        => isset($columns['cb']) ? $columns['cb'] : '',
+        'title'     => 'From',
+        'oan_email' => 'Email',
+        'oan_link'  => 'Video link',
+        'date'      => 'Submitted',
+    );
+}
+add_filter('manage_oan_message_posts_columns', 'oan_message_columns');
+add_action('manage_oan_message_posts_custom_column', 'oan_entry_column', 10, 2);
+
+/**
+ * True when the URL is an http(s) link with a host.
+ */
+function oan_is_web_link($url) {
+    $scheme = strtolower((string) wp_parse_url($url, PHP_URL_SCHEME));
+    $host   = (string) wp_parse_url($url, PHP_URL_HOST);
+    return in_array($scheme, array('http', 'https'), true) && $host !== '';
+}
+
+/**
+ * Save a message of support, then send the visitor back to the form.
+ * The result travels in the query string, so the page can show the
+ * thank-you even when the cache hands back an older copy of itself.
+ */
+function oan_handle_message() {
+    $back = wp_get_referer();
+    if (!$back) $back = home_url('/');
+    $back = remove_query_arg(array('shared', 'share_error'), $back);
+
+    $fail = function ($code) use ($back) {
+        wp_safe_redirect(add_query_arg('share_error', $code, $back) . '#advisor-form');
+        exit;
+    };
+
+    if (!isset($_POST['oan_message_nonce']) || !wp_verify_nonce($_POST['oan_message_nonce'], 'oan_message_form')) {
+        $fail('security');
+    }
+    // Honeypot: people never see this field, bots fill it in.
+    if (!empty($_POST['oan_website'])) {
+        wp_safe_redirect(add_query_arg('shared', '1', $back) . '#advisor-form');
+        exit;
+    }
+
+    $name  = sanitize_text_field(wp_unslash($_POST['msg_name'] ?? ''));
+    $email = sanitize_email(wp_unslash($_POST['msg_email'] ?? ''));
+    $link  = esc_url_raw(wp_unslash($_POST['msg_link'] ?? ''));
+
+    if ($name === '') $fail('name');
+    if (!is_email($email)) $fail('email');
+    if ($link === '' || !oan_is_web_link($link)) $fail('link');
+
+    // One message per address every two minutes.
+    $ip   = isset($_SERVER['REMOTE_ADDR']) ? sanitize_text_field($_SERVER['REMOTE_ADDR']) : '';
+    $gate = 'oan_message_gate_' . md5($ip);
+    if (get_transient($gate)) $fail('wait');
+    set_transient($gate, 1, 120);
+
+    $id = wp_insert_post(array(
+        'post_type'   => 'oan_message',
+        'post_status' => 'private',
+        'post_title'  => $name,
+    ), true);
+    if (is_wp_error($id) || !$id) $fail('save');
+
+    update_post_meta($id, 'oan_email', $email);
+    update_post_meta($id, 'oan_link', $link);
+
+    wp_mail(
+        'ana@oceanalliancenetwork.org',
+        '[OAN] New message of support from ' . $name,
+        "Name: $name\nEmail: $email\n\nLink to the video:\n$link\n",
+        array('Reply-To: ' . $name . ' <' . $email . '>', 'Content-Type: text/plain; charset=UTF-8')
+    );
+
+    wp_safe_redirect(add_query_arg('shared', '1', $back) . '#advisor-form');
+    exit;
+}
+add_action('admin_post_nopriv_oan_message', 'oan_handle_message');
+add_action('admin_post_oan_message', 'oan_handle_message');
