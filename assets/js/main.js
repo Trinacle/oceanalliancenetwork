@@ -226,4 +226,41 @@
       if (e.key === 'ArrowRight') navLb(1);
     });
   }
+
+  /* ---------- 7. FORMS: A FRESH NONCE BEFORE SENDING ---------- */
+  /* A cached page can be older than a form nonce lives (12 to 24 hours), and
+     the server then turns the form away as expired. Right before a form goes
+     out, a fresh nonce is fetched and put into it. If that ask fails, the form
+     is sent as it is. */
+  const nonceUrl = window.OAN_FORMS && window.OAN_FORMS.nonceUrl;
+  if (nonceUrl && window.fetch) {
+    ['oan_entry_nonce', 'oan_message_nonce', 'oan_contact_nonce'].forEach(name => {
+      const field = document.getElementById(name);
+      const form  = field ? field.closest('form') : null;
+      if (!form) return;
+      form.addEventListener('submit', e => {
+        const state = form.getAttribute('data-nonce');
+        if (state === 'fresh') return;   // the nonce is renewed: let it go
+        e.preventDefault();
+        if (state === 'busy') return;    // already asking for one
+        form.setAttribute('data-nonce', 'busy');
+        const button = form.querySelector('button[type="submit"], input[type="submit"]');
+        if (button) button.disabled = true;
+        const go = () => {
+          form.setAttribute('data-nonce', 'fresh');
+          if (button) button.disabled = false;
+          // requestSubmit runs the browser's own checks again. form.submit is the
+          // older way and skips them, which is safe here because they just passed.
+          if (form.requestSubmit) form.requestSubmit(); else form.submit();
+        };
+        // The stamp in the address keeps every ask out of the cache.
+        const abort = window.AbortController ? new AbortController() : null;
+        const timer = abort ? setTimeout(() => abort.abort(), 6000) : 0;
+        fetch(nonceUrl + '?action=oan_nonce&_=' + Date.now(), { credentials: 'same-origin', signal: abort ? abort.signal : undefined })
+          .then(r => (r.ok ? r.json() : null))
+          .then(data => { clearTimeout(timer); if (data && data[name]) field.value = data[name]; go(); })
+          .catch(() => { clearTimeout(timer); go(); });
+      });
+    });
+  }
 })();

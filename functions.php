@@ -62,6 +62,8 @@ function oan_assets() {
 
     // Main interactions: scroll depth, mega menu, reveal, counters, lightbox.
     wp_enqueue_script('oan-main', $uri . '/assets/js/main.js', array(), filemtime($path . '/assets/js/main.js'), true);
+    // Where the page script asks for fresh form nonces (see oan_fresh_nonces()).
+    wp_localize_script('oan-main', 'OAN_FORMS', array('nonceUrl' => admin_url('admin-ajax.php')));
 
     // Animated ocean backdrop. The loader is small and the 3D scene is
     // fetched only once the page is idle. With no WebGL the photo stays.
@@ -1005,3 +1007,21 @@ function oan_handle_message() {
 }
 add_action('admin_post_nopriv_oan_message', 'oan_handle_message');
 add_action('admin_post_oan_message', 'oan_handle_message');
+
+/**
+ * Fresh nonces for the three forms, for a page the cache has kept a while.
+ * A WordPress nonce lives 12 to 24 hours, and a cached page can be older than
+ * that, so every form on it was turned away as expired. The page script asks
+ * here right before a form goes out. The answer is never cached, and it holds
+ * nothing a visitor could not read on any fresh page.
+ */
+function oan_fresh_nonces() {
+    nocache_headers();
+    wp_send_json(array(
+        'oan_entry_nonce'   => wp_create_nonce('oan_entry_form'),
+        'oan_message_nonce' => wp_create_nonce('oan_message_form'),
+        'oan_contact_nonce' => wp_create_nonce('oan_contact_form'),
+    ));
+}
+add_action('wp_ajax_nopriv_oan_nonce', 'oan_fresh_nonces');
+add_action('wp_ajax_oan_nonce', 'oan_fresh_nonces');
