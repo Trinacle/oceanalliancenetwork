@@ -646,6 +646,26 @@ function oan_ensure_rebuild_pages() {
 add_action('init', 'oan_ensure_rebuild_pages', 56);
 
 /**
+ * Create the Events page once. Idempotent, front-end only, gated by an option.
+ */
+function oan_ensure_events_page() {
+    if (get_option('oan_events_page_created') === '1') return;
+    if (is_admin()) return;
+    if (!get_page_by_path('events')) {
+        wp_insert_post(array(
+            'post_title'    => 'Events',
+            'post_name'     => 'events',
+            'post_status'   => 'publish',
+            'post_type'     => 'page',
+            'post_content'  => '',
+            'page_template' => 'page-events.php',
+        ));
+    }
+    update_option('oan_events_page_created', '1');
+}
+add_action('init', 'oan_ensure_events_page', 57);
+
+/**
  * Influencer and advisor shoutout videos. Each item needs 'src' (an
  * embeddable video URL), 'title' and 'name'. Ana is sending them.
  * Add them here and the row appears on the homepage and the challenge page.
@@ -806,10 +826,37 @@ function oan_innovation_focus() {
 
 /**
  * Quotes for "Voices of Supporters". Each item needs 'quote', 'name' and
- * 'title'. The section stays hidden until real quotes are added here.
+ * 'title'. These five are word for word from OAN's own Media Division
+ * supporter flyer (LEAF Rockstar Supporters). Add more here as they arrive.
  */
 function oan_testimonials() {
-    return array();
+    return array(
+        array(
+            'quote' => 'I\'m so proud to be a part of LEAF in their efforts to inspire and engage young people to try to make a difference. By involving them in LEAF\'s ECommercial contest we can not only foster creativity in our youth, but also give them the tools to help tackle some of our larger environmental problems.',
+            'name'  => 'Ed Begley, Jr.',
+            'title' => 'Founding Celebrity LEAF Partner',
+        ),
+        array(
+            'quote' => 'As a Mother, filmmaker, and activist, I support and applaud LEAF\'s efforts to empower our youth to become environmental leaders. It is vital that we listen to their concerns for their planet and do all we can to support their voice!',
+            'name'  => 'Susan Cohn Rockefeller',
+            'title' => 'Filmmaker and OCEANA Board Member',
+        ),
+        array(
+            'quote' => 'Today\'s youth have the power to change our world! High school students can influence their parents, their community and local governments to take action. L.E.A.F. provides the tools to fuel change for a spectacular future. Let\'s all lighten our footprint together. Yes, we can do this!',
+            'name'  => 'Pierre-André Senizergues',
+            'title' => 'Former world champion skateboarder and CEO/owner of etnies, Executive Producer "11th Hour Climate Change" - Leonardo Di Caprio documentary',
+        ),
+        array(
+            'quote' => 'It\'s an honor to be involved with LEAF and be able to help support their efforts. The wisdom and enthusiasm of young and inspired filmmakers given an opportunity can surely help shape a more positive future. With fresh eyes they can address issues forgotten or ignored by many older people who refuse to break environmentally bad habits - and won\'t have to live with the consequences.',
+            'name'  => 'Charles Hambleton',
+            'title' => 'Associate producer of Oscar Best Documentary "The Cove"',
+        ),
+        array(
+            'quote' => 'If we can through LEAF convince kids to care about their environment through the creative use of film-making, then we\'ve done a good thing!',
+            'name'  => 'Peter Townend (PT)',
+            'title' => 'First World Champion Surfer',
+        ),
+    );
 }
 
 /**

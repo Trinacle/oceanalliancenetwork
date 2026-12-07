@@ -65,6 +65,7 @@
                 <a href="<?php echo esc_url(oan_page_url('about')); ?>">About OAN</a>
                 <a href="<?php echo esc_url(oan_page_url('media')); ?>">Media Division</a>
                 <a href="<?php echo esc_url(oan_page_url('community')); ?>">Community</a>
+                <a href="<?php echo esc_url(oan_page_url('events')); ?>">Events</a>
                 <a href="<?php echo esc_url(oan_page_url('leaf-rocks')); ?>">LEAF Rocks</a>
                 <a href="<?php echo esc_url(oan_page_url('sponsors')); ?>">Partners &amp; Sponsors</a>
             </div>

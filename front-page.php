@@ -5,9 +5,9 @@
  * Order: hero, promo videos, Our Mission with the pillars and the
  * innovation banner, Current initiatives (Road Map to 2028), Our
  * Priorities, Honor the Wisdom, OAN Signature Events, Voices of
- * Supporters, Upcoming community events, Our Work in Action, the join
- * block, Our Partners, Our Team, Our Advisors, the donate block.
- * The footer follows.
+ * Supporters, LEAF Impact Storytelling, Upcoming community events, Our
+ * Work in Action, the join block, Our Partners, Our Team, Our Advisors,
+ * the donate block. The footer follows.
  *
  * @package OceanAlliance
  */
@@ -18,24 +18,13 @@ $uri = get_template_directory_uri();
 $img = $uri . '/assets/img';
 $challenge = oan_page_url('leaf-rocks') . '#entry-form';
 $leaf_page = oan_page_url('leaf-rocks');
-$photos = oan_event_photos();
 ?>
 
 <!-- ============================================
      HERO: the contest is the first thing people see
      ============================================ -->
 <section id="hero">
-    <div class="hero-bg" aria-hidden="true">
-        <div class="hero-yt-wrapper">
-            <iframe
-                src="https://www.youtube-nocookie.com/embed/tADnCEpbPI8?autoplay=1&mute=1&start=3319&loop=1&playlist=tADnCEpbPI8&controls=0&showinfo=0&modestbranding=1&rel=0&iv_load_policy=3&playsinline=1&disablekb=1"
-                title=""
-                frameborder="0"
-                allow="autoplay; encrypted-media"
-                allowfullscreen></iframe>
-        </div>
-        <div class="hero-yt-blocker"></div>
-    </div>
+    <div class="hero-bg" aria-hidden="true"></div>
 
     <div class="hero-content reveal">
         <span class="eyebrow">Ocean Alliance Network</span>
@@ -177,18 +166,6 @@ $photos = oan_event_photos();
                     </figure>
                 </div>
 
-                <span class="initiative-label leaf-more">More from LEAF</span>
-                <div class="leaf-cards">
-                    <?php foreach (oan_leaf_references() as $tile) { ?>
-                        <a class="leaf-card" href="<?php echo esc_url($tile['href']); ?>" style="--pos:<?php echo esc_attr($tile['pos']); ?>">
-                            <img src="<?php echo esc_url($tile['img']); ?>" alt="" loading="lazy" width="800" height="533"/>
-                            <span class="leaf-card-body">
-                                <span class="leaf-card-title"><?php echo esc_html($tile['title']); ?></span>
-                                <span class="leaf-card-text"><?php echo esc_html($tile['text']); ?></span>
-                            </span>
-                        </a>
-                    <?php } ?>
-                </div>
             </div>
         </article>
 
@@ -248,56 +225,45 @@ $photos = oan_event_photos();
     </div>
 </section>
 
-<!-- ============================================
-     OAN SIGNATURE EVENTS: the luaus and the VIP gatherings
-     ============================================ -->
-<section id="signature-events" class="section white-section">
-    <div class="container">
-        <div class="section-head center reveal">
-            <span class="eyebrow">OAN Signature Events</span>
-            <h2 class="section-title">Local Legends Luaus &amp; VIP Curated Stakeholder Events</h2>
-            <p class="lead">Where ocean champions gather: beachside celebrations honoring local heroes, and intimate VIP evenings connecting the leaders shaping ocean policy and conservation.</p>
-        </div>
-
-        <div class="luau-banner reveal">
-            <img class="luau-banner-bg" src="<?php echo esc_url($photos['luau'][1]['tile']); ?>" alt="" aria-hidden="true" width="800" height="450"/>
-            <img class="luau-banner-logo" src="<?php echo esc_url($img); ?>/programs/local-legends-luau-logo.webp" alt="Local Legends Luau" width="700" height="700"/>
-        </div>
-
-        <div class="event-block">
-            <div class="section-head reveal">
-                <span class="eyebrow">Local Legends Luaus</span>
-                <h3 class="event-title">Celebrating Ocean Champions in Every Community</h3>
-                <p class="lead">Our Local Legends Luaus bring together students, educators, community leaders, and ocean advocates for a night of storytelling, music, and celebration. Each event honors the people doing the work: classroom teachers, Indigenous stewards, and youth activists.</p>
-            </div>
-            <div class="event-tiles reveal">
-                <?php foreach ($photos['luau'] as $photo) { ?>
-                    <button class="event-gallery-item event-gallery-item--wide" type="button" data-full="<?php echo esc_url($photo['full']); ?>" data-caption="<?php echo esc_attr($photo['cap']); ?>" aria-label="<?php echo esc_attr($photo['cap']); ?> (opens larger)">
-                        <img src="<?php echo esc_url($photo['tile']); ?>" alt="<?php echo esc_attr($photo['cap']); ?>" loading="lazy" width="800" height="450"/>
-                    </button>
-                <?php } ?>
-            </div>
-        </div>
-
-        <div class="event-block">
-            <div class="section-head reveal">
-                <span class="eyebrow">VIP Curated Stakeholder Events</span>
-                <h3 class="event-title">Intimate VIP Tide to Table Gatherings for Oceans</h3>
-                <p class="lead">Our VIP Stakeholder Events bring together a curated group of business leaders, philanthropists, policymakers, and conservation experts for candid conversations about the future of our oceans. These evenings are designed to forge the partnerships that move the needle.</p>
-            </div>
-            <div class="event-tiles event-tiles--4 reveal">
-                <?php foreach ($photos['vip'] as $photo) { ?>
-                    <button class="event-gallery-item event-gallery-item--wide" type="button" data-full="<?php echo esc_url($photo['full']); ?>" data-caption="<?php echo esc_attr($photo['cap']); ?>" aria-label="<?php echo esc_attr($photo['cap']); ?> (opens larger)">
-                        <img src="<?php echo esc_url($photo['tile']); ?>" alt="<?php echo esc_attr($photo['cap']); ?>" loading="lazy" width="800" height="450"/>
-                    </button>
-                <?php } ?>
-            </div>
-        </div>
-    </div>
-</section>
+<!-- OAN SIGNATURE EVENTS: the luaus and the VIP gatherings -->
+<?php get_template_part('template-parts/signature-events'); ?>
 
 <!-- Quotes from supporters. Hidden until real quotes are added. -->
 <?php get_template_part('template-parts/testimonials'); ?>
+
+<!-- ============================================
+     LEAF IMPACT STORYTELLING: students using film
+     ============================================ -->
+<section id="leaf-films" class="section leaf-film" aria-label="LEAF Impact Storytelling">
+    <div class="leaf-film-bg" style="background-image:url('<?php echo esc_url($img); ?>/oan-media-15.jpg');" aria-hidden="true"></div>
+    <div class="container">
+        <div class="leaf-film-head reveal">
+            <img class="leaf-film-logo" src="<?php echo esc_url($img); ?>/programs/leaf-logo.webp" alt="L.E.A.F.: Leaders of Environmental Action Films" loading="lazy" width="64" height="63"/>
+            <span class="eyebrow">LEAF Impact Storytelling</span>
+            <h2 class="section-title">Students using film to bring awareness</h2>
+            <p class="lead">Leaders of Environmental Action Films (LEAF) empowers young people to inspire environmental action through film, art, music, fashion, sports, and technology.</p>
+        </div>
+        <div class="leaf-film-cta reveal">
+            <a class="leaf-film-btn" href="https://youtu.be/lt-kQPcQzS0" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                What is LEAF &amp; Past Winners
+            </a>
+        </div>
+        <div class="leaf-cards">
+            <?php foreach (oan_leaf_references() as $tile) { ?>
+                <a class="leaf-card reveal" href="<?php echo esc_url($tile['href']); ?>" style="--pos:<?php echo esc_attr($tile['pos']); ?>">
+                    <img src="<?php echo esc_url($tile['img']); ?>" alt="" loading="lazy" width="800" height="533"/>
+                    <span class="leaf-card-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+                    <span class="leaf-card-body">
+                        <span class="leaf-card-tag"><?php echo esc_html($tile['title']); ?></span>
+                        <span class="leaf-card-title"><?php echo esc_html($tile['title']); ?></span>
+                        <span class="leaf-card-text"><?php echo esc_html($tile['text']); ?></span>
+                    </span>
+                </a>
+            <?php } ?>
+        </div>
+    </div>
+</section>
 
 <!-- Upcoming community events -->
 <?php get_template_part('template-parts/events'); ?>

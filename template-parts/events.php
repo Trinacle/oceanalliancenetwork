@@ -20,6 +20,9 @@ if (!$events) return;
                 <h2 class="section-title">Upcoming community events</h2>
                 <p class="lead">Join us in person. Every event is an opportunity to connect, learn, and take action.</p>
             </div>
+            <?php if (!is_page('events')) { ?>
+                <a class="events-all" href="<?php echo esc_url(oan_page_url('events')); ?>">See all events</a>
+            <?php } ?>
         </div>
         <div class="event-cards">
             <?php foreach ($events as $event) { ?>

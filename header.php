@@ -120,7 +120,7 @@ $oan_bundle = $oan_dir . '/assets/js/ocean/ocean.bundle.min.js';
             if (has_custom_logo()) {
                 the_custom_logo();
             } else { ?>
-                <img class="brand-logo" src="<?php echo esc_url($oan_uri); ?>/assets/img/Ocean-Alliance-Network-Logo-Wide-white.png" alt="<?php esc_attr_e('Ocean Alliance Network', 'ocean-alliance'); ?>" />
+                <img class="brand-logo" src="<?php echo esc_url($oan_uri); ?>/assets/img/oan-logo-wide.png" alt="<?php esc_attr_e('Ocean Alliance Network', 'ocean-alliance'); ?>" />
             <?php } ?>
         </a>
 

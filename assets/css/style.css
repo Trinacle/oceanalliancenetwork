@@ -240,21 +240,21 @@ ul{margin:0;padding:0;list-style:none}
   position:fixed;top:0;left:0;right:0;z-index:50;
   height:var(--header-h);
   display:flex;align-items:center;
-  background:rgba(13,52,84,.42);
+  background:rgba(246,241,231,.88);
   backdrop-filter:blur(18px) saturate(140%);
-  box-shadow:0 1px 0 var(--line);
+  box-shadow:0 1px 0 rgba(20,48,74,.12);
   transition:background .4s var(--ease);
 }
 #site-header.scrolled,
 #site-header.menu-open{
-  background:rgba(13,52,84,.78);
+  background:rgba(246,241,231,.97);
 }
 .header-inner{
   width:100%;max-width:1560px;margin:0 auto;padding:0 32px;
   height:var(--header-h);
   display:flex;align-items:center;justify-content:space-between;gap:32px;
 }
-.brand{display:flex;align-items:center;gap:12px;color:var(--ink)}
+.brand{display:flex;align-items:center;gap:12px;color:var(--sand-ink)}
 .brand-logo{height:auto;width:156px;max-width:none;filter:none;transition:transform .6s var(--ease)}
 .brand:hover .brand-logo{transform:scale(1.03)}
 @media(max-width:540px){.brand-logo{width:124px;height:auto}}
@@ -266,14 +266,14 @@ ul{margin:0;padding:0;list-style:none}
 .nav-list > li > a{
   display:inline-flex;align-items:center;gap:7px;
   padding:11px 15px;border-radius:100px;
-  font-size:15.5px;font-weight:600;letter-spacing:-.005em;color:var(--ink);
+  font-size:15.5px;font-weight:600;letter-spacing:-.005em;color:var(--sand-ink);
   transition:color .25s,background .25s,transform .25s;
 }
 .nav-list > li > a:hover,
 .nav-list > li > a.active,
 .has-mega:hover > a,
 .has-mega.open > a,
-.has-mega:focus-within > a{color:#fff;background:rgba(255,255,255,.14)}
+.has-mega:focus-within > a{color:#0a4f78;background:rgba(20,48,74,.08)}
 .caret{
   width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;
   transform:rotate(45deg) translate(-1px,-1px);margin-left:1px;opacity:.7;
@@ -373,7 +373,7 @@ ul{margin:0;padding:0;list-style:none}
 
 /* ---------- MOBILE TOGGLE ---------- */
 #menu-toggle{display:none;width:44px;height:44px;position:relative;z-index:51}
-#menu-toggle span{position:absolute;left:11px;width:22px;height:2px;border-radius:2px;background:var(--ink);
+#menu-toggle span{position:absolute;left:11px;width:22px;height:2px;border-radius:2px;background:var(--sand-ink);
   transition:transform .35s var(--ease),opacity .25s,background .3s}
 #menu-toggle span:nth-child(1){top:15px}
 #menu-toggle span:nth-child(2){top:21px}
@@ -429,7 +429,7 @@ ul{margin:0;padding:0;list-style:none}
    first paint is ocean blue, never black. */
 .hero-bg{
   position:absolute;inset:0;z-index:0;overflow:hidden;
-  background:url('../img/ocean-dolphins.webp') center / cover no-repeat var(--c-sunlit);
+  background:url('../img/hero-sunset.webp') center / cover no-repeat var(--c-sunlit);
 }
 .hero-yt-wrapper{
   position:absolute;top:50%;left:50%;
@@ -450,7 +450,7 @@ ul{margin:0;padding:0;list-style:none}
 /* subtle dark gradient at bottom so hero text stays readable */
 .hero-bg::after{
   content:"";position:absolute;inset:0;z-index:1;
-  background:linear-gradient(180deg,rgba(2,14,28,.15) 0%,rgba(2,14,28,.25) 50%,rgba(2,14,28,.6) 100%);
+  background:linear-gradient(180deg,rgba(2,14,28,.24) 0%,rgba(2,14,28,.42) 45%,rgba(2,14,28,.62) 100%);
   pointer-events:none;
 }
 .hero-content{position:relative;z-index:3;max-width:900px}
@@ -1137,8 +1137,8 @@ ul{margin:0;padding:0;list-style:none}
 @media(max-width:560px){.advisor-grid{grid-template-columns:repeat(2,1fr)}}
 
 /* ---------- NAV: LEAF Rocks ---------- */
-.nav-rocks{color:var(--accent)!important;font-weight:600!important}
-.nav-list > li > a.nav-rocks:hover,.nav-list > li > a.nav-rocks.active{background:rgba(111,231,196,.14)!important}
+.nav-rocks{color:#0a7bb0!important;font-weight:600!important}
+.nav-list > li > a.nav-rocks:hover,.nav-list > li > a.nav-rocks.active{background:rgba(10,123,176,.12)!important}
 #mobile-drawer .m-rocks{color:var(--accent);font-weight:600}
 
 /* ---------- CHALLENGE PAGE (LEAF Rocks) ---------- */
@@ -1651,9 +1651,63 @@ body.has-webgl .marine-life{display:none}
 @media(max-width:900px){.leaf-split{grid-template-columns:1fr;gap:28px}}
 @media(max-width:560px){.leaf-cards{grid-template-columns:1fr}}
 
+/* ---------- LEAF IMPACT STORYTELLING: its own section, photo behind ---------- */
+.leaf-film{position:relative;isolation:isolate;overflow:hidden;color:#fff}
+.leaf-film-bg{position:absolute;inset:0;z-index:-2;background-size:cover;background-position:center}
+.leaf-film::before{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(155deg,rgba(2,14,28,.86) 0%,rgba(2,14,28,.7) 55%,rgba(10,48,84,.8) 100%);
+}
+.leaf-film::after{
+  content:"";position:absolute;left:0;right:0;top:0;height:3px;
+  background:linear-gradient(90deg,var(--accent) 0%,var(--accent-2) 50%,var(--coral) 100%);
+}
+.leaf-film-head{max-width:780px;margin-bottom:40px}
+.leaf-film-logo{width:64px;height:auto;margin-bottom:18px;filter:drop-shadow(0 6px 18px rgba(0,0,0,.45))}
+.leaf-film .eyebrow{color:var(--accent)}
+.leaf-film .section-title{color:#fff;margin-bottom:18px}
+.leaf-film .lead{color:rgba(234,246,255,.88)}
+.leaf-film-cta{display:flex;justify-content:center;margin-bottom:48px}
+.leaf-film-btn{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:15px 30px;border-radius:100px;
+  background:var(--accent);color:#03241b;
+  font-family:var(--sans);font-size:1rem;font-weight:700;
+  box-shadow:0 12px 30px rgba(111,231,196,.32);
+  transition:transform .3s var(--ease),box-shadow .3s;
+}
+.leaf-film-btn:hover{transform:translateY(-3px);box-shadow:0 18px 42px rgba(111,231,196,.5)}
+.leaf-film-btn svg{width:20px;height:20px;flex-shrink:0}
+.leaf-card-tag{
+  display:inline-block;margin-bottom:10px;padding:5px 12px;border-radius:100px;
+  background:rgba(255,138,91,.9);color:#fff;
+  font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.04em;
+}
+.leaf-card-play{
+  position:absolute;top:50%;left:50%;z-index:1;
+  width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,.25);border:1px solid rgba(255,255,255,.5);
+  backdrop-filter:blur(6px);
+  opacity:0;pointer-events:none;transition:opacity .35s var(--ease);
+}
+.leaf-card-play svg{width:24px;height:24px;color:#fff;margin-left:3px}
+.leaf-card:hover .leaf-card-play{opacity:1}
+@media(max-width:560px){
+  .leaf-film-cta{margin-bottom:36px}
+  .leaf-film-btn{width:100%;justify-content:center}
+}
+
 /* ---------- UPCOMING COMMUNITY EVENTS ---------- */
 .events-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:48px}
 .events-head .section-title{color:var(--sand-ink);margin-bottom:12px}
+.events-all{
+  flex-shrink:0;white-space:nowrap;padding-bottom:3px;
+  font-family:var(--sans);font-size:15px;font-weight:700;color:#0a7bb0;
+  border-bottom:2px solid transparent;transition:border-color .25s,transform .25s;
+}
+.events-all:hover{border-bottom-color:#0a7bb0;transform:translateX(3px)}
+@media(max-width:700px){.events-head{flex-direction:column;align-items:flex-start;gap:16px}}
 .event-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .event-card{
   display:flex;flex-direction:column;background:#fff;border:1px solid var(--sand-deep);border-radius:20px;overflow:hidden;
