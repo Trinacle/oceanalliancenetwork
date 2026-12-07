@@ -195,17 +195,23 @@ export function kelpBlade(seed) {
   g.fill();
   g.save();
   g.clip();
-  for (let i = 0; i < pts.length - 1; i++) {
+  // one row at a time, so the shading follows the curve of the blade
+  // without the steps that show when whole segments are shaded at once
+  for (let y = 0; y < 512; y++) {
+    const f = Math.min(23.999, Math.max(0, ((512 - y) / 500) * 24));
+    const i = Math.floor(f);
+    const m = f - i;
     const a = pts[i];
     const b = pts[i + 1];
-    const grad = g.createLinearGradient(a[0] - a[2], 0, a[0] + a[2], 0);
+    const x = a[0] + (b[0] - a[0]) * m;
+    const half = a[2] + (b[2] - a[2]) * m;
+    const grad = g.createLinearGradient(x - half, 0, x + half, 0);
     grad.addColorStop(0, 'rgba(0,0,0,0.5)');
     grad.addColorStop(0.45, 'rgba(0,0,0,0)');
     grad.addColorStop(0.6, 'rgba(255,255,255,0.25)');
     grad.addColorStop(1, 'rgba(0,0,0,0.5)');
     g.fillStyle = grad;
-    const top = Math.min(a[1], b[1]) - 1;
-    g.fillRect(0, top, 128, Math.abs(a[1] - b[1]) + 2);
+    g.fillRect(0, y, 128, 1);
   }
   // a few gas blisters along the blade
   g.fillStyle = 'rgba(0,0,0,0.25)';

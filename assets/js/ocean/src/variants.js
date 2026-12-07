@@ -23,11 +23,12 @@ export const ANIMALS = {
   turtle: { file: '1024x653.png', head: 1, mode: 1, heading: 0,   swim: 0.6, freq: 0.5 },
 };
 
-// skin colors: dark back, lighter belly
+// skin colors: a dark body against the lit water, a slightly lighter
+// belly, and the daylight that catches the top edge
 const SKIN = {
-  surface: { back: 0x0a3058, belly: 0x2f7fb8 },
-  reef:    { back: 0x08384a, belly: 0x2a8f96 },
-  twilight:{ back: 0x051d42, belly: 0x23619c },
+  surface: { back: 0x08294c, belly: 0x14507e, rim: 0x8fd0ee },
+  reef:    { back: 0x062c3c, belly: 0x0f5468, rim: 0x7fd8c8 },
+  twilight:{ back: 0x040f28, belly: 0x0e2f60, rim: 0x5a9ad8 },
 };
 
 function animal(id, h, y, x0, speed, dir, d0, alpha, extra) {
@@ -41,8 +42,8 @@ export const VARIANTS = {
     water: { top: 0x2b86c0, mid: 0x1668a3, deep: 0x0b3f73, rays: 1.0, caustics: 0.55, glow: 0.8, floor: 0.0 },
     particles: { bubbles: 0.5, snow: 0.25, plankton: 0.06 },
     schools: [
-      { n: 34, dir: 1,  d0: -0.05, size: 13, color: 0xd6eef8 },
-      { n: 22, dir: -1, d0: 0.34, size: 11, color: 0xa9d6ea },
+      { n: 34, dir: 1,  d0: -0.05, size: 15, color: 0x0d3f6b },
+      { n: 22, dir: -1, d0: 0.34, size: 13, color: 0x16527f },
     ],
     animals: [
       animal('dolphin', 0.13, 0.30, 0.15, 0.022, 1,  -0.06, 0.8),
@@ -60,8 +61,8 @@ export const VARIANTS = {
     water: { top: 0x24958f, mid: 0x0f7389, deep: 0x083f5c, rays: 0.7, caustics: 0.5, glow: 0.5, floor: 1.0 },
     particles: { bubbles: 0.3, snow: 0.4, plankton: 0.04 },
     schools: [
-      { n: 34, dir: -1, d0: -0.05, size: 12, color: 0xcdf0e6 },
-      { n: 24, dir: 1,  d0: 0.30, size: 10, color: 0x9fe0d6 },
+      { n: 34, dir: -1, d0: -0.05, size: 14, color: 0x0b4653 },
+      { n: 24, dir: 1,  d0: 0.30, size: 12, color: 0x11596a },
     ],
     animals: [
       animal('turtle',  0.13, 0.62, 0.30, 0.009, 1,  -0.06, 0.8),

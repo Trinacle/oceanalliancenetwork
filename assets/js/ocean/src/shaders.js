@@ -9,8 +9,9 @@ void main() {
 `;
 
 // A full-screen water column: a color ramp that sinks deeper as the
-// visitor scrolls, drifting murk, a sun glow, light shafts, caustics
-// near the surface, and (for the reef) a soft seabed.
+// visitor scrolls, drifting murk, a pool of daylight on the surface with
+// a fan of shafts under it, a net of caustics near the surface, and (for
+// the reef) a soft seabed.
 export const waterFrag = /* glsl */ `
 uniform vec2 uRes;
 uniform float uTime;
@@ -29,24 +30,49 @@ float hash(vec2 p) {
   p3 += dot(p3, p3.yzx + 33.33);
   return fract((p3.x + p3.y) * p3.z);
 }
+vec2 hash2(vec2 p) {
+  vec3 p3 = fract(vec3(p.xyx) * vec3(0.1031, 0.1030, 0.0973));
+  p3 += dot(p3, p3.yzx + 33.33);
+  return fract((p3.xx + p3.yz) * p3.zy);
+}
 float noise(vec2 p) {
   vec2 i = floor(p);
   vec2 f = fract(p);
   f = f * f * (3.0 - 2.0 * f);
   return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);
 }
-float fbm3(vec2 p) {
-  float v = 0.0;
-  float a = 0.55;
-  for (int i = 0; i < 3; i++) {
-    v += a * noise(p);
-    p = mat2(0.8, 0.6, -0.6, 0.8) * p * 2.02 + 11.5;
-    a *= 0.5;
-  }
-  return v;
-}
 float fbm2(vec2 p) {
   return 0.6 * noise(p) + 0.4 * noise(mat2(0.8, 0.6, -0.6, 0.8) * p * 2.03 + 7.7);
+}
+
+// How far a point is from the border between the two nearest cells of a
+// slowly moving cell pattern. It falls to zero on the borders, and that
+// is where the light of a caustic net collects.
+float cellEdge(vec2 p, float t) {
+  vec2 n = floor(p);
+  vec2 f = fract(p);
+  float near = 9.0;
+  float next = 9.0;
+  for (int j = -1; j <= 1; j++) {
+    for (int i = -1; i <= 1; i++) {
+      vec2 g = vec2(float(i), float(j));
+      vec2 o = 0.5 + 0.42 * sin(t + 6.2832 * hash2(n + g));
+      vec2 r = g + o - f;
+      float d = dot(r, r);
+      if (d < near) { next = near; near = d; }
+      else if (d < next) { next = d; }
+    }
+  }
+  return sqrt(next) - sqrt(near);
+}
+
+// A net of light: two cell patterns at different sizes, bent by a slow
+// warp so the lines curve the way ripples bend them.
+float caustic(vec2 p, float t) {
+  vec2 w = p + 0.42 * vec2(sin(p.y * 1.7 + t * 0.55), cos(p.x * 1.9 - t * 0.45));
+  float a = cellEdge(w * 1.2, t * 0.8);
+  float b = cellEdge(w * 2.3 + 4.7, t * 1.05 + 1.7);
+  return 0.62 * exp(-a * 7.0) + 0.38 * exp(-b * 9.0);
 }
 
 void main() {
@@ -54,6 +80,8 @@ void main() {
   float aspect = uRes.x / uRes.y;
   vec2 p = vec2(uv.x * aspect, uv.y);
   float t = uTime;
+  // how much daylight is left this far down the page
+  float lit = 1.0 - uDepth * 0.75;
 
   // the water column: scrolling moves the view one step deeper
   float k = clamp((1.0 - uv.y) * 0.9 + uDepth * 0.95, 0.0, 1.0);
@@ -61,36 +89,33 @@ void main() {
   col = mix(col, uDeep, smoothstep(0.5, 1.0, k));
 
   // drifting murk gives the water a body
-  float murk = fbm3(p * 1.9 + vec2(t * 0.012, -t * 0.008));
-  col *= 0.90 + 0.20 * murk;
+  float murk = fbm2(p * 1.9 + vec2(t * 0.012, -t * 0.008));
+  col *= 0.92 + 0.16 * murk;
 
-  // the sun above the surface, shimmering a little
-  vec2 sp = uv - vec2(0.5, 1.16);
+  // The sun sits just above the top edge. Its light spreads as a wide,
+  // flat pool on the surface, a little brighter when the surface is calm.
+  vec2 sp = uv - vec2(0.5, 1.06);
   sp.x *= aspect;
-  float glow = exp(-dot(sp, sp) * 4.5);
-  glow *= 0.85 + 0.15 * sin(t * 0.6 + sin(t * 0.23) * 2.0);
-  col += uGlow * glow * (1.0 - uDepth * 0.8) * vec3(0.30, 0.36, 0.34);
+  float dist = length(sp);
+  vec2 pp = vec2(sp.x * 0.8, sp.y * 1.5);
+  float pool = exp(-dot(pp, pp) * 3.2);
+  pool *= 0.9 + 0.1 * sin(t * 0.6 + sin(t * 0.23) * 2.0);
+  col += uGlow * pool * lit * vec3(0.26, 0.36, 0.34);
 
-  // the underside of the surface: a pale wavy band along the top edge
-  float band = smoothstep(0.9, 1.0, uv.y + 0.015 * sin(p.x * 9.0 + t * 0.8) + 0.01 * sin(p.x * 23.0 - t * 1.3));
-  col += (1.0 - uDepth) * band * 0.12 * vec3(0.8, 1.0, 1.0);
+  // shafts of light fan down and outward from the sun, wide and soft
+  float ang = atan(sp.x, -sp.y);
+  float shaft = 0.62 * noise(vec2(ang * 8.0 + t * 0.035, t * 0.11))
+              + 0.38 * noise(vec2(ang * 19.0 - t * 0.05, 4.0 + t * 0.08));
+  shaft = smoothstep(0.40, 0.80, shaft);
+  col += uRays * shaft * exp(-dist * 1.2) * lit * 0.20 * vec3(0.74, 0.95, 1.0);
 
-  // soft shafts of light coming down through the surface: broad and
-  // blurred, leaning slightly outward, swaying slowly, gone by mid depth
-  float lean = (uv.x - 0.5) * (1.0 - uv.y) * 0.35;
-  float sx = (uv.x + lean) * aspect * 2.2 + 0.3 * sin(t * 0.05);
-  float shaft = fbm2(vec2(sx + t * 0.008, t * 0.03));
-  float shaft2 = fbm2(vec2(sx * 1.7 + 4.3 - t * 0.01, t * 0.026));
-  shaft = smoothstep(0.38, 0.82, shaft * 0.7 + shaft2 * 0.3);
-  float fall = pow(smoothstep(0.0, 1.0, uv.y), 1.6) * (1.0 - uDepth * 0.75);
-  col += uRays * shaft * fall * 0.13 * vec3(0.78, 0.96, 1.0);
-
-  // caustics: a net of light that fades with depth
-  vec2 q = p * 2.4 + vec2(fbm2(p * 1.1 + t * 0.03), fbm2(p * 1.1 - t * 0.025 + 7.0)) * 0.9;
-  float c1 = noise(q + vec2(t * 0.05, -t * 0.04));
-  float c2 = noise(q * 1.27 - vec2(t * 0.045, -t * 0.05));
-  float caust = pow(max(1.0 - abs(c1 - c2) * 3.2, 0.0), 6.0);
-  col += uCaustics * caust * smoothstep(0.1, 1.0, uv.y) * (1.0 - uDepth * 0.9) * 0.30 * vec3(0.7, 0.95, 1.0);
+  // caustics: a net of light on the underside of the surface, strongest
+  // under the sun and gone by mid depth. Skipped in the lower part of
+  // the view, where none of it would show.
+  if (uv.y > 0.2) {
+    float net = caustic(p * 5.5, t);
+    col += uCaustics * net * (0.25 + 0.75 * pool) * smoothstep(0.2, 0.95, uv.y) * lit * 0.34 * vec3(0.72, 0.96, 1.0);
+  }
 
   // a soft seabed for the reef
   float fl = smoothstep(0.14, 0.0, uv.y + 0.06 * murk - 0.02);
@@ -236,6 +261,7 @@ export const animalFrag = /* glsl */ `
 uniform sampler2D uMap;
 uniform vec3 uBack;
 uniform vec3 uBelly;
+uniform vec3 uRim;
 uniform float uAlpha;
 uniform float uTime;
 uniform float uMode;
@@ -253,8 +279,12 @@ void main() {
   if (a < 0.01 || uAlpha < 0.01) discard;
   float g = uMode < 0.5 ? smoothstep(0.2, 0.95, vUv.y) : smoothstep(0.12, 0.62, distance(vUv, vec2(0.5)));
   vec3 body = uMode < 0.5 ? mix(uBelly, uBack, g) : mix(uBack, uBelly, g);
+  // daylight catches the top edge of the body: where there is body here
+  // and open water just above it
+  float rim = smoothstep(0.25, 0.9, a - mask(vUv + vec2(0.0, uTexel.y * 10.0)));
+  body = mix(body, uRim, rim * 0.6);
   float rip = 0.5 + 0.5 * sin(vUv.x * 16.0 + uTime * 1.1 + uSeed) * sin(vUv.y * 7.0 - uTime * 0.7 + uSeed);
-  body *= 0.86 + 0.24 * rip;
+  body *= 0.90 + 0.16 * rip;
   gl_FragColor = vec4(body, a * uAlpha);
 }
 `;

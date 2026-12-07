@@ -173,7 +173,7 @@ export function start(canvas, name, assetUri) {
       tex.generateMipmaps = true;
       const mat = new THREE.ShaderMaterial({
         uniforms: {
-          uMap: { value: tex }, uBack: { value: hex(tone.back) }, uBelly: { value: hex(tone.belly) },
+          uMap: { value: tex }, uBack: { value: hex(tone.back) }, uBelly: { value: hex(tone.belly) }, uRim: { value: hex(tone.rim) },
           uAlpha: { value: 0 }, uTime: { value: 0 }, uMode: { value: def.mode }, uBlur: { value: a.blur || 0 },
           uSeed: { value: rand() * 10 }, uTexel: { value: new THREE.Vector2(1 / tex.image.width, 1 / tex.image.height) },
           uSwim: { value: 0.014 * def.swim }, uFreq: { value: def.freq }, uPhase: { value: rand() * Math.PI * 2 }, uHead: { value: def.head },
