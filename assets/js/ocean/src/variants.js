@@ -80,7 +80,7 @@ export const VARIANTS = {
     water: { top: 0x2578c2, mid: 0x114a92, deep: 0x082a5e, rays: 0.55, caustics: 0.2, glow: 0.4, floor: 0.0 },
     particles: { bubbles: 0.15, snow: 0.5, plankton: 0.8 },
     schools: [
-      { n: 26, dir: 1, d0: -0.05, size: 11, color: 0x9cc6ee },
+      { n: 26, dir: 1, d0: -0.05, size: 13, color: 0x6f9fd6 },
     ],
     animals: [
       animal('orca',  0.14, 0.34, 0.20, 0.012, 1,  -0.06, 0.8),
