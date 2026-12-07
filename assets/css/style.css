@@ -1505,7 +1505,9 @@ body.has-webgl .marine-life{display:none}
   transition:transform .5s var(--ease-out),background .3s;
 }
 .innovation-card:hover{transform:translateY(-4px);background:rgba(255,255,255,.16)}
-.innovation-card-img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-bottom:1px solid rgba(255,255,255,.2)}
+/* height:auto is required: the img carries a height attribute, which would
+   otherwise win over aspect-ratio and stretch the photo. */
+.innovation-card-img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-bottom:1px solid rgba(255,255,255,.2)}
 .innovation-card-body{padding:26px 28px 28px}
 .innovation-card h4{font-size:1.25rem;font-weight:500;line-height:1.2;color:#fff;margin:0 0 12px}
 .innovation-card p{font-size:.95rem;line-height:1.6;color:rgba(234,246,255,.84);margin:0}
