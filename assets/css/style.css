@@ -1666,6 +1666,7 @@ body.has-webgl .marine-life{display:none}
 }
 /* Same geometry as the client's demo: 1280px container, 256px tall cards. */
 .leaf-film .container{max-width:1280px}
+.leaf-film .leaf-cards{gap:24px}
 .leaf-film .leaf-card{aspect-ratio:auto;height:256px}
 .leaf-film-head{max-width:780px;margin-bottom:40px}
 .leaf-film-logo{width:64px;height:auto;margin-bottom:18px;filter:drop-shadow(0 6px 18px rgba(0,0,0,.45))}
