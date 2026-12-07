@@ -235,7 +235,7 @@ $leaf_page = oan_page_url('leaf-rocks');
      LEAF IMPACT STORYTELLING: students using film
      ============================================ -->
 <section id="leaf-films" class="section leaf-film" aria-label="LEAF Impact Storytelling">
-    <div class="leaf-film-bg" style="background-image:url('<?php echo esc_url($img); ?>/oan-media-15.jpg');" aria-hidden="true"></div>
+    <div class="leaf-film-bg" style="background-image:url('<?php echo esc_url($img); ?>/leaf-film/film-background.webp');" aria-hidden="true"></div>
     <div class="container">
         <div class="leaf-film-head reveal">
             <img class="leaf-film-logo" src="<?php echo esc_url($img); ?>/programs/leaf-logo.webp" alt="L.E.A.F.: Leaders of Environmental Action Films" loading="lazy" width="64" height="63"/>

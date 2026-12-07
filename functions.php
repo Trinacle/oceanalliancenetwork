@@ -915,27 +915,27 @@ function oan_events() {
  * 'text', 'img', 'pos' (where the photo sits in the tile) and 'href'.
  */
 function oan_leaf_references() {
-    $img = get_template_directory_uri() . '/assets/img';
+    $img = get_template_directory_uri() . '/assets/img/leaf-film';
     return array(
         array(
             'title' => 'Past LEAF Winners',
             'text'  => 'Students recognized for their films, art, and storytelling at LEAF challenges and celebrations.',
-            'img'   => $img . '/gallery/student-certificates.webp',
-            'pos'   => '50% 30%',
+            'img'   => $img . '/film-1.webp',
+            'pos'   => '50% 50%',
             'href'  => oan_anchor_url('leaf-rocks', 'gallery'),
         ),
         array(
             'title' => 'Celebrity Voices',
             'text'  => 'Watch videos from our strategic advisors.',
-            'img'   => $img . '/reels/chokachi-voice.webp',
-            'pos'   => '50% 0%',
+            'img'   => $img . '/film-2.webp',
+            'pos'   => '50% 50%',
             'href'  => oan_anchor_url('about', 'advisor-reels'),
         ),
         array(
             'title' => 'LEAF Projects',
             'text'  => 'Original student commercials and documentary work from the LEAF filmmaking program.',
-            'img'   => $img . '/oan-media-10.jpg',
-            'pos'   => '50% 35%',
+            'img'   => $img . '/film-3.webp',
+            'pos'   => '50% 50%',
             'href'  => oan_anchor_url('media', 'students'),
         ),
     );

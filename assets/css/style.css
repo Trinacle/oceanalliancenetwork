@@ -1664,6 +1664,9 @@ body.has-webgl .marine-life{display:none}
   content:"";position:absolute;left:0;right:0;top:0;height:3px;
   background:linear-gradient(90deg,var(--accent) 0%,var(--accent-2) 50%,var(--coral) 100%);
 }
+/* Same geometry as the client's demo: 1280px container, 256px tall cards. */
+.leaf-film .container{max-width:1280px}
+.leaf-film .leaf-card{aspect-ratio:auto;height:256px}
 .leaf-film-head{max-width:780px;margin-bottom:40px}
 .leaf-film-logo{width:64px;height:auto;margin-bottom:18px;filter:drop-shadow(0 6px 18px rgba(0,0,0,.45))}
 .leaf-film .eyebrow{color:var(--accent)}
