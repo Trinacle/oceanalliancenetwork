@@ -62,6 +62,12 @@
 .page-hero--compact{
   min-height:auto;padding:calc(var(--header-h) + 40px) 32px 20px;
 }
+/* Soft scrim, so the eyebrow and the headline read on the bright ocean backdrop. */
+.page-hero--compact::before{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(2,14,28,.38) 0%,rgba(2,14,28,.52) 100%);
+}
+.page-hero--compact .eyebrow{color:#fff}
 
 /* ---------- INFO CARD (fiscal sponsor) ---------- */
 .info-card{
