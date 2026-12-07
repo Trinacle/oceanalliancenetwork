@@ -87,7 +87,10 @@
 .info-card-seal{display:flex;justify-content:center}
 .info-card-seal svg{width:180px;height:180px;animation:rotate-slow 40s linear infinite}
 @keyframes rotate-slow{to{transform:rotate(360deg)}}
-@media(max-width:800px){.info-card{grid-template-columns:1fr;padding:32px}.info-card-seal svg{width:140px}}
+@media(max-width:800px){.info-card{grid-template-columns:minmax(0,1fr);padding:32px}.info-card-seal svg{width:140px}}
+/* three tiles side by side need about 400px of card width. Below that they
+   stack, so the card never grows wider than the phone screen. */
+@media(max-width:560px){.tax-grid{grid-template-columns:minmax(0,1fr)}}
 
 /* ---------- PEOPLE GRIDS ---------- */
 .people-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
@@ -314,8 +317,14 @@
 .aside-note{font-size:13px;color:var(--ink-soft)}
 .aside-note a{color:var(--accent)}
 @media(max-width:800px){
-  .donate-card{grid-template-columns:1fr}
+  .donate-card{grid-template-columns:minmax(0,1fr)}
   .donate-form,.donate-aside{padding:32px}
+}
+/* three amount buttons side by side do not fit a phone, so they go to two
+   columns with a smaller label. The card then stays inside the screen. */
+@media(max-width:480px){
+  .amount-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .amount-btn{padding:14px 8px;font-size:1.15rem}
 }
 
 /* ---------- CONTACT PAGE ---------- */
