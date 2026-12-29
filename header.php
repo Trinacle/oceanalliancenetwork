@@ -189,6 +189,7 @@ $oan_bundle = $oan_dir . '/assets/js/ocean/ocean.bundle.min.js';
                                         <ul>
                                             <li><a href="<?php echo esc_url(oan_anchor_url('media', 'students')); ?>">Student Video Commercials</a></li>
                                             <li><a href="<?php echo esc_url(oan_page_url('leaf-rocks')); ?>">LEAF Rocks Challenge</a></li>
+                                            <li><a href="<?php echo esc_url(oan_anchor_url('media', 'past-initiatives')); ?>">Past Student &amp; Community Initiatives</a></li>
                                         </ul>
                                     </div>
                                 </div>
@@ -269,6 +270,7 @@ $oan_bundle = $oan_dir . '/assets/js/ocean/ocean.bundle.min.js';
             <summary>Media</summary>
             <a href="<?php echo esc_url(oan_anchor_url('media', 'students')); ?>">Student Video Commercials</a>
             <a href="<?php echo esc_url(oan_anchor_url('media', 'local-legends')); ?>">Local Legends</a>
+            <a href="<?php echo esc_url(oan_anchor_url('media', 'past-initiatives')); ?>">Past Student &amp; Community Initiatives</a>
         </details>
         <details <?php oan_open('community'); ?>>
             <summary>Community</summary>

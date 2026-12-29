@@ -4,7 +4,7 @@
  * the sections from the client's demo (2026-12-04), in her order.
  * Order: hero, promo videos, Our Mission with the pillars and the
  * innovation banner, Current initiatives (Road Map to 2028), Our
- * Priorities, OAN Signature Events, Upcoming community events, the join
+ * Priorities, Upcoming Community Events with the signature programs, the join
  * block, Our Partners, Our Team, Our Advisors, the donate block. The
  * footer follows. Voices of Supporters and LEAF Impact Storytelling now
  * live on the LEAF Rocks page.
@@ -21,24 +21,45 @@ $leaf_page = oan_page_url('leaf-rocks');
 ?>
 
 <!-- ============================================
-     HERO: the contest is the first thing people see
+     HERO: the ocean video, and the student contest
      ============================================ -->
 <section id="hero">
-    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-bg" aria-hidden="true">
+        <div class="hero-yt-wrapper">
+            <iframe src="https://www.youtube-nocookie.com/embed/tADnCEpbPI8?autoplay=1&mute=1&start=3233&loop=1&playlist=tADnCEpbPI8&controls=0&showinfo=0&modestbranding=1&rel=0&iv_load_policy=3&playsinline=1&disablekb=1" title="" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+        </div>
+        <div class="hero-yt-blocker"></div>
+    </div>
 
     <div class="hero-content reveal">
-        <span class="eyebrow">Ocean Alliance Network</span>
-        <h1 class="hero-title">Our Oceans. Our Planet.<br/><em>Our Future!</em></h1>
-        <p class="hero-sub">Ocean Alliance Network unites leaders to build sustainable communities, protect waterways and oceans, and empower future leaders.</p>
-        <div class="hero-cta">
-            <a href="<?php echo esc_url(oan_link('donate_general')); ?>" target="_blank" rel="noopener" class="btn btn--primary">Donate Today!</a>
-            <a href="<?php echo esc_url($leaf_page); ?>" class="hero-enter">
-                <img src="<?php echo esc_url($img); ?>/programs/i-sea-oceans-poster.webp" alt="" width="96" height="124"/>
-                <span class="hero-enter-kicker">Students &ndash; Enter to Win!</span>
-                <span class="hero-enter-name">I SEA Oceans</span>
-            </a>
-            <a href="<?php echo esc_url(oan_page_url('sponsors')); ?>" class="btn btn--ghost">Become a Brand Sponsor</a>
+        <div class="hero-copy">
+            <span class="eyebrow">Ocean Alliance Network</span>
+            <h1 class="hero-title">Our Oceans. Our Planet.<br/><em>Our Future!</em></h1>
+            <p class="hero-sub">Ocean Alliance Network unites leaders to build sustainable communities, protect waterways and oceans, and empower future leaders.</p>
+            <div class="hero-cta">
+                <a href="<?php echo esc_url(oan_link('donate_general')); ?>" target="_blank" rel="noopener" class="btn btn--primary">Donate Today!</a>
+                <a href="<?php echo esc_url(oan_page_url('sponsors')); ?>" class="btn btn--ghost">Become a Brand Sponsor</a>
+            </div>
         </div>
+
+        <aside class="hero-contest" aria-label="I-SEA Oceans student contest">
+            <img class="hero-contest-poster" src="<?php echo esc_url($img); ?>/programs/i-sea-oceans-poster.webp" alt="I-SEA Oceans! Student Contest postcard. Make Waves. Win Big." width="1103" height="1426"/>
+            <div class="hero-contest-body">
+                <span class="eyebrow">LEAF Rocks &middot; Student Contest</span>
+                <h2 class="hero-contest-title">I-SEA Oceans!</h2>
+                <p class="hero-contest-tag">Make Waves. Win Big.</p>
+                <p class="hero-contest-text">Create a fun 15 to 30 second video inspired by surf culture, ocean protection and why the ocean matters to you.</p>
+                <ul class="hero-contest-points">
+                    <li>Post it on your own Instagram or TikTok</li>
+                    <li>For students of any age</li>
+                    <li>Win I-SEA sunglasses, YETI prizes and recognition</li>
+                </ul>
+                <div class="hero-contest-cta">
+                    <a href="<?php echo esc_url($challenge); ?>" class="btn btn--primary">Students &ndash; Enter to Win!</a>
+                    <a href="<?php echo esc_url($leaf_page); ?>#how-to-enter" class="btn btn--ghost">How to enter</a>
+                </div>
+            </div>
+        </aside>
     </div>
 
     <a href="#mission" class="scroll-cue" aria-label="<?php esc_attr_e('Scroll down', 'ocean-alliance'); ?>">
@@ -226,10 +247,7 @@ $leaf_page = oan_page_url('leaf-rocks');
     </div>
 </section>
 
-<!-- OAN SIGNATURE EVENTS: the luaus and the VIP gatherings -->
-<?php get_template_part('template-parts/signature-events'); ?>
-
-<!-- Upcoming community events -->
+<!-- Upcoming community events, with the luaus and the VIP gatherings -->
 <?php get_template_part('template-parts/events'); ?>
 
 <!-- ============================================

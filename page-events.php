@@ -21,11 +21,8 @@ $uri = get_template_directory_uri();
     </div>
 </section>
 
-<!-- UPCOMING COMMUNITY EVENTS -->
+<!-- UPCOMING COMMUNITY EVENTS, with the two signature programs -->
 <?php get_template_part('template-parts/events'); ?>
-
-<!-- OAN SIGNATURE EVENTS -->
-<?php get_template_part('template-parts/signature-events'); ?>
 
 <!-- SPONSOR AN EVENT -->
 <section id="sponsor-an-event" class="section sec-photo depth-twilight" style="background-image:url('<?php echo esc_url($uri); ?>/assets/img/events/luau-02-tile.webp');">

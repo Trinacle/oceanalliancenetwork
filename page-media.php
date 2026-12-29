@@ -118,6 +118,73 @@ $uri = get_template_directory_uri();
     </div>
 </section>
 
+<!-- PAST STUDENT & COMMUNITY INITIATIVES -->
+<section id="past-initiatives" class="section white-section">
+    <div class="container">
+        <div class="section-head center reveal">
+            <span class="eyebrow">Our history</span>
+            <h2 class="section-title">Past Student &amp; Community Initiatives</h2>
+            <p class="lead">Explore moments from OAN&rsquo;s work and LEAF&rsquo;s history of student storytelling, from creative challenges and industry experiences to cultural celebrations and community gatherings.</p>
+        </div>
+
+        <?php
+        // Four caption groups from the approved doc. Photos open in the lightbox.
+        $img = $uri . '/assets/img';
+        $groups = array(
+            array(
+                'title' => 'Student Voices',
+                'text'  => 'Young filmmakers, artists, and storytellers sharing their work.',
+                'photos' => array(
+                    array($img . '/gallery/student-certificates.webp', 'Students holding certificates'),
+                    array($img . '/oan-media-9.jpg',                  'Students at an OAN event'),
+                    array($img . '/oan-media-7.jpg',                  'Student interview at an OAN event'),
+                ),
+            ),
+            array(
+                'title' => 'Learning Through Experience',
+                'text'  => 'Mentorship, interviews, and opportunities to build creative skills.',
+                'photos' => array(
+                    array($img . '/gallery/roth-conference-2025.webp', 'Roth Capital Conference 2025'),
+                    array($img . '/oan-media-15.jpg',                 'Camera crew filming at a skate ramp'),
+                    array($img . '/oan-media-10.jpg',                 'Interview on the coast'),
+                ),
+            ),
+            array(
+                'title' => 'Culture &amp; Community',
+                'text'  => 'Indigenous leadership, cultural celebrations, and collaboration.',
+                'photos' => array(
+                    array($img . '/gallery/adopt-a-class-award.webp', 'Adopt-A-Class presentation'),
+                    array($img . '/gallery/awards-on-stage.webp',     'Awards on stage'),
+                    array($img . '/oan-media-4.jpg',                  'Award presentation at an OAN event'),
+                ),
+            ),
+            array(
+                'title' => 'Local Legends',
+                'text'  => 'Honoring people who inspire conservation and community impact.',
+                'photos' => array(
+                    array($img . '/oan-media-13.jpg',                 'Audience at an OAN event'),
+                    array($img . '/oan-media-14.jpg',                 'Award presentation at an OAN event'),
+                    array($img . '/oan-media-3.jpg',                  'Interview on stage at an OAN event'),
+                ),
+            ),
+        );
+        ?>
+        <div class="gallery-groups">
+            <?php foreach ($groups as $group) { ?>
+                <div class="gallery-group reveal">
+                    <h3><?php echo $group['title']; // one title carries a pre-escaped &amp; ?></h3>
+                    <p><?php echo esc_html($group['text']); ?></p>
+                    <?php foreach ($group['photos'] as $photo) { ?>
+                        <button class="event-gallery-item" type="button" data-full="<?php echo esc_url($photo[0]); ?>" aria-label="<?php echo esc_attr($photo[1]); ?> (opens larger)">
+                            <img src="<?php echo esc_url($photo[0]); ?>" alt="<?php echo esc_attr($photo[1]); ?>" loading="lazy"/>
+                        </button>
+                    <?php } ?>
+                </div>
+            <?php } ?>
+        </div>
+    </div>
+</section>
+
 <section class="section depth-abyss">
     <div class="container narrow center">
         <div class="reveal">

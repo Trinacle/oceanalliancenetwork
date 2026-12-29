@@ -453,21 +453,24 @@ ul{margin:0;padding:0;list-style:none}
   background:linear-gradient(180deg,rgba(2,14,28,.24) 0%,rgba(2,14,28,.42) 45%,rgba(2,14,28,.62) 100%);
   pointer-events:none;
 }
-.hero-content{position:relative;z-index:3;max-width:900px}
+.hero-content{
+  position:relative;z-index:3;width:100%;max-width:1240px;margin:0 auto;
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,620px);gap:56px;align-items:center;
+  text-align:left;
+}
 .hero-content .eyebrow,
 .hero-content .hero-title,
 .hero-content .hero-sub,
 .hero-content .hero-cta{
   text-shadow:0 2px 24px rgba(0,0,0,.5);
 }
-
-.hero-content{position:relative;z-index:2;max-width:900px}
 .hero-title{
-  font-size:clamp(2.6rem,7vw,5.6rem);
-  line-height:1.02;letter-spacing:-.025em;margin:18px 0 24px;
+  font-size:clamp(2.4rem,4.6vw,4.2rem);
+  line-height:1.04;letter-spacing:-.025em;margin:16px 0 22px;
 }
-.hero-sub{font-size:clamp(1.1rem,1.8vw,1.35rem);color:var(--ink-soft);max-width:54ch;margin:0 auto 36px}
+.hero-sub{font-size:clamp(1.05rem,1.6vw,1.25rem);color:var(--ink-soft);max-width:52ch;margin:0 0 32px}
 .hero-cta{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.hero-copy .hero-cta{justify-content:flex-start}
 
 .scroll-cue{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);
   display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--ink-faint)}
@@ -1451,22 +1454,34 @@ body.has-webgl .marine-life{display:none}
    2026-12-04: homepage sections from the client's layout demo
    ============================================================ */
 
-/* HERO: the contest tile stands beside the buttons */
+/* HERO: the contest panel, the thing the hero is here to explain */
 .hero-cta{align-items:center}
-.hero-enter{
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
-  width:240px;min-height:240px;padding:18px 16px;border-radius:22px;
-  background:linear-gradient(160deg,#0d3a5c 0%,#0a7bb0 100%);color:#fff;text-shadow:none;
-  border:1px solid rgba(255,255,255,.4);box-shadow:0 18px 44px rgba(2,14,28,.45);
-  transition:transform .4s var(--ease-out),box-shadow .4s;
+.hero-contest{
+  display:grid;grid-template-columns:240px minmax(0,1fr);gap:28px;align-items:center;
+  padding:28px;border-radius:24px;
+  background:rgba(6,26,44,.74);border:1px solid rgba(255,255,255,.2);
+  backdrop-filter:blur(10px);box-shadow:0 24px 60px rgba(2,14,28,.45);
 }
-.hero-enter:hover{transform:translateY(-4px) scale(1.03);box-shadow:0 26px 60px rgba(2,14,28,.55)}
-.hero-enter img{width:132px;height:auto;border-radius:8px;box-shadow:0 6px 16px rgba(2,14,28,.35)}
-.hero-enter-kicker{
-  font-family:var(--sans);font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
-  color:var(--accent);line-height:1.25;
+.hero-contest-poster{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 12px 30px rgba(2,14,28,.5)}
+.hero-contest .eyebrow{color:var(--accent);margin-bottom:6px;text-shadow:none}
+.hero-contest-title{font-family:var(--serif);font-size:clamp(1.9rem,2.6vw,2.4rem);line-height:1.05;color:#fff;margin:0 0 6px}
+.hero-contest-tag{font-family:var(--serif);font-style:italic;font-weight:600;font-size:1.15rem;color:var(--accent-2);margin:0 0 12px}
+.hero-contest-text{font-size:15px;line-height:1.6;color:rgba(234,246,255,.9);margin:0 0 14px}
+.hero-contest-points{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:8px}
+.hero-contest-points li{position:relative;padding-left:22px;font-size:14px;line-height:1.45;color:rgba(234,246,255,.86)}
+.hero-contest-points li::before{content:"";position:absolute;left:0;top:6px;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.hero-contest-cta{display:flex;flex-wrap:wrap;gap:10px}
+.hero-contest-cta .btn{font-size:14px;padding:12px 18px}
+@media(max-width:1040px){
+  .hero-content{grid-template-columns:1fr;gap:36px;text-align:center}
+  .hero-sub{margin-left:auto;margin-right:auto}
+  .hero-copy .hero-cta{justify-content:center}
 }
-.hero-enter-name{font-family:var(--sans);font-size:16px;font-weight:700;color:#fff;line-height:1.2}
+@media(max-width:560px){
+  .hero-contest{grid-template-columns:1fr;justify-items:center;text-align:center;padding:24px 20px}
+  .hero-contest-poster{max-width:220px}
+  .hero-contest-cta{justify-content:center}
+}
 
 /* ---------- PILLARS (Mission): one box per pillar ---------- */
 .pillar-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
@@ -1609,6 +1624,7 @@ body.has-webgl .marine-life{display:none}
   filter:drop-shadow(0 12px 28px rgba(0,0,0,.6));
 }
 .event-block + .event-block{margin-top:72px;padding-top:72px;border-top:1px solid var(--sand-deep)}
+.event-cards + .luau-banner{margin-top:72px}
 .event-block .section-head{margin-bottom:32px}
 .event-title{font-size:clamp(1.6rem,3vw,2.3rem);color:var(--sand-ink);margin:0 0 14px}
 .event-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
@@ -1828,7 +1844,6 @@ body.has-webgl .marine-life{display:none}
   .share-card{grid-template-columns:1fr;gap:28px;padding:32px 24px}
 }
 
-/* hero with the contest tile: the title on one line, room above the scroll cue */
-.hero-content{max-width:1140px}
+/* room above the scroll cue */
 #hero{padding-bottom:130px}
 #mission{padding-bottom:0}

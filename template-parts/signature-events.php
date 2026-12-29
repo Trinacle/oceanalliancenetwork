@@ -1,8 +1,9 @@
 <?php
 /**
- * OAN Signature Events: the Local Legends Luaus and the VIP Tide to Table
- * gatherings, each with its photo gallery. Used on the homepage and on the
- * Events page. Photos and captions come from oan_event_photos().
+ * The two OAN signature event programs: the Local Legends Luaus and the
+ * VIP Tide to Table gatherings, each with its photo gallery. It sits
+ * inside the Upcoming Community Events section, so it carries no section
+ * wrapper of its own. Photos and captions come from oan_event_photos().
  *
  * @package OceanAlliance
  */
@@ -12,14 +13,6 @@ if (!defined('ABSPATH')) exit;
 $oan_img = get_template_directory_uri() . '/assets/img';
 $oan_photos = oan_event_photos();
 ?>
-<section id="signature-events" class="section white-section">
-    <div class="container">
-        <div class="section-head center reveal">
-            <span class="eyebrow">OAN Signature Events</span>
-            <h2 class="section-title">Local Legends Luaus &amp; VIP Curated Stakeholder Events</h2>
-            <p class="lead">Where ocean champions gather: beachside celebrations honoring local heroes, and intimate VIP evenings connecting the leaders shaping ocean policy and conservation.</p>
-        </div>
-
         <div class="luau-banner reveal">
             <img class="luau-banner-bg" src="<?php echo esc_url($oan_photos['luau'][1]['tile']); ?>" alt="" aria-hidden="true" width="800" height="450"/>
             <img class="luau-banner-logo" src="<?php echo esc_url($oan_img); ?>/programs/local-legends-luau-logo.webp" alt="Local Legends Luau" width="700" height="700"/>
@@ -54,5 +47,3 @@ $oan_photos = oan_event_photos();
                 <?php } ?>
             </div>
         </div>
-    </div>
-</section>
