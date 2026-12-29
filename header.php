@@ -181,7 +181,6 @@ $oan_bundle = $oan_dir . '/assets/js/ocean/ocean.bundle.min.js';
                                     <div class="mega-col">
                                         <h5>Original series</h5>
                                         <ul>
-                                            <li><a href="<?php echo esc_url(oan_anchor_url('media', 'wavemaker')); ?>">Wave Maker</a></li>
                                             <li><a href="<?php echo esc_url(oan_anchor_url('media', 'local-legends')); ?>">Local Legends</a></li>
                                         </ul>
                                     </div>
@@ -190,7 +189,6 @@ $oan_bundle = $oan_dir . '/assets/js/ocean/ocean.bundle.min.js';
                                         <ul>
                                             <li><a href="<?php echo esc_url(oan_anchor_url('media', 'students')); ?>">Student Video Commercials</a></li>
                                             <li><a href="<?php echo esc_url(oan_page_url('leaf-rocks')); ?>">LEAF Rocks Challenge</a></li>
-                                            <li><a href="<?php echo esc_url(oan_anchor_url('media', 'conferences')); ?>">Conferences &amp; Summits</a></li>
                                         </ul>
                                     </div>
                                 </div>
@@ -270,9 +268,7 @@ $oan_bundle = $oan_dir . '/assets/js/ocean/ocean.bundle.min.js';
         <details <?php oan_open('media'); ?>>
             <summary>Media</summary>
             <a href="<?php echo esc_url(oan_anchor_url('media', 'students')); ?>">Student Video Commercials</a>
-            <a href="<?php echo esc_url(oan_anchor_url('media', 'wavemaker')); ?>">Wave Maker</a>
             <a href="<?php echo esc_url(oan_anchor_url('media', 'local-legends')); ?>">Local Legends</a>
-            <a href="<?php echo esc_url(oan_anchor_url('media', 'conferences')); ?>">Conferences &amp; Summits</a>
         </details>
         <details <?php oan_open('community'); ?>>
             <summary>Community</summary>

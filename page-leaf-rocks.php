@@ -158,6 +158,43 @@ $photos = array(
     </div>
 </section>
 
+<!-- ============================================
+     LEAF IMPACT STORYTELLING: students using film
+     ============================================ -->
+<section id="leaf-films" class="section leaf-film" aria-label="LEAF Impact Storytelling">
+    <div class="leaf-film-bg" style="background-image:url('<?php echo esc_url($img); ?>/leaf-film/film-background.webp');" aria-hidden="true"></div>
+    <div class="container">
+        <div class="leaf-film-head reveal">
+            <img class="leaf-film-logo" src="<?php echo esc_url($img); ?>/programs/leaf-logo.webp" alt="L.E.A.F.: Leaders of Environmental Action Films" loading="lazy" width="64" height="63"/>
+            <span class="eyebrow">LEAF Impact Storytelling</span>
+            <h2 class="section-title">Students using film to bring awareness</h2>
+            <p class="lead">Leaders of Environmental Action Films (LEAF) empowers young people to inspire environmental action through film, art, music, fashion, sports, and technology.</p>
+        </div>
+        <div class="leaf-film-cta reveal">
+            <a class="leaf-film-btn" href="https://youtu.be/lt-kQPcQzS0" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                What is LEAF &amp; Past Winners
+            </a>
+        </div>
+        <div class="leaf-cards">
+            <?php foreach (oan_leaf_references() as $tile) { ?>
+                <a class="leaf-card reveal" href="<?php echo esc_url($tile['href']); ?>" style="--pos:<?php echo esc_attr($tile['pos']); ?>">
+                    <img src="<?php echo esc_url($tile['img']); ?>" alt="" loading="lazy" width="800" height="533"/>
+                    <span class="leaf-card-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+                    <span class="leaf-card-body">
+                        <span class="leaf-card-tag"><?php echo esc_html($tile['title']); ?></span>
+                        <span class="leaf-card-title"><?php echo esc_html($tile['title']); ?></span>
+                        <span class="leaf-card-text"><?php echo esc_html($tile['text']); ?></span>
+                    </span>
+                </a>
+            <?php } ?>
+        </div>
+    </div>
+</section>
+
+<!-- LEAF VOICES OF SUPPORTERS -->
+<?php get_template_part('template-parts/testimonials'); ?>
+
 <!-- GALLERY: moments from OAN's work. Photos open in the lightbox. -->
 <section id="gallery" class="section white-section">
     <div class="container">

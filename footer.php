@@ -79,9 +79,7 @@
             <div class="footer-col">
                 <h6>Watch</h6>
                 <a href="<?php echo esc_url(oan_anchor_url('media', 'local-legends')); ?>">Local Legends</a>
-                <a href="<?php echo esc_url(oan_anchor_url('media', 'wavemaker')); ?>">Wave Maker</a>
                 <a href="<?php echo esc_url(oan_anchor_url('media', 'students')); ?>">Student Films</a>
-                <a href="<?php echo esc_url(oan_anchor_url('media', 'conferences')); ?>">Conferences</a>
             </div>
         </div>
 

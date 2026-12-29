@@ -17,7 +17,7 @@ $video = oan_supporter_video();
 <section id="supporters" class="section white-section" aria-label="Voices of supporters">
     <div class="container">
         <div class="section-head center reveal">
-            <span class="eyebrow">Voices of Supporters</span>
+            <span class="eyebrow">LEAF Voices of Supporters</span>
             <h2 class="section-title">Hear from the people making it happen</h2>
             <p class="lead">Leaders, educators, students, and community champions share why they believe in the Ocean Alliance Network mission.</p>
         </div>

@@ -89,25 +89,6 @@ $uri = get_template_directory_uri();
     </div>
 </section>
 
-<!-- WAVE MAKER -->
-<section id="wavemaker" class="section depth-twilight">
-    <div class="container wide">
-        <div class="film-card reveal">
-            <div class="film-body" style="order:1">
-                <span class="eyebrow">Original Series</span>
-                <h2 class="section-title">Wave Maker</h2>
-                <p>The flagship series that started it all. Wave Maker follows the people and projects making real waves in ocean conservation, from coral restoration labs to deep-sea research vessels.</p>
-                <a href="#" class="btn btn--ghost">Watch the series →</a>
-            </div>
-            <div class="film-media" style="order:2">
-                <img src="<?php echo esc_url($uri); ?>/assets/img/oan-media-7.jpg" alt="Wave Maker: OAN crew on the water" loading="lazy"/>
-                <button class="film-play" aria-label="Play film"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button>
-                <div class="film-shimmer"></div>
-            </div>
-        </div>
-    </div>
-</section>
-
 <!-- LOCAL LEGENDS -->
 <section id="local-legends" class="section depth-twilight">
     <div class="container">
@@ -133,59 +114,6 @@ $uri = get_template_directory_uri();
                 <div class="legend-img"><img src="<?php echo esc_url($uri); ?>/assets/img/oan-media-14.jpg" alt="Local Legend portrait" loading="lazy"/></div>
                 <h3>The Captain</h3><p>Vessel captain &amp; ocean steward</p>
             </article>
-        </div>
-    </div>
-</section>
-
-<!-- CONFERENCES -->
-<section id="conferences" class="section white-section">
-    <div class="container">
-        <div class="section-head reveal">
-            <span class="eyebrow">Convenings</span>
-            <h2 class="section-title">Conferences &amp; Summits</h2>
-            <p class="lead">Bringing scientists, policymakers, and storytellers together to align on the future of ocean protection.</p>
-        </div>
-
-        <div class="conf-banner reveal">
-            <img src="<?php echo esc_url($uri); ?>/assets/img/oan-media-9.jpg" alt="Local Legends Live: OAN summit event" loading="lazy"/>
-            <div class="conf-banner-overlay">
-                <span class="video-cat">Recap</span>
-                <h3>Local Legends Live</h3>
-                <p>A flagship OAN convening that brings together advisors, ambassadors, filmmakers, and partners.</p>
-            </div>
-        </div>
-
-        <div class="conf-list">
-            <article class="conf-card reveal">
-                <div class="conf-date"><span class="conf-year">2026</span><span class="conf-month">SPRING</span></div>
-                <div class="conf-body"><span class="video-cat">Annual Summit</span><h3>Ocean Alliance Summit</h3><p>Our flagship convening of advisors, ambassadors, and partners. Keynotes, working groups, and a coastal cleanup.</p></div>
-                <a href="<?php echo esc_url(oan_anchor_url('community', 'events')); ?>" class="conf-link">Highlights →</a>
-            </article>
-            <article class="conf-card reveal">
-                <div class="conf-date"><span class="conf-year">2025</span><span class="conf-month">FALL</span></div>
-                <div class="conf-body"><span class="video-cat">Conference</span><h3>Blue Economy Forum</h3><p>Bridging conservation and commerce in the maritime sector.</p></div>
-                <a href="<?php echo esc_url(oan_anchor_url('community', 'events')); ?>" class="conf-link">Recap →</a>
-            </article>
-            <article class="conf-card reveal">
-                <div class="conf-date"><span class="conf-year">2025</span><span class="conf-month">SUMMER</span></div>
-                <div class="conf-body"><span class="video-cat">Summit</span><h3>Storytellers Convening</h3><p>A gathering of the Media Division's filmmakers and creators.</p></div>
-                <a href="<?php echo esc_url(oan_anchor_url('community', 'events')); ?>" class="conf-link">Recap →</a>
-            </article>
-        </div>
-
-        <!-- Conference photo gallery: real event photos, each opens in the lightbox -->
-        <div class="section-head reveal" style="margin-top:72px;margin-bottom:32px">
-            <h3 style="font-size:1.4rem;color:var(--sand-ink)">Summit &amp; Conference Gallery</h3>
-        </div>
-        <div class="event-gallery-grid">
-            <?php
-            // Event photos from the OAN media library.
-            $event_photos = array('oan-media-2.jpg', 'oan-media-3.jpg', 'oan-media-5.jpg', 'oan-media-6.jpg', 'oan-media-7.jpg', 'oan-media-10.jpg', 'oan-media-11.jpg', 'oan-media-8.jpg');
-            foreach ($event_photos as $event_photo) { ?>
-                <button class="event-gallery-item" type="button" data-full="<?php echo esc_url($uri . '/assets/img/' . $event_photo); ?>" data-caption="OAN event" aria-label="OAN event photo (opens larger)">
-                    <img src="<?php echo esc_url($uri . '/assets/img/' . $event_photo); ?>" alt="OAN event" loading="lazy"/>
-                </button>
-            <?php } ?>
         </div>
     </div>
 </section>
