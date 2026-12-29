@@ -1539,7 +1539,7 @@ body.has-webgl .marine-life{display:none}
 .initiative-card-media--videos{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:32px}
 .event-video{margin:0;width:100%}
 .event-video-frame{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#04121f;box-shadow:0 10px 26px rgba(10,42,72,.18)}
-.event-video--tall{width:auto;max-width:240px}
+.event-video--tall{width:240px;max-width:100%}
 .event-video--tall .event-video-frame{aspect-ratio:9/16}
 .event-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .event-video figcaption{margin-top:8px;font-size:13px;line-height:1.4;color:var(--sand-ink-soft);text-align:center}
