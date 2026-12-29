@@ -684,19 +684,19 @@ function oan_promo_videos() {
 function oan_pillars() {
     return array(
         array(
-            'num'     => '01',
+            'num'     => '1',
             'name'    => 'Sustainable Development',
             'tagline' => 'Connecting leaders, innovation, and resources to protect our planet.',
             'text'    => 'We build strategic partnerships that advance sustainable solutions, support conservation and research, protect waterways and oceans, and promote economic growth aligned with the United Nations Sustainable Development Goals.',
         ),
         array(
-            'num'     => '02',
+            'num'     => '2',
             'name'    => 'Career Pathways',
             'tagline' => 'Empowering the next generation to become storytellers, changemakers, and catalysts for impact.',
             'text'    => 'Through hands-on educational programs, student storytelling challenges, and mentorship, we connect young people with educators, expert researchers, and industry leaders. We provide a platform for students to find their voice, share what they learn, inspire positive change, and gain recognition for their creativity and achievements, opening doors to new opportunities and future career pathways.',
         ),
         array(
-            'num'     => '03',
+            'num'     => '3',
             'name'    => 'Community Impact',
             'tagline' => 'Uniting people and partnerships to create lasting change.',
             'text'    => 'We bring together business, nonprofit, Indigenous, education, and community leaders to honor cultures, strengthen communities, support local initiatives, and inspire collective action through education, storytelling, and meaningful engagement.',

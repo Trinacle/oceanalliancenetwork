@@ -4,10 +4,10 @@
  * the sections from the client's demo (2026-12-04), in her order.
  * Order: hero, promo videos, Our Mission with the pillars and the
  * innovation banner, Current initiatives (Road Map to 2028), Our
- * Priorities, Honor the Wisdom, OAN Signature Events, Voices of
- * Supporters, LEAF Impact Storytelling, Upcoming community events, Our
- * Work in Action, the join block, Our Partners, Our Team, Our Advisors,
- * the donate block. The footer follows.
+ * Priorities, OAN Signature Events, Upcoming community events, the join
+ * block, Our Partners, Our Team, Our Advisors, the donate block. The
+ * footer follows. Voices of Supporters and LEAF Impact Storytelling now
+ * live on the LEAF Rocks page.
  *
  * @package OceanAlliance
  */
@@ -34,7 +34,7 @@ $leaf_page = oan_page_url('leaf-rocks');
             <a href="<?php echo esc_url(oan_link('donate_general')); ?>" target="_blank" rel="noopener" class="btn btn--primary">Donate Today!</a>
             <a href="<?php echo esc_url($leaf_page); ?>" class="hero-enter">
                 <img src="<?php echo esc_url($img); ?>/programs/i-sea-oceans-poster.webp" alt="" width="96" height="124"/>
-                <span class="hero-enter-kicker">Enter to Win</span>
+                <span class="hero-enter-kicker">Students &ndash; Enter to Win!</span>
                 <span class="hero-enter-name">I SEA Oceans</span>
             </a>
             <a href="<?php echo esc_url(oan_page_url('sponsors')); ?>" class="btn btn--ghost">Become a Brand Sponsor</a>
@@ -117,6 +117,12 @@ $leaf_page = oan_page_url('leaf-rocks');
                 <h3>Adopt a Class: Waterways to Ocean Program</h3>
                 <p class="initiative-tag">Protecting our waterways, ocean, and future generations.</p>
                 <p>Sponsor a classroom and connect students directly to ocean conservation. Your support funds field trips, hands-on equipment, and curriculum that brings the ocean into their education, in partnership with Ocean Alliance Network, the USC Wrigley Institute for Environment and Sustainability, the Juaneño Band of Mission Indians, Acjachemen Nation, and the Metropolitan Water District of Southern California.</p>
+                <figure class="event-video initiative-video">
+                    <div class="event-video-frame">
+                        <iframe src="https://www.youtube-nocookie.com/embed/zz-OF4G3ZlQ?rel=0" title="Nathan Banda, Tribal Chairman, Juaneño Band of Mission Indians, Acjachemen Nation" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <figcaption>Nathan Banda, Tribal Chairman, Juaneño Band of Mission Indians, Acjachemen Nation</figcaption>
+                </figure>
                 <a href="<?php echo esc_url(oan_link('adopt')); ?>" target="_blank" rel="noopener" class="btn btn--primary">Sponsor a Class</a>
             </div>
         </article>
@@ -171,9 +177,17 @@ $leaf_page = oan_page_url('leaf-rocks');
 
         <!-- COMMUNITY EVENTS -->
         <article class="initiative-card reveal">
-            <div class="initiative-card-media initiative-card-media--logos">
-                <img src="<?php echo esc_url($img); ?>/programs/local-legends-luau-logo.webp" alt="Local Legends Luau" loading="lazy" width="700" height="700"/>
-                <img src="<?php echo esc_url($img); ?>/programs/ocean-vibes-luau-logo.webp" alt="Ocean Vibes Luau" loading="lazy" width="700" height="700"/>
+            <div class="initiative-card-media initiative-card-media--videos">
+                <figure class="event-video">
+                    <div class="event-video-frame">
+                        <iframe src="https://www.youtube-nocookie.com/embed/wqF62b0EfiM?rel=0" title="Local Legends" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                </figure>
+                <figure class="event-video event-video--tall">
+                    <div class="event-video-frame">
+                        <iframe src="https://www.youtube-nocookie.com/embed/vGOur62a1_4?rel=0" title="Local Legends" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                </figure>
             </div>
             <div class="initiative-card-body">
                 <span class="eyebrow">Community Events</span>
@@ -212,129 +226,11 @@ $leaf_page = oan_page_url('leaf-rocks');
     </div>
 </section>
 
-<!-- ============================================
-     HONOR THE WISDOM. EMPOWER THE FUTURE.
-     ============================================ -->
-<section id="honor" class="section sec-photo" style="background-image:url('<?php echo esc_url($img); ?>/ocean-turtle.webp');">
-    <div class="container narrow center">
-        <h2 class="section-title reveal">Honor the Wisdom. <em>Empower the Future.</em></h2>
-        <p class="lead reveal">Protecting our land, water, and oceans means honoring the Indigenous ancestors who cared for them for generations, and respecting the knowledge and leadership of Indigenous communities today.</p>
-        <p class="lead reveal">It also means giving young people opportunities to learn, create, and lead.</p>
-        <p class="lead reveal">OAN brings these commitments together through education, cultural storytelling, community partnerships, and experiences that help future leaders understand their connection to the world around them.</p>
-        <a href="<?php echo esc_url(oan_link('leaf')); ?>" target="_blank" rel="noopener" class="btn btn--primary reveal">Help Support Future Leaders</a>
-    </div>
-</section>
-
 <!-- OAN SIGNATURE EVENTS: the luaus and the VIP gatherings -->
 <?php get_template_part('template-parts/signature-events'); ?>
 
-<!-- Quotes from supporters. Hidden until real quotes are added. -->
-<?php get_template_part('template-parts/testimonials'); ?>
-
-<!-- ============================================
-     LEAF IMPACT STORYTELLING: students using film
-     ============================================ -->
-<section id="leaf-films" class="section leaf-film" aria-label="LEAF Impact Storytelling">
-    <div class="leaf-film-bg" style="background-image:url('<?php echo esc_url($img); ?>/leaf-film/film-background.webp');" aria-hidden="true"></div>
-    <div class="container">
-        <div class="leaf-film-head reveal">
-            <img class="leaf-film-logo" src="<?php echo esc_url($img); ?>/programs/leaf-logo.webp" alt="L.E.A.F.: Leaders of Environmental Action Films" loading="lazy" width="64" height="63"/>
-            <span class="eyebrow">LEAF Impact Storytelling</span>
-            <h2 class="section-title">Students using film to bring awareness</h2>
-            <p class="lead">Leaders of Environmental Action Films (LEAF) empowers young people to inspire environmental action through film, art, music, fashion, sports, and technology.</p>
-        </div>
-        <div class="leaf-film-cta reveal">
-            <a class="leaf-film-btn" href="https://youtu.be/lt-kQPcQzS0" target="_blank" rel="noopener">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-                What is LEAF &amp; Past Winners
-            </a>
-        </div>
-        <div class="leaf-cards">
-            <?php foreach (oan_leaf_references() as $tile) { ?>
-                <a class="leaf-card reveal" href="<?php echo esc_url($tile['href']); ?>" style="--pos:<?php echo esc_attr($tile['pos']); ?>">
-                    <img src="<?php echo esc_url($tile['img']); ?>" alt="" loading="lazy" width="800" height="533"/>
-                    <span class="leaf-card-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-                    <span class="leaf-card-body">
-                        <span class="leaf-card-tag"><?php echo esc_html($tile['title']); ?></span>
-                        <span class="leaf-card-title"><?php echo esc_html($tile['title']); ?></span>
-                        <span class="leaf-card-text"><?php echo esc_html($tile['text']); ?></span>
-                    </span>
-                </a>
-            <?php } ?>
-        </div>
-    </div>
-</section>
-
 <!-- Upcoming community events -->
 <?php get_template_part('template-parts/events'); ?>
-
-<!-- ============================================
-     OUR WORK IN ACTION
-     ============================================ -->
-<section id="work-in-action" class="section white-section">
-    <div class="container">
-        <div class="section-head center reveal">
-            <span class="eyebrow">Our work in action</span>
-            <h2 class="section-title">The people. The partnerships. <em>The possibilities.</em></h2>
-            <p class="lead">Explore moments from OAN&rsquo;s work and LEAF&rsquo;s history of student storytelling, from creative challenges and industry experiences to cultural celebrations and community gatherings.</p>
-        </div>
-
-        <?php
-        // Four caption groups from the approved doc. Photos open in the lightbox.
-        $groups = array(
-            array(
-                'title' => 'Student Voices',
-                'text'  => 'Young filmmakers, artists, and storytellers sharing their work.',
-                'photos' => array(
-                    array($img . '/gallery/student-certificates.webp', 'Students holding certificates'),
-                    array($img . '/oan-media-9.jpg',                  'Students at an OAN event'),
-                    array($img . '/oan-media-7.jpg',                  'Student interview at an OAN event'),
-                ),
-            ),
-            array(
-                'title' => 'Learning Through Experience',
-                'text'  => 'Mentorship, interviews, and opportunities to build creative skills.',
-                'photos' => array(
-                    array($img . '/gallery/roth-conference-2025.webp', 'Roth Capital Conference 2025'),
-                    array($img . '/oan-media-15.jpg',                 'Camera crew filming at a skate ramp'),
-                    array($img . '/oan-media-10.jpg',                 'Interview on the coast'),
-                ),
-            ),
-            array(
-                'title' => 'Culture &amp; Community',
-                'text'  => 'Indigenous leadership, cultural celebrations, and collaboration.',
-                'photos' => array(
-                    array($img . '/gallery/adopt-a-class-award.webp', 'Adopt-A-Class presentation'),
-                    array($img . '/gallery/awards-on-stage.webp',     'Awards on stage'),
-                    array($img . '/oan-media-4.jpg',                  'Award presentation at an OAN event'),
-                ),
-            ),
-            array(
-                'title' => 'Local Legends',
-                'text'  => 'Honoring people who inspire conservation and community impact.',
-                'photos' => array(
-                    array($img . '/oan-media-13.jpg',                 'Audience at an OAN event'),
-                    array($img . '/oan-media-14.jpg',                 'Award presentation at an OAN event'),
-                    array($img . '/oan-media-3.jpg',                  'Interview on stage at an OAN event'),
-                ),
-            ),
-        );
-        ?>
-        <div class="gallery-groups">
-            <?php foreach ($groups as $group) { ?>
-                <div class="gallery-group reveal">
-                    <h3><?php echo $group['title']; // one title carries a pre-escaped &amp; ?></h3>
-                    <p><?php echo esc_html($group['text']); ?></p>
-                    <?php foreach ($group['photos'] as $photo) { ?>
-                        <button class="event-gallery-item" type="button" data-full="<?php echo esc_url($photo[0]); ?>" aria-label="<?php echo esc_attr($photo[1]); ?> (opens larger)">
-                            <img src="<?php echo esc_url($photo[0]); ?>" alt="<?php echo esc_attr($photo[1]); ?>" loading="lazy"/>
-                        </button>
-                    <?php } ?>
-                </div>
-            <?php } ?>
-        </div>
-    </div>
-</section>
 
 <!-- ============================================
      READY TO JOIN THE ALLIANCE?
@@ -389,7 +285,6 @@ $leaf_page = oan_page_url('leaf-rocks');
                     <?php } ?>
                     <h3><?php echo esc_html($member['name']); ?></h3>
                     <p class="team-title"><?php echo esc_html($member['title']); ?></p>
-                    <p class="team-bio"><?php echo esc_html($member['bio']); ?></p>
                 </article>
             <?php } ?>
         </div>
@@ -513,7 +408,7 @@ $leaf_page = oan_page_url('leaf-rocks');
                     <a href="<?php echo esc_url(oan_link('leaf')); ?>" target="_blank" rel="noopener" class="btn btn--ghost">Support LEAF</a>
                 </div>
             </article>
-            <article class="glass-card glass-card--light reveal">
+            <article class="glass-card glass-card--light glass-card--sponsor reveal">
                 <h3>Become a Brand Sponsor</h3>
                 <p>Connect your brand with student education, creative challenges, conservation initiatives, or community events. Opportunities include financial sponsorship, in-kind contributions, student prizes, mentorship, and event support.</p>
                 <div class="btn-row btn-row--stack">
