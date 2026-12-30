@@ -1,7 +1,8 @@
 name: Deploy theme to Bluehost
 
 # Auto-deploy on every push to main (skill-standard pipeline).
-# rsync over SSH to the Bluehost staging theme folder.
+# rsync over SSH to the Bluehost staging theme folder, then to the live
+# theme folder, so every push goes live.
 # Gated on the DEPLOY_ENABLED repo variable so you can pause deploys.
 on:
   push:
@@ -68,7 +69,35 @@ jobs:
             -e "ssh" \
             ./ "deploy:${{ secrets.DEPLOY_PATH }}/"
 
+      - name: Resolve the live theme folder
+        id: live
+        # The live folder is the one .cpanel.yml publishes to. It is checked
+        # before anything is written, so a wrong path can never be synced to.
+        run: |
+          home=$(ssh deploy 'printf %s "$HOME"')
+          live="$home/public_html/website_76291747/wp-content/themes/oceanalliancenetwork"
+          echo "path=$live" >> "$GITHUB_OUTPUT"
+          if ssh deploy "test -f '$live/style.css'"; then
+            echo "live theme folder found"
+          else
+            echo "live theme folder not found at $live, stopping before production"
+            exit 1
+          fi
+
+      - name: Rsync theme to the live site
+        run: |
+          rsync -avzc --delete \
+            --exclude='.git/' \
+            --exclude='.github/' \
+            --exclude='.gitignore' \
+            --exclude='.gitattributes' \
+            --exclude='.cpanel.yml' \
+            -e "ssh" \
+            ./ "deploy:${{ steps.live.outputs.path }}/"
+
       - name: Deploy summary
         run: |
           echo "✅ Theme deployed to ${{ secrets.DEPLOY_PATH }}"
+          echo "✅ Theme deployed to ${{ steps.live.outputs.path }}"
           echo "Preview: https://oceanalliancenetwork.org/staging/2135/"
+          echo "Live: https://oceanalliancenetwork.org/"
