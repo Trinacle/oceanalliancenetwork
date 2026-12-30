@@ -454,8 +454,8 @@ ul{margin:0;padding:0;list-style:none}
   pointer-events:none;
 }
 .hero-content{
-  position:relative;z-index:3;width:100%;max-width:1240px;margin:0 auto;
-  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,620px);gap:56px;align-items:center;
+  position:relative;z-index:3;width:100%;max-width:1320px;margin:0 auto;
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,680px);gap:64px;align-items:center;
   text-align:left;
 }
 .hero-content .eyebrow,
@@ -465,12 +465,13 @@ ul{margin:0;padding:0;list-style:none}
   text-shadow:0 2px 24px rgba(0,0,0,.5);
 }
 .hero-title{
-  font-size:clamp(2.4rem,4.6vw,4.2rem);
-  line-height:1.04;letter-spacing:-.025em;margin:16px 0 22px;
+  font-size:clamp(2.4rem,5.2vw,5rem);
+  line-height:1.03;letter-spacing:-.025em;margin:18px 0 26px;
 }
-.hero-sub{font-size:clamp(1.05rem,1.6vw,1.25rem);color:var(--ink-soft);max-width:52ch;margin:0 0 32px}
+.hero-sub{font-size:clamp(1.1rem,1.8vw,1.45rem);line-height:1.55;color:var(--ink-soft);max-width:46ch;margin:0 0 38px}
 .hero-cta{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
 .hero-copy .hero-cta{justify-content:flex-start}
+.hero-copy .btn{font-size:1.05rem;padding:16px 28px}
 
 .scroll-cue{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);
   display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--ink-faint)}
@@ -1465,29 +1466,30 @@ body.has-webgl .marine-life{display:none}
 /* HERO: the contest panel, the thing the hero is here to explain */
 .hero-cta{align-items:center}
 .hero-contest{
-  display:grid;grid-template-columns:240px minmax(0,1fr);gap:28px;align-items:center;
-  padding:28px;border-radius:24px;
+  display:grid;grid-template-columns:300px minmax(0,1fr);gap:32px;align-items:center;
+  padding:36px;border-radius:26px;
   background:rgba(6,26,44,.74);border:1px solid rgba(255,255,255,.2);
   backdrop-filter:blur(10px);box-shadow:0 24px 60px rgba(2,14,28,.45);
 }
 .hero-contest-poster{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 12px 30px rgba(2,14,28,.5)}
 .hero-contest .eyebrow{color:var(--accent);margin-bottom:6px;text-shadow:none}
-.hero-contest-title{font-family:var(--serif);font-size:clamp(1.9rem,2.6vw,2.4rem);line-height:1.05;color:#fff;margin:0 0 6px}
-.hero-contest-tag{font-family:var(--serif);font-style:italic;font-weight:600;font-size:1.15rem;color:var(--accent-2);margin:0 0 12px}
-.hero-contest-text{font-size:15px;line-height:1.6;color:rgba(234,246,255,.9);margin:0 0 14px}
-.hero-contest-points{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:8px}
-.hero-contest-points li{position:relative;padding-left:22px;font-size:14px;line-height:1.45;color:rgba(234,246,255,.86)}
-.hero-contest-points li::before{content:"";position:absolute;left:0;top:6px;width:8px;height:8px;border-radius:50%;background:var(--accent)}
-.hero-contest-cta{display:flex;flex-wrap:wrap;gap:10px}
-.hero-contest-cta .btn{font-size:14px;padding:12px 18px}
+.hero-contest-title{font-family:var(--serif);font-size:clamp(2.1rem,3vw,2.9rem);line-height:1.05;color:#fff;margin:0 0 8px}
+.hero-contest-tag{font-family:var(--serif);font-style:italic;font-weight:600;font-size:1.35rem;color:var(--accent-2);margin:0 0 14px}
+.hero-contest-text{font-size:17px;line-height:1.6;color:rgba(234,246,255,.9);margin:0 0 16px}
+.hero-contest-points{list-style:none;margin:0 0 24px;padding:0;display:grid;gap:10px}
+.hero-contest-points li{position:relative;padding-left:24px;font-size:15.5px;line-height:1.45;color:rgba(234,246,255,.86)}
+.hero-contest-points li::before{content:"";position:absolute;left:0;top:7px;width:9px;height:9px;border-radius:50%;background:var(--accent)}
+.hero-contest-cta{display:flex;flex-wrap:wrap;gap:12px}
+.hero-contest-cta .btn{font-size:16px;padding:14px 22px}
 @media(max-width:1040px){
   .hero-content{grid-template-columns:1fr;gap:36px;text-align:center}
   .hero-sub{margin-left:auto;margin-right:auto}
   .hero-copy .hero-cta{justify-content:center}
 }
 @media(max-width:560px){
-  .hero-contest{grid-template-columns:1fr;justify-items:center;text-align:center;padding:24px 20px}
-  .hero-contest-poster{max-width:220px}
+  .hero-contest{grid-template-columns:1fr;justify-items:center;text-align:center;padding:28px 22px}
+  .hero-contest-poster{max-width:240px}
+  .hero-contest-text,.hero-contest-points li{font-size:15px}
   .hero-contest-cta{justify-content:center}
 }
 
