@@ -455,7 +455,7 @@ ul{margin:0;padding:0;list-style:none}
 }
 .hero-content{
   position:relative;z-index:3;width:100%;max-width:1320px;margin:0 auto;
-  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,680px);gap:64px;align-items:center;
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,700px);gap:64px;align-items:center;
   text-align:left;
 }
 .hero-content .eyebrow,
@@ -1466,13 +1466,13 @@ body.has-webgl .marine-life{display:none}
 /* HERO: the contest panel, the thing the hero is here to explain */
 .hero-cta{align-items:center}
 .hero-contest{
-  display:grid;grid-template-columns:300px minmax(0,1fr);gap:32px;align-items:center;
-  padding:36px;border-radius:26px;
+  display:grid;grid-template-columns:270px minmax(0,1fr);gap:28px;align-items:center;
+  padding:32px;border-radius:26px;
   background:rgba(6,26,44,.74);border:1px solid rgba(255,255,255,.2);
   backdrop-filter:blur(10px);box-shadow:0 24px 60px rgba(2,14,28,.45);
 }
 .hero-contest-poster{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 12px 30px rgba(2,14,28,.5)}
-.hero-contest .eyebrow{color:var(--accent);margin-bottom:6px;text-shadow:none}
+.hero-contest .eyebrow{color:var(--accent);margin-bottom:6px;text-shadow:none;letter-spacing:.12em}
 .hero-contest-title{font-family:var(--serif);font-size:clamp(2.1rem,3vw,2.9rem);line-height:1.05;color:#fff;margin:0 0 8px}
 .hero-contest-tag{font-family:var(--serif);font-style:italic;font-weight:600;font-size:1.35rem;color:var(--accent-2);margin:0 0 14px}
 .hero-contest-text{font-size:17px;line-height:1.6;color:rgba(234,246,255,.9);margin:0 0 16px}
