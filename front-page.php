@@ -93,9 +93,12 @@ $leaf_page = oan_page_url('leaf-rocks');
             <?php } ?>
         </div>
 
-        <!-- INNOVATION FOR A SUSTAINABLE DEVELOPMENT -->
-        <div class="innovation reveal">
-            <div class="innovation-bg" style="background-image:url('<?php echo esc_url($img); ?>/deep-ocean.webp');" aria-hidden="true"></div>
+    </div>
+
+    <!-- INNOVATION FOR A SUSTAINABLE DEVELOPMENT: a full width band -->
+    <div class="innovation reveal">
+        <div class="innovation-bg" style="background-image:url('<?php echo esc_url($img); ?>/deep-ocean.webp');" aria-hidden="true"></div>
+        <div class="container">
             <span class="eyebrow">Sustainable Development</span>
             <h3 class="innovation-title">Innovation for a sustainable development</h3>
             <p class="innovation-lead">We don&rsquo;t just study the problem. We build the solutions. Our network connects innovation solutions to meet the needs for sustainable development.</p>
@@ -128,22 +131,22 @@ $leaf_page = oan_page_url('leaf-rocks');
             <p class="lead">Help a classroom discover its connection to the ocean. Give a young storyteller an opportunity to be heard. Bring a community together to turn shared purpose into action.</p>
         </div>
 
-        <!-- ADOPT-A-CLASS -->
-        <article id="adopt" class="initiative-card reveal">
-            <div class="initiative-card-media initiative-card-media--contain">
-                <img src="<?php echo esc_url($img); ?>/programs/adopt-a-class-card.webp" alt="Adopt a Class: Waterways to Ocean Program" loading="lazy" width="1400" height="788"/>
-            </div>
-            <div class="initiative-card-body">
-                <span class="eyebrow">Current Initiative</span>
-                <h3>Adopt a Class: Waterways to Ocean Program</h3>
-                <p class="initiative-tag">Protecting our waterways, ocean, and future generations.</p>
-                <p>Sponsor a classroom and connect students directly to ocean conservation. Your support funds field trips, hands-on equipment, and curriculum that brings the ocean into their education, in partnership with Ocean Alliance Network, the USC Wrigley Institute for Environment and Sustainability, the Juaneño Band of Mission Indians, Acjachemen Nation, and the Metropolitan Water District of Southern California.</p>
-                <figure class="event-video initiative-video">
+        <!-- ADOPT-A-CLASS: the video fills the left column, the banner sits above the text -->
+        <article id="adopt" class="initiative-card initiative-card--adopt reveal">
+            <div class="initiative-card-media initiative-card-media--video">
+                <figure class="event-video initiative-video-fill">
                     <div class="event-video-frame">
                         <iframe src="https://www.youtube-nocookie.com/embed/zz-OF4G3ZlQ?rel=0" title="Nathan Banda, Tribal Chairman, Juaneño Band of Mission Indians, Acjachemen Nation" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                     </div>
                     <figcaption>Nathan Banda, Tribal Chairman, Juaneño Band of Mission Indians, Acjachemen Nation</figcaption>
                 </figure>
+            </div>
+            <div class="initiative-card-body">
+                <img class="initiative-banner" src="<?php echo esc_url($img); ?>/programs/adopt-a-class-card.webp" alt="Adopt a Class: Waterways to Ocean Program" loading="lazy" width="1400" height="788"/>
+                <span class="eyebrow">Current Initiative</span>
+                <h3>Adopt a Class: Waterways to Ocean Program</h3>
+                <p class="initiative-tag">Protecting our waterways, ocean, and future generations.</p>
+                <p>Sponsor a classroom and connect students directly to ocean conservation. Your support funds field trips, hands-on equipment, and curriculum that brings the ocean into their education, in partnership with Ocean Alliance Network, the USC Wrigley Institute for Environment and Sustainability, the Juaneño Band of Mission Indians, Acjachemen Nation, and the Metropolitan Water District of Southern California.</p>
                 <a href="<?php echo esc_url(oan_link('adopt')); ?>" target="_blank" rel="noopener" class="btn btn--primary">Sponsor a Class</a>
             </div>
         </article>
@@ -232,7 +235,7 @@ $leaf_page = oan_page_url('leaf-rocks');
 <section id="priorities" class="section depth-sunlight">
     <div class="container">
         <div class="section-head reveal">
-            <span class="eyebrow">Our priorities</span>
+            <h2 class="section-title">Our priorities</h2>
         </div>
         <div class="card-grid card-grid--2">
             <article class="glass-card reveal">
@@ -339,7 +342,7 @@ $leaf_page = oan_page_url('leaf-rocks');
             'email'    => 'Please enter a valid email address.',
             'link'     => 'Please paste a link to your video (YouTube, Vimeo, Google Drive or similar).',
             'wait'     => 'Please wait a moment before sending another message.',
-            'save'     => 'Sorry, the message could not be saved. Please email ana@oceanalliancenetwork.org.',
+            'save'     => 'Sorry, the message could not be saved. Please email ana@oceanalliancenetwork.com.',
         );
         $shared = isset($_GET['shared']) ? '1' : '';
         $error  = ($shared === '' && isset($_GET['share_error'])) ? sanitize_key(wp_unslash($_GET['share_error'])) : '';

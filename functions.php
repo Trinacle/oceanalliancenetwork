@@ -1042,8 +1042,10 @@ function oan_handle_message() {
     update_post_meta($id, 'oan_email', $email);
     update_post_meta($id, 'oan_link', $link);
 
+    // Share Your Voice goes to Ana. The entry is also saved under
+    // "Supporter Videos" in wp-admin, so nothing is lost if the mail fails.
     wp_mail(
-        'ana@oceanalliancenetwork.org',
+        'ana@oceanalliancenetwork.com',
         '[OAN] New message of support from ' . $name,
         "Name: $name\nEmail: $email\n\nLink to the video:\n$link\n",
         array('Reply-To: ' . $name . ' <' . $email . '>', 'Content-Type: text/plain; charset=UTF-8')
