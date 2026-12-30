@@ -3,11 +3,11 @@
  * The homepage, built from the approved homepage doc and laid out with
  * the sections from the client's demo (2026-12-04), in her order.
  * Order: hero, promo videos, Our Mission with the pillars and the
- * innovation banner, Current initiatives (Road Map to 2028), Our
- * Priorities, Upcoming Community Events with the signature programs, the join
- * block, Our Partners, Our Team, Our Advisors, the donate block. The
- * footer follows. Voices of Supporters and LEAF Impact Storytelling now
- * live on the LEAF Rocks page.
+ * innovation banner, Road Map to 2028 LA Olympics, Upcoming Community
+ * Events with the signature programs, Our Priorities, the join block,
+ * Our Partners, Our Team, Our Advisors, the donate block. The footer
+ * follows. Voices of Supporters and LEAF Impact Storytelling now live
+ * on the LEAF Rocks page.
  *
  * @package OceanAlliance
  */
@@ -120,13 +120,13 @@ $leaf_page = oan_page_url('leaf-rocks');
 </section>
 
 <!-- ============================================
-     CURRENT INITIATIVES: Road Map to 2028
+     CURRENT INITIATIVES: Road Map to 2028 LA Olympics
      ============================================ -->
 <section id="initiatives" class="section white-section">
     <div class="container">
         <div class="section-head reveal">
             <span class="eyebrow">Our initiatives</span>
-            <h2 class="section-title">Road Map to 2028</h2>
+            <h2 class="section-title">Road Map to 2028 LA Olympics</h2>
             <p class="lead">Choose where you want to make a difference.</p>
             <p class="lead">Help a classroom discover its connection to the ocean. Give a young storyteller an opportunity to be heard. Bring a community together to turn shared purpose into action.</p>
         </div>
@@ -146,7 +146,7 @@ $leaf_page = oan_page_url('leaf-rocks');
                 <span class="eyebrow">Current Initiative</span>
                 <h3>Adopt a Class: Waterways to Ocean Program</h3>
                 <p class="initiative-tag">Protecting our waterways, ocean, and future generations.</p>
-                <p>Sponsor a classroom and connect students directly to ocean conservation. Your support funds field trips, hands-on equipment, and curriculum that brings the ocean into their education, in partnership with Ocean Alliance Network, the USC Wrigley Institute for Environment and Sustainability, the Juaneño Band of Mission Indians, Acjachemen Nation, and the Metropolitan Water District of Southern California.</p>
+                <p>Sponsor a classroom and connect students directly to ocean conservation. Your support funds field trips, hands-on equipment, and curriculum that brings the ocean into their education, in partnership with Ocean Alliance Network, the Juaneño Band of Mission Indians, Acjachemen Nation, and the Metropolitan Water District of Southern California, with support from the USC Wrigley Institute for Environment and Sustainability.</p>
                 <a href="<?php echo esc_url(oan_link('adopt')); ?>" target="_blank" rel="noopener" class="btn btn--primary">Sponsor a Class</a>
             </div>
         </article>
@@ -166,27 +166,27 @@ $leaf_page = oan_page_url('leaf-rocks');
                 <div class="leaf-split">
                     <div class="leaf-challenge">
                         <span class="initiative-label">Current Challenge</span>
-                        <div class="challenge-row">
-                            <img class="challenge-art" src="<?php echo esc_url($img); ?>/programs/i-sea-oceans-poster.webp" alt="I-SEA Oceans! Student Contest postcard. Make Waves. Win Big." loading="lazy" width="104" height="134"/>
-                            <div>
+                        <div class="challenge-layout">
+                            <img class="challenge-art" src="<?php echo esc_url($img); ?>/programs/i-sea-oceans-poster.webp" alt="I-SEA Oceans! Student Contest postcard. Make Waves. Win Big." loading="lazy" width="1103" height="1426"/>
+                            <div class="challenge-copy">
                                 <span class="challenge-pill">Student Contest &middot; February 2027</span>
                                 <h4>I-SEA Oceans Student Contest</h4>
                                 <p class="challenge-slogan">Make Waves. Win Big.</p>
+                                <p class="challenge-line">Surf &amp; Social Media Challenge</p>
+                                <p class="challenge-text">Create a fun 15 to 30 second video inspired by surf culture, ocean protection and why the ocean matters to you. Enter to win I-SEA sunglasses, YETI prizes, recognition and more!</p>
+                                <ul class="tag-row">
+                                    <li>For students</li>
+                                    <li>Surf culture</li>
+                                    <li>Ocean protection</li>
+                                    <li>Creativity</li>
+                                </ul>
+                                <div class="btn-row">
+                                    <a href="<?php echo esc_url($challenge); ?>" class="btn btn--primary">Enter to Win</a>
+                                    <a href="<?php echo esc_url(oan_page_url('sponsors')); ?>" class="btn btn--ghost">Sponsor the Challenge</a>
+                                </div>
+                                <a class="btn-mini" href="<?php echo esc_url($leaf_page); ?>">See full challenge details</a>
                             </div>
                         </div>
-                        <p class="challenge-line">Surf &amp; Social Media Challenge</p>
-                        <p class="challenge-text">Create a fun 15 to 30 second video inspired by surf culture, ocean protection and why the ocean matters to you. Enter to win I-SEA sunglasses, YETI prizes, recognition and more!</p>
-                        <ul class="tag-row">
-                            <li>For students</li>
-                            <li>Surf culture</li>
-                            <li>Ocean protection</li>
-                            <li>Creativity</li>
-                        </ul>
-                        <div class="btn-row">
-                            <a href="<?php echo esc_url($challenge); ?>" class="btn btn--primary">Enter to Win</a>
-                            <a href="<?php echo esc_url(oan_page_url('sponsors')); ?>" class="btn btn--ghost">Sponsor the Challenge</a>
-                        </div>
-                        <a class="btn-mini" href="<?php echo esc_url($leaf_page); ?>">See full challenge details</a>
                     </div>
                     <figure class="leaf-video-wrap">
                         <div class="leaf-video">
@@ -215,7 +215,7 @@ $leaf_page = oan_page_url('leaf-rocks');
             </div>
             <div class="initiative-card-body">
                 <span class="eyebrow">Community Events</span>
-                <h3>Community Events: Road Map to 2028</h3>
+                <h3>Community Events: Road Map to 2028 LA Olympics</h3>
                 <p class="initiative-tag">Bring people together. Turn connections into action.</p>
                 <p>OAN connects community leaders, brands, educators, artists, athletes, and supporters through gatherings that celebrate culture, advance conservation, and create opportunities for young people.</p>
                 <p>Our Road Map to 2028 brings these efforts together in the lead-up to the 2028 Olympic Games and beyond.</p>
@@ -228,6 +228,9 @@ $leaf_page = oan_page_url('leaf-rocks');
         </article>
     </div>
 </section>
+
+<!-- Upcoming community events, with the luaus and the VIP gatherings -->
+<?php get_template_part('template-parts/events'); ?>
 
 <!-- ============================================
      OUR PRIORITIES
@@ -249,9 +252,6 @@ $leaf_page = oan_page_url('leaf-rocks');
         </div>
     </div>
 </section>
-
-<!-- Upcoming community events, with the luaus and the VIP gatherings -->
-<?php get_template_part('template-parts/events'); ?>
 
 <!-- ============================================
      READY TO JOIN THE ALLIANCE?

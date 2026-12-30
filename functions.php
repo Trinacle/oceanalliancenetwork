@@ -417,8 +417,6 @@ function oan_advisors() {
         array('metta-world-peace',        'Metta World Peace',       'Lakers NBA Champion'),
         array('nathan-banda',             'Nathan Banda',            'Tribal Chairman, Juaneño Band of Mission Indians, Acjachemen Nation'),
         array('kevin-legrett',            'Kevin Legrett',           'iHeart Media President'),
-        array('myguymars',                'MyGuyMars',               'Grammy Producer, 1500 or Nothin’'),
-        array('ed-begley-jr',             'Ed Begley, Jr.',          'Founding Celebrity LEAF Partner'),
         array('charles-hambleton',        'Charles Hambleton',       'Associate Producer of Oscar Best Documentary “The Cove”'),
         array('pierre-andre-senizergues', 'Pierre-André Senizergues', 'Former World Champion Skateboarder and CEO/Owner of etnies'),
     );

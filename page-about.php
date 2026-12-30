@@ -168,10 +168,10 @@ $uri = get_template_directory_uri();
     <div class="container">
         <div class="section-head center reveal" style="margin-bottom:48px">
             <span class="eyebrow">Leadership</span>
-            <h2 class="section-title">Our Founders</h2>
+            <h2 class="section-title">Our Team</h2>
         </div>
         <div class="founder-grid">
-            <?php foreach (oan_founders() as $founder) { ?>
+            <?php foreach (oan_team() as $founder) { ?>
                 <article class="founder-card reveal">
                     <?php if ($founder['img']) { ?>
                         <div class="founder-photo"><img src="<?php echo esc_url($founder['img']); ?>" alt="<?php echo esc_attr($founder['name']); ?>" loading="lazy" width="600" height="750"/></div>
