@@ -61,8 +61,8 @@ $uri = get_template_directory_uri();
                     <li class="involve-step reveal">
                         <span class="step-num">1</span>
                         <div>
-                            <h4>Enter the I SEA Oceans challenge</h4>
-                            <p>Make a 15 to 30 second video and post it on your own Instagram or TikTok. <a href="<?php echo esc_url(oan_page_url('leaf-rocks')); ?>#how-to-enter">How to enter</a></p>
+                            <h4>Video challenges coming soon</h4>
+                            <p>The I-SEA Oceans High School and Elementary Video Challenges are coming soon.</p>
                         </div>
                     </li>
                     <li class="involve-step reveal">
@@ -72,18 +72,11 @@ $uri = get_template_directory_uri();
                             <p>Follow <a href="https://www.instagram.com/leafrocks/" target="_blank" rel="noopener">@leafrocks</a> and <a href="https://www.instagram.com/oceanalliancenetwork/" target="_blank" rel="noopener">@oceanalliancenetwork</a>.</p>
                         </div>
                     </li>
-                    <li class="involve-step reveal">
-                        <span class="step-num">3</span>
-                        <div>
-                            <h4>Send us your link</h4>
-                            <p>Submit the link to your post through the entry form. <a href="<?php echo esc_url(oan_page_url('leaf-rocks')); ?>#entry-form">Go to the form</a></p>
-                        </div>
-                    </li>
                 </ol>
             </div>
             <figure class="involve-art reveal">
                 <img src="<?php echo esc_url($uri); ?>/assets/img/oan-media-9.jpg" alt="Students at an OAN event" loading="lazy" width="640" height="480"/>
-                <a href="<?php echo esc_url(oan_page_url('leaf-rocks')); ?>#entry-form" class="btn btn--primary">Enter the challenge</a>
+                <a href="<?php echo esc_url(oan_page_url('leaf-rocks')); ?>" class="btn btn--primary">Explore LEAF Rocks</a>
             </figure>
         </div>
     </div>

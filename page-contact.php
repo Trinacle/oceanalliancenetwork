@@ -91,14 +91,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['oan_contact'])) {
                         </div>
                     </a>
 
-                    <a class="contact-card" href="<?php echo esc_url(oan_page_url('leaf-rocks')); ?>#entry-form">
-                        <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v4a4 4 0 01-8 0z"/><path d="M8 6H5a3 3 0 003 3M16 6h3a3 3 0 01-3 3"/><path d="M12 12v4M9 20h6M10 16h4v4"/></svg></span>
-                        <div class="contact-card-body">
-                            <h3>Contest entries</h3>
-                            <p>Enter the I SEA Oceans challenge with the form on the LEAF Rocks page.</p>
-                        </div>
-                    </a>
-
                     <div class="contact-card">
                         <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 14l2 2 4-4"/></svg></span>
                         <div class="contact-card-body">

@@ -390,7 +390,6 @@ function oan_links() {
         'leaf_video' => 'https://www.youtube.com/watch?v=lt-kQPcQzS0',
         'donate_general' => 'https://givebutter.com/general-donations-zztqav',
         'instagram'  => 'https://www.instagram.com/oceanalliancenetwork/',
-        'isea'       => 'https://iseasunglasses.com',
         'sponsor'    => 'mailto:lily@oceanalliancenetwork.org',
     );
 }
@@ -480,7 +479,6 @@ function oan_partners() {
         array('img' => $uri . '/usc-sea-grant.webp',               'name' => 'USC Sea Grant', 'role' => 'Adopt-A-Class'),
         array('img' => $uri . '/metropolitan-water-district.webp', 'name' => 'Metropolitan Water District of Southern California', 'role' => 'Adopt-A-Class'),
         array('img' => $uri . '/juaneno-band.webp',                'name' => 'Juaneño Band of Mission Indians, Acjachemen Nation', 'role' => 'Adopt-A-Class'),
-        array('img' => $uri . '/i-sea.webp',                       'name' => 'I-SEA Sunglasses', 'role' => 'I-SEA Oceans'),
         array('img' => $uri . '/sustain-socal.webp',               'name' => 'Sustain SoCal', 'role' => ''),
         array('img' => $uri . '/sustain-oc-foundation.webp',       'name' => 'Sustain OC Foundation', 'role' => 'Fiscal Sponsor'),
     );
@@ -685,7 +683,7 @@ function oan_pillars() {
             'num'     => '1',
             'name'    => 'Sustainable Development',
             'tagline' => 'Connecting leaders, innovation, and resources to protect our planet.',
-            'text'    => 'We build strategic partnerships that advance sustainable solutions, support conservation and research, protect waterways and oceans, and promote economic growth aligned with the United Nations Sustainable Development Goals.',
+            'text'    => 'We build strategic partnerships that advance sustainable solutions, support conservation and research, protect waterways and oceans, and promote economic growth.',
         ),
         array(
             'num'     => '2',
@@ -875,16 +873,6 @@ function oan_events() {
     $img = get_template_directory_uri() . '/assets/img';
     return array(
         array(
-            'id'    => 'event-trestles',
-            'tag'   => 'Surf',
-            'date'  => 'Date to be announced',
-            'title' => 'I-SEA Trestles Pro',
-            'place' => '',
-            'text'  => '',
-            'img'   => $img . '/oan-media-13.jpg',
-            'url'   => '',
-        ),
-        array(
             'id'    => 'event-local-legends-2027',
             'tag'   => 'Celebration',
             'date'  => '2027',
@@ -892,16 +880,6 @@ function oan_events() {
             'place' => '',
             'text'  => 'Celebrating the people whose contributions to ocean conservation, Indigenous culture, surf and skate communities, and local leadership inspire others to act.',
             'img'   => $img . '/events/luau-02-tile.webp',
-            'url'   => '',
-        ),
-        array(
-            'id'    => 'event-isea-skate',
-            'tag'   => 'Skate',
-            'date'  => 'Date to be announced',
-            'title' => 'I-SEA Skate',
-            'place' => '',
-            'text'  => 'Celebrating Indigenous students\' original artwork, cultural storytelling, and creative expression through skateboarding, film, and design.',
-            'img'   => $img . '/oan-media-15.jpg',
             'url'   => '',
         ),
     );

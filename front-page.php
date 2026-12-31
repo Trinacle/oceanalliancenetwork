@@ -16,7 +16,6 @@ get_header();
 
 $uri = get_template_directory_uri();
 $img = $uri . '/assets/img';
-$challenge = oan_page_url('leaf-rocks') . '#entry-form';
 $leaf_page = oan_page_url('leaf-rocks');
 ?>
 
@@ -42,21 +41,13 @@ $leaf_page = oan_page_url('leaf-rocks');
             </div>
         </div>
 
-        <aside class="hero-contest" aria-label="I-SEA Oceans student contest">
-            <img class="hero-contest-poster" src="<?php echo esc_url($img); ?>/programs/i-sea-oceans-poster.webp" alt="I-SEA Oceans! Student Contest postcard. Make Waves. Win Big." width="1103" height="1426"/>
+        <aside class="hero-contest" aria-label="Student video challenges, coming soon">
             <div class="hero-contest-body">
-                <span class="eyebrow">LEAF Rocks &middot; Student Contest</span>
-                <h2 class="hero-contest-title">I-SEA Oceans!</h2>
-                <p class="hero-contest-tag">Make Waves. Win Big.</p>
-                <p class="hero-contest-text">Create a fun 15 to 30 second video inspired by surf culture, ocean protection and why the ocean matters to you.</p>
-                <ul class="hero-contest-points">
-                    <li>Post it on your own Instagram or TikTok</li>
-                    <li>For students of any age</li>
-                    <li>Win I-SEA sunglasses, YETI prizes and recognition</li>
-                </ul>
+                <span class="eyebrow">LEAF Rocks &middot; Student Challenges</span>
+                <h2 class="hero-contest-title">Coming soon</h2>
+                <p class="hero-contest-text">The I-SEA Oceans High School and Elementary Video Challenges are coming soon.</p>
                 <div class="hero-contest-cta">
-                    <a href="<?php echo esc_url($challenge); ?>" class="btn btn--primary">Students &ndash; Enter to Win!</a>
-                    <a href="<?php echo esc_url($leaf_page); ?>#how-to-enter" class="btn btn--ghost">How to enter</a>
+                    <a href="<?php echo esc_url($leaf_page); ?>" class="btn btn--primary">Explore LEAF Rocks</a>
                 </div>
             </div>
         </aside>
@@ -143,15 +134,14 @@ $leaf_page = oan_page_url('leaf-rocks');
             </div>
             <div class="initiative-card-body">
                 <img class="initiative-banner" src="<?php echo esc_url($img); ?>/programs/adopt-a-class-card.webp" alt="Adopt a Class: Waterways to Ocean Program" loading="lazy" width="1400" height="788"/>
-                <span class="eyebrow">Current Initiative</span>
+                <span class="eyebrow">Coming soon</span>
                 <h3>Adopt a Class: Waterways to Ocean Program</h3>
                 <p class="initiative-tag">Protecting our waterways, ocean, and future generations.</p>
                 <p>Sponsor a classroom and connect students directly to ocean conservation. Your support funds field trips, hands-on equipment, and curriculum that brings the ocean into their education, in partnership with Ocean Alliance Network, the Juaneño Band of Mission Indians, Acjachemen Nation, and the Metropolitan Water District of Southern California, with support from the USC Wrigley Institute for Environment and Sustainability.</p>
-                <a href="<?php echo esc_url(oan_link('adopt')); ?>" target="_blank" rel="noopener" class="btn btn--primary">Sponsor a Class</a>
             </div>
         </article>
 
-        <!-- LEAF: the current challenge, the video, and three reference tiles -->
+        <!-- LEAF: the challenges coming soon, and the video -->
         <article id="leaf" class="initiative-card initiative-card--navy reveal">
             <div class="initiative-card-body">
                 <div class="initiative-brand">
@@ -165,28 +155,8 @@ $leaf_page = oan_page_url('leaf-rocks');
 
                 <div class="leaf-split">
                     <div class="leaf-challenge">
-                        <span class="initiative-label">Current Challenge</span>
-                        <div class="challenge-layout">
-                            <img class="challenge-art" src="<?php echo esc_url($img); ?>/programs/i-sea-oceans-poster.webp" alt="I-SEA Oceans! Student Contest postcard. Make Waves. Win Big." loading="lazy" width="1103" height="1426"/>
-                            <div class="challenge-copy">
-                                <span class="challenge-pill">Student Contest &middot; February 2027</span>
-                                <h4>I-SEA Oceans Student Contest</h4>
-                                <p class="challenge-slogan">Make Waves. Win Big.</p>
-                                <p class="challenge-line">Surf &amp; Social Media Challenge</p>
-                                <p class="challenge-text">Create a fun 15 to 30 second video inspired by surf culture, ocean protection and why the ocean matters to you. Enter to win I-SEA sunglasses, YETI prizes, recognition and more!</p>
-                                <ul class="tag-row">
-                                    <li>For students</li>
-                                    <li>Surf culture</li>
-                                    <li>Ocean protection</li>
-                                    <li>Creativity</li>
-                                </ul>
-                                <div class="btn-row">
-                                    <a href="<?php echo esc_url($challenge); ?>" class="btn btn--primary">Enter to Win</a>
-                                    <a href="<?php echo esc_url(oan_page_url('sponsors')); ?>" class="btn btn--ghost">Sponsor the Challenge</a>
-                                </div>
-                                <a class="btn-mini" href="<?php echo esc_url($leaf_page); ?>">See full challenge details</a>
-                            </div>
-                        </div>
+                        <span class="initiative-label">Coming soon</span>
+                        <h4 class="challenge-title">I-SEA Oceans High School and Elementary Video Challenges</h4>
                     </div>
                     <figure class="leaf-video-wrap">
                         <div class="leaf-video">
@@ -247,7 +217,7 @@ $leaf_page = oan_page_url('leaf-rocks');
             </article>
             <article class="glass-card reveal">
                 <h3>Connect innovation with the needs of our communities and planet.</h3>
-                <p>Connect practical solutions, expertise, and resources with sustainable development needs, from local waterways to global ocean challenges. Support nonprofit partners, research, and initiatives that advance conservation and the United Nations Sustainable Development Goals.</p>
+                <p>Connect practical solutions, expertise, and resources with sustainable development needs, from local waterways to global ocean challenges. Support nonprofit partners, research, and initiatives that advance conservation.</p>
             </article>
         </div>
     </div>
@@ -425,7 +395,6 @@ $leaf_page = oan_page_url('leaf-rocks');
                 <p>Support OAN&rsquo;s overall mission or give directly to the initiative that matters most to you.</p>
                 <div class="btn-row btn-row--stack">
                     <a href="<?php echo esc_url(oan_page_url('donate')); ?>" class="btn btn--primary">Donate to OAN</a>
-                    <a href="<?php echo esc_url(oan_link('adopt')); ?>" target="_blank" rel="noopener" class="btn btn--ghost">Support Adopt-A-Class</a>
                     <a href="<?php echo esc_url(oan_link('leaf')); ?>" target="_blank" rel="noopener" class="btn btn--ghost">Support LEAF</a>
                 </div>
             </article>

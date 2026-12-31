@@ -231,16 +231,16 @@ $oan_bundle = $oan_dir . '/assets/js/ocean/ocean.bundle.min.js';
                                     </div>
                                 </div>
                             </div>
-                            <a class="mega-feature" href="<?php echo esc_url(oan_page_url('leaf-rocks')); ?>" style="background-image:url('<?php echo esc_url($oan_uri); ?>/assets/img/programs/i-sea-oceans-poster.webp');">
+                            <a class="mega-feature" href="<?php echo esc_url(oan_page_url('leaf-rocks')); ?>" style="background-image:url('<?php echo esc_url($oan_uri); ?>/assets/img/leaf-film/film-1.webp');">
                                 <span>Student challenges</span>
                                 <strong>LEAF Rocks</strong>
-                                <em>Make Waves. Win Big.</em>
+                                <em>Coming soon</em>
                             </a>
                         </div>
                     </div>
                 </li>
 
-                <!-- LEAF ROCKS: the student challenges (first one is I-SEA Oceans) -->
+                <!-- LEAF ROCKS: the student challenges -->
                 <li class="nav-rocks-wrap"><a href="<?php echo esc_url(oan_page_url('leaf-rocks')); ?>" class="nav-rocks <?php oan_active('leaf-rocks'); ?>">LEAF Rocks</a></li>
 
                 <li><a href="<?php echo esc_url(oan_page_url('contact')); ?>" class="<?php oan_active('contact'); ?>">Contact</a></li>

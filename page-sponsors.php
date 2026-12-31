@@ -42,7 +42,6 @@ $uri = get_template_directory_uri();
             <p class="sponsor-contact">Lily Konstanznig · OAN Sponsorship Director<br/><a href="<?php echo esc_url(oan_link('sponsor')); ?>">lily@oceanalliancenetwork.org</a></p>
             <div class="hero-cta">
                 <a href="<?php echo esc_url(oan_link('sponsor')); ?>" class="btn btn--primary">Explore a Partnership</a>
-                <a href="<?php echo esc_url(oan_link('adopt')); ?>" target="_blank" rel="noopener" class="btn btn--ghost">Support Adopt-A-Class</a>
                 <a href="<?php echo esc_url(oan_link('leaf')); ?>" target="_blank" rel="noopener" class="btn btn--ghost">Support LEAF</a>
             </div>
         </div>
