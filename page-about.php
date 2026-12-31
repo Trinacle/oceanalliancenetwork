@@ -20,7 +20,7 @@ $uri = get_template_directory_uri();
     <div class="page-hero-overlay" aria-hidden="true"></div>
     <div class="container narrow center">
         <span class="eyebrow reveal">About us</span>
-        <h1 class="reveal">We are <em>one ocean</em>, one people.</h1>
+        <h1 class="reveal">Our Oceans. Our Planet.<br/><em>Our Future!</em></h1>
         <p class="lead reveal">Ocean Alliance Network brings people, ideas, and resources together to protect our waters, celebrate Indigenous cultures, and create opportunities for the next generation.</p>
     </div>
 </section>
