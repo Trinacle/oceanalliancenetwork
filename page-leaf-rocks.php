@@ -34,6 +34,7 @@ $photos = array(
                 <span class="eyebrow">LEAF Rocks · Student Challenges</span>
                 <h1>Coming <em>soon</em></h1>
                 <p class="lead">I-SEA Oceans High School and Elementary Video Challenges</p>
+                <p class="contest-tagline">Surf. Skate. Dave &amp; Buster&rsquo;s. Cool prizes.</p>
             </div>
         </div>
     </div>
