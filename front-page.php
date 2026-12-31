@@ -41,13 +41,22 @@ $leaf_page = oan_page_url('leaf-rocks');
             </div>
         </div>
 
-        <aside class="hero-contest" aria-label="Student video challenges, coming soon">
+        <aside class="hero-contest" aria-label="I-SEA Oceans student contest, coming soon">
+            <img class="hero-contest-poster" src="<?php echo esc_url($img); ?>/programs/i-sea-oceans-poster.webp" alt="I-SEA Oceans! Student Contest postcard. Make Waves. Win Big." width="1103" height="1426"/>
             <div class="hero-contest-body">
-                <span class="eyebrow">LEAF Rocks &middot; Student Challenges</span>
-                <h2 class="hero-contest-title">Coming soon</h2>
-                <p class="hero-contest-text">The I-SEA Oceans High School and Elementary Video Challenges are coming soon.</p>
+                <span class="hero-contest-status">Coming soon</span>
+                <span class="eyebrow">LEAF Rocks &middot; Student Contest</span>
+                <h2 class="hero-contest-title">I-SEA Oceans!</h2>
+                <p class="hero-contest-tag">Make Waves. Win Big.</p>
+                <p class="hero-contest-text">Create a fun 15 to 30 second video inspired by surf culture, ocean protection and why the ocean matters to you.</p>
+                <ul class="hero-contest-points">
+                    <li>Post it on your own Instagram or TikTok</li>
+                    <li>For students of any age</li>
+                    <li>Win I-SEA sunglasses, cool prizes and recognition</li>
+                </ul>
                 <div class="hero-contest-cta">
-                    <a href="<?php echo esc_url($leaf_page); ?>" class="btn btn--primary">Explore LEAF Rocks</a>
+                    <a href="<?php echo esc_url($leaf_page); ?>" class="btn btn--primary">Students &ndash; Enter to Win!</a>
+                    <a href="<?php echo esc_url($leaf_page); ?>" class="btn btn--ghost">How to enter</a>
                 </div>
             </div>
         </aside>
